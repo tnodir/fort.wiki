@@ -7,7 +7,7 @@
 ### Qt (for UI)
 - latest Qt 6 and QtCreator
 
-Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) by `deploy/qt-build.bat` script.
+Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) by `<PATH-TO>\fort\deploy\qt-build.bat` script.
 
 ### GoogleTest (for unit tests)
 - clone the `https://github.com/google/googletest` somewhere
