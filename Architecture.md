@@ -2,6 +2,18 @@
 
 ### Driver
 
+Driver is mandatory to work the firewall properly.
+It uses the [WFP](https://en.wikipedia.org/wiki/Windows_Filtering_Platform) to work as "Callout" kernel-mode driver.
+It doesn't use the standard WFP's "Filtering engine", but implements own engine for flexible custom filtering.
+
+Driver is active when there is a running Service in background or UI Program.
+
 ### Service (Optional)
 
-### Program
+Fort Firewall can be configured to run as a Service in background via Options: Startup.
+Service controls the Driver, the Database and settings processing from the UI Program.
+
+### UI Program
+
+UI Program is used to configure the firewall.
+If there is no installed Service, then the UI Program controls the Driver and other settings processing.
