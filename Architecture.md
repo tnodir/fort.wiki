@@ -8,12 +8,18 @@ It doesn't use the standard WFP's "Filtering engine", but implements own engine 
 
 Driver is active when there is a running Service in background or UI Program.
 
+Driver works with `Administrator` privileges.
+
 ### Service (Optional)
 
 Fort Firewall can be configured to run as a Service in background via Options: Startup.
 Service controls the Driver, the Database and settings processing from the UI Program.
 
+Driver works with `Administrator` privileges.
+
 ### UI Program
 
 UI Program is used to configure the firewall.
 If there is no installed Service, then the UI Program controls the Driver and other settings processing.
+
+Driver works with ordinal `User` privileges.
