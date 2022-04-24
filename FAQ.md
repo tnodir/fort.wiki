@@ -47,3 +47,10 @@ It modifies the selected Service's settings in the registry "HKEY_LOCAL_MACHINE\
 For the new values to take effect, you must restart the changed services or restart the computer.
 
 (Some services already run with "-s \<SERVICE-NAME\>" argument by `SvcHost.exe`, so it's not necessary to explicitly make them trackable.)
+
+### Restrictions of "Apply same rules to child processes" option
+
+The "Apply same rules to child processes" option affects only new processes.
+
+Fort Firewall checks the whole tree of parent processes at first attempt of any (child) process to connect.
+So the parent process with the checked "Apply same rules to child processes" option should be alive, when (child) process connects to Internet.
