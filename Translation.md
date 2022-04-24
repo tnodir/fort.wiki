@@ -1,7 +1,7 @@
 ## Translation
 
 ### [Crowdin](https://crowdin.com)
-- Ask to add new language in [Fort Firewall's Crowdin project](https://crowdin.com/project/fort-firewall)
+- Ask to add new language in the [Fort Firewall's Crowdin project](https://crowdin.com/project/fort-firewall)
 - Translate the strings for selected language
 - Export as .ts file into `<PATH-TO>\fort\src\ui\i18n\` folder
 
