@@ -16,7 +16,7 @@ Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) b
 ## Building
 
 ### UI
-- Open the `src/FortFirewall.pro` in QtCreator
+- Open the `<PATH-TO>\fort\src\FortFirewall.pro` in QtCreator
 - Select "Release" configuration
 - Turn on the "Shadow build"
 - Change "Build directory"'s last folder to `build-win10` (i.e. it should be `<PATH-TO>\fort\build-win10`)
