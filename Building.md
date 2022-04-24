@@ -20,12 +20,14 @@ Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) b
 - Select "Release" configuration
 - Turn on the "Shadow build"
 - Change "Build directory" to `<PATH-TO>\fort\build-win10`
-- Build it - `<PATH-TO>\fort\build-win10\ui_bin\FortFirewall.exe` will be created!
+- Build it
+- The `<PATH-TO>\fort\build-win10\ui_bin\FortFirewall.exe` will be created!
 
 ### Driver
 - Open Visual Studio 2022 Tools Command Prompt for targeting x64 ("x64 Native Tools Command Prompt for VS 2022" link)
 - Change working directory to driver sources by `cd <PATH-TO>\fort\src\driver`
-- Run `msvcbuild-win10-64.bat` - `<PATH-TO>\fort\build-driver-win10\x64\fortfw.sys` will be created!
+- Run `msvcbuild-win10-64.bat`
+- The `<PATH-TO>\fort\build-driver-win10\x64\fortfw.sys` will be created!
 
 ## Deploy
 
@@ -48,4 +50,5 @@ BcdEdit.exe -set TESTSIGNING OFF
 
 ### Installer
 - Run `<PATH-TO>\fort\deploy\setup-deployment-win10.bat` to make the `<PATH-TO>\fort\deploy\build`
-- Run `<PATH-TO>\fort\deploy\create-installer.bat` - `<PATH-TO>\fort\deploy\out\FortFirewall-*.exe` will be created!
+- Run `<PATH-TO>\fort\deploy\create-installer.bat`
+- The `<PATH-TO>\fort\deploy\out\FortFirewall-*.exe` will be created!
