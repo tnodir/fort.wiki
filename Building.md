@@ -1,0 +1,51 @@
+## Requirements
+
+### Visual Studio
+- latest Visual Studio Community Edition or just Build Tools for Visual Studio
+- Windows Driver Kit (WDK), same version as Visual Studio's SDK
+
+### Qt (for UI)
+- latest Qt 6 and QtCreator
+
+Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) by `deploy/qt-build.bat` script.
+
+### GoogleTest (for unit tests)
+- clone the `https://github.com/google/googletest` somewhere
+- add [Environment variable](https://thegeekpage.com/environment-variables-in-windows-11/) "GOOGLETEST_DIR" (upper case!) with value of cloned path (i.e. it should contain `googlemock` & `googletest` folders)
+
+## Building
+
+### UI
+- Open the `src/FortFirewall.pro` in QtCreator
+- Select "Release" configuration
+- Turn on the "Shadow build"
+- Change "Build directory"'s last folder to `build-win10` (i.e. it should be `<PATH-TO>\fort\build-win10`)
+- Build it - `<PATH-TO>\fort\build-win10\ui_bin\FortFirewall.exe` will be created!
+
+### Driver
+- Open Visual Studio 2022 Tools Command Prompt for targeting x64 ("x64 Native Tools Command Prompt for VS 2022" link)
+- Change working directory to driver sources by `cd <PATH-TO>\fort\src\driver`
+- Run `msvcbuild-win10-64.bat` - `<PATH-TO>\fort\build-driver-win10\x64\fortfw.sys` will be created!
+
+## Deploy
+
+### Certificates
+- Driver is already test signed by default
+
+Turn On Test Signing:
+```
+BcdEdit.exe -set loadoptions DISABLE_INTEGRITY_CHECKS
+BcdEdit.exe -set NOINTEGRITYCHECKS ON
+BcdEdit.exe -set TESTSIGNING ON
+```
+
+Turn Off Test Signing:
+```
+BcdEdit.exe -set loadoptions ENABLE_INTEGRITY_CHECKS
+BcdEdit.exe -set NOINTEGRITYCHECKS OFF
+BcdEdit.exe -set TESTSIGNING OFF
+```
+
+### Installer
+- Run `<PATH-TO>\fort\deploy\setup-deployment-win10.bat` to make the `<PATH-TO>\fort\deploy\build`
+- Run `<PATH-TO>\fort\deploy\create-installer.bat` - `<PATH-TO>\fort\deploy\out\FortFirewall-*.exe` will be created!
