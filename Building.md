@@ -13,8 +13,8 @@ Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) b
 - clone the `https://github.com/google/googletest` somewhere
 - add [Environment variable](https://thegeekpage.com/environment-variables-in-windows-11/) "GOOGLETEST_DIR" (upper case!) with value of cloned path (i.e. it should contain `googlemock` & `googletest` folders)
 
-### Inno Setup 5 (for Installer)
-- [download](https://jrsoftware.org/isdlold.php) and install it somewhere
+### Inno Setup (for Installer)
+- download [Inno Setup 5](https://jrsoftware.org/isdlold.php) and install it somewhere
 
 ## Building
 
