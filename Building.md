@@ -37,7 +37,7 @@ Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) b
 ### Certificates
 - Driver is already test signed by default
 
-Run as Administrator from command line the following commands to turn on/off Windows' Test Signing Mode.
+Run as Administrator from command line the following commands to turn on/off Windows' Test Signing Mode and reboot computer.
 
 Turn On the Test Signing Mode:
 ```
