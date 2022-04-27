@@ -39,14 +39,14 @@ Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) b
 
 Run as Administrator from command line the following commands to turn on/off Windows' Test Signing Mode.
 
-Turn On Test Signing:
+Turn On the Test Signing Mode:
 ```
 BcdEdit.exe -set loadoptions DISABLE_INTEGRITY_CHECKS
 BcdEdit.exe -set NOINTEGRITYCHECKS ON
 BcdEdit.exe -set TESTSIGNING ON
 ```
 
-Turn Off Test Signing:
+Turn Off the Test Signing Mode:
 ```
 BcdEdit.exe -set loadoptions ENABLE_INTEGRITY_CHECKS
 BcdEdit.exe -set NOINTEGRITYCHECKS OFF
