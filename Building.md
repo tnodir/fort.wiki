@@ -54,7 +54,7 @@ BcdEdit.exe -set TESTSIGNING OFF
 ```
 
 ### Installer
-- Edit `<PATH-TO>\fort\deploy\create-installer.bat` to correct the INNO_PATH
+- Edit `<PATH-TO>\fort\deploy\create-installer.bat` to correct the `INNO_PATH`
 - Run `<PATH-TO>\fort\deploy\setup-deployment-win10.bat` to make the `<PATH-TO>\fort\deploy\build`
 - Run `<PATH-TO>\fort\deploy\create-installer.bat`
 - The `<PATH-TO>\fort\deploy\out\FortFirewall-*.exe` will be created!
