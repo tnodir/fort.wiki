@@ -6,7 +6,7 @@
 - Export as `.ts` file into `<PATH-TO>\fort\src\ui\i18n\` folder
 
 ### Qt Linguist
-- Open the `.ts` file from Qt Linguist
+- Open the `.ts` file in Qt Linguist
 - Save to normalize the structure
 - Release to create a `.qm` file
 
