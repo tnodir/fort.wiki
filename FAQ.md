@@ -8,6 +8,12 @@ See "[SHA-2 Code Signing Support for Windows 7](https://docs.microsoft.com/en-us
 
 Install the [latest Visual C++ x86 (32-bit!) redistributable](https://aka.ms/vs/17/release/vc_redist.x86.exe).
 
+### State of IPv6
+
+IPv6 connections are not handled (filtered) now, so they will be auto-allowed or handled by default Windows Firewall.
+
+(Personally I just disable IPv6 protocol in the network adapter settings.)
+
 ### What the difference is between "Internet Addresses" and "Allowed Internet Addresses" on the IPV4 Addresses tab?
 
 1. All FW rules act on "Internet Addresses" only.
