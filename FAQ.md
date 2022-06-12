@@ -68,8 +68,10 @@ Windows Filtering Platform (WFP) is configured by installing providers of filter
 
 All firewalls (that based on WFP) use standard Windows Firewall's (WFW) provider or create new one.
 
+```
 For example, WFC, Glasswire use WFW's provider.
 But SimpleWall, TinyWall use own provider.
+```
 
 There is a [Filter Arbitration](https://docs.microsoft.com/en-us/windows/win32/fwp/filter-arbitration) mechanism for multiple providers in WFP.
 (BTW, filter's weight is significant only inside of provider.)
@@ -77,4 +79,6 @@ There is a [Filter Arbitration](https://docs.microsoft.com/en-us/windows/win32/f
 Also, firewalls can use WFP's standard filtering mechanism or custom mechanism by using own kernel driver - [Callout driver](https://docs.microsoft.com/en-us/windows-hardware/drivers/network/callout-driver-programming-considerations).
 
 So, some other firewalls have own driver for flexible filtering.
+```
 For example, Portmaster, PeerBlocker.
+```
