@@ -78,7 +78,7 @@ There is a [Filter Arbitration](https://docs.microsoft.com/en-us/windows/win32/f
 
 Also, firewalls can use WFP's standard filtering mechanism or custom mechanism by using own kernel driver - [Callout driver](https://docs.microsoft.com/en-us/windows-hardware/drivers/network/callout-driver-programming-considerations).
 
-So, some other firewalls have own driver for flexible filtering.
 ```
+So, some other firewalls have own driver for flexible filtering.
 For example, Portmaster, PeerBlocker.
 ```
