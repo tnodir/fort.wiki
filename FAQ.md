@@ -79,5 +79,7 @@ So, some other firewalls have own driver for flexible filtering.
 For example, Portmaster, PeerBlocker.
 
 [1] https://docs.microsoft.com/en-us/windows/win32/fwp/windows-filtering-platform-architecture-overview
+
 [2] https://docs.microsoft.com/en-us/windows/win32/fwp/filter-arbitration
+
 [3] https://docs.microsoft.com/en-us/wi...ork/callout-driver-programming-considerations
