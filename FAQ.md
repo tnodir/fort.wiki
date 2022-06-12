@@ -64,22 +64,17 @@ So the parent process with the checked "Apply same rules to child processes" opt
 
 ### What is a Windows Filtering Platform?
 
-Windows Filtering Platform (WFP) is configured by installing providers of filter rules [1].
+Windows Filtering Platform (WFP) is configured by installing providers of filter rules: [WFP Architecture](https://docs.microsoft.com/en-us/windows/win32/fwp/windows-filtering-platform-architecture-overview).
+
 All firewalls (that based on WFP) use standard Windows Firewall's (WFW) provider or create new one.
 
 For example, WFC, Glasswire use WFW's provider.
 But SimpleWall, TinyWall use own provider.
 
-There is a filter arbitration mechanism for multiple providers in WFP [2].
+There is a [Filter Arbitration](https://docs.microsoft.com/en-us/windows/win32/fwp/filter-arbitration) mechanism for multiple providers in WFP.
 (BTW, filter's weight is significant only inside of provider.)
 
-Also, firewalls can use WFP's standard filtering mechanism or custom mechanism by using own kernel driver - Callout driver [3].
+Also, firewalls can use WFP's standard filtering mechanism or custom mechanism by using own kernel driver - [Callout driver](https://docs.microsoft.com/en-us/windows-hardware/drivers/network/callout-driver-programming-considerations).
 
 So, some other firewalls have own driver for flexible filtering.
 For example, Portmaster, PeerBlocker.
-
-[1] https://docs.microsoft.com/en-us/windows/win32/fwp/windows-filtering-platform-architecture-overview
-
-[2] https://docs.microsoft.com/en-us/windows/win32/fwp/filter-arbitration
-
-[3] https://docs.microsoft.com/en-us/wi...ork/callout-driver-programming-considerations
