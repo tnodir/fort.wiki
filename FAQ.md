@@ -10,7 +10,7 @@ Install the [latest Visual C++ x86 (32-bit!) redistributable](https://aka.ms/vs/
 
 ### State of IPv6
 
-IPv6 connections are not handled (filtered) now, so they will be auto-allowed or handled by default Windows Firewall.
+IPv6 connections are handled (filtered) since [v3.5.7](https://github.com/tnodir/fort/releases/tag/v3.5.7).
 
 (Personally I just disable IPv6 protocol in the network adapter settings.)
 
