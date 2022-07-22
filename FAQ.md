@@ -58,7 +58,7 @@ For the new values to take effect, you must restart the changed services or rest
 
 The "Apply same rules to child processes" option affects only new processes.
 
-Fort Firewall checks the whole tree of parent processes at first attempt of any (child) process to connect.
+Fort Firewall checks the parent processes at any process creation.
 
 So the parent process with the checked "Apply same rules to child processes" option should be alive, when (child) process connects to Internet.
 
