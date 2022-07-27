@@ -14,7 +14,7 @@ IPv6 connections are handled (filtered) since [v3.5.7](https://github.com/tnodir
 
 (Personally I just disable IPv6 protocol in the network adapter settings.)
 
-### What the difference is between "Internet Addresses" and "Allowed Internet Addresses" on the IPV4 Addresses tab?
+### What the difference is between "Internet Addresses" and "Allowed Internet Addresses" on the "IP Addresses" tab?
 
 1. All FW rules act on "Internet Addresses" only.
 LAN addresses are immediately allowed by FW and not checked by app groups or speed limiter.
