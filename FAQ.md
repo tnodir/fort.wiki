@@ -41,7 +41,7 @@ For example here you can describe Internet addresses as:
 5) If "Stop Internet Traffic" is turned on, then _**BLOCK**_
 6) If **address** is not from "Allowed Internet Addresses", then _**BLOCK**_
 7) If **app path** is allowed, then _**PERMIT**_
-8) _**BLOCK**_ or _**PERMIT**_ due to default App Groups settings (Block/Allow All)
+8) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” option
 
 ### What does the "Make trackable" button do in Services?
 
@@ -59,8 +59,6 @@ For the new values to take effect, you must restart the changed services or rest
 The "Apply same rules to child processes" option affects only new processes.
 
 Fort Firewall checks the parent processes at any process creation.
-
-So the parent process with the checked "Apply same rules to child processes" option should be alive, when (child) process connects to Internet.
 
 ### What is a Windows Filtering Platform?
 
