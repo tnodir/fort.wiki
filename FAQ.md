@@ -1,5 +1,16 @@
 ## FAQ
 
+### Why Fort Firewall doesn't block any programs after installation? 
+
+Fort Firewall is in a "learning" mode after installation.
+
+It indicates about alerts in the tray system icon.
+
+You have to turn off the "Auto-Allow New Programs" flag.
+And review the auto-allowed apps in the Programs window.
+
+(This initial behavior is for case, when you install it on remote computer. So the connection will not be auto-blocked.)
+
 ### Windows 7 SP1 64-bit fails to install not digitally signed drivers
 
 See "[SHA-2 Code Signing Support for Windows 7](https://docs.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/3033929)".
@@ -64,19 +75,19 @@ Fort Firewall checks the parent processes at any process creation.
 
 Windows Filtering Platform (WFP) is configured by installing providers of filter rules: [WFP Architecture](https://docs.microsoft.com/en-us/windows/win32/fwp/windows-filtering-platform-architecture-overview).
 
-All firewalls (that based on WFP) use standard Windows Firewall's (WFW) provider or create new one.
+All firewalls (that based on WFP) use a filters provider: standard Windows Firewall's (WFW) provider or create custom one.
 
 ```
-For example, WFC, Glasswire use WFW's provider.
+For example, WFC, Glasswire use WFW's standard provider.
 But SimpleWall, TinyWall use own provider.
 ```
 
-There is a [Filter Arbitration](https://docs.microsoft.com/en-us/windows/win32/fwp/filter-arbitration) mechanism for multiple providers in WFP.
+There is a [Filter Arbitration](https://docs.microsoft.com/en-us/windows/win32/fwp/filter-arbitration) mechanism to process multiple providers in WFP.
 (BTW, filter's weight is significant only inside of provider.)
 
 Also, firewalls can use WFP's standard filtering mechanism or custom mechanism by using own kernel driver - [Callout driver](https://docs.microsoft.com/en-us/windows-hardware/drivers/network/callout-driver-programming-considerations).
 
 ```
 So, some other firewalls have own driver for flexible filtering.
-For example, Fort Firewall, Portmaster, PeerBlocker.
+For example, Fort Firewall, Portmaster, PeerBlock.
 ```
