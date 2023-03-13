@@ -6,7 +6,7 @@ Fort Firewall is in a "auto-learning" mode after installation.
 
 It indicates about alerts in the tray system icon.
 
-You have to change a `Filter mode` to `Block, if not allowed`.
+You have to change a `Filter Mode` to `Block, if not allowed`.
 And review the auto-allowed apps in the Programs window.
 
 (This initial behavior is for case, when you install it on remote computer. So the connection will not be auto-blocked.)
