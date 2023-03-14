@@ -6,10 +6,10 @@ Fort Firewall is in a "auto-learning" mode after installation.
 
 It indicates about alerts in the tray system icon.
 
-You have to change a `Filter Mode` to `Block, if not allowed`.
+You have to change a `Filter Mode` to `Block`.
 And review the auto-allowed apps in the Programs window.
 
-(This initial behavior is for case, when you install it on remote computer. So the connection will not be auto-blocked.)
+(This initial behavior is for case, when you install it on a remote computer. So the connection will not be auto-blocked.)
 
 ### Windows 7 SP1 64-bit fails to install not digitally signed drivers
 
@@ -18,12 +18,6 @@ See "[SHA-2 Code Signing Support for Windows 7](https://docs.microsoft.com/en-us
 ### Fort Firewall's 32-bit version fails to install due a missing "msvcp\*.dll" or "api-ms-\*.dll"
 
 Install the [latest Visual C++ x86 (32-bit!) redistributable](https://aka.ms/vs/17/release/vc_redist.x86.exe).
-
-### State of IPv6
-
-IPv6 connections are handled (filtered) since [v3.5.7](https://github.com/tnodir/fort/releases/tag/v3.5.7).
-
-(Personally I just disable IPv6 protocol in the network adapter settings.)
 
 ### What the difference is between "Internet Addresses" and "Allowed Internet Addresses" on the "IP Addresses" tab?
 
