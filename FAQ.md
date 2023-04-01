@@ -15,9 +15,19 @@ And review the auto-allowed apps in the Programs window.
 
 See "[SHA-2 Code Signing Support for Windows 7](https://docs.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/3033929)".
 
-### Fort Firewall's 32-bit version fails to install due a missing "msvcp\*.dll" or "api-ms-\*.dll"
+### Fort Firewall fails to install due a missing "msvcp\*.dll" or "api-ms-\*.dll"
 
 Install the [latest Visual C++ x86 (32-bit!) redistributable](https://aka.ms/vs/17/release/vc_redist.x86.exe).
+
+### Restrictions of Fort Firewall's 32-bit version
+
+- Does not support `Dark Mode`
+
+### Restrictions of the "Apply same rules to child processes" option
+
+The "Apply same rules to child processes" option affects only new processes.
+
+Fort Firewall checks the parent processes at any process creation.
 
 ### What the difference is between "Internet Addresses" and "Allowed Internet Addresses" on the "IP Addresses" tab?
 
@@ -58,12 +68,6 @@ It modifies the selected Service's settings in the registry "HKEY_LOCAL_MACHINE\
 For the new values to take effect, you must restart the changed services or restart the computer.
 
 (Some services already run with "-s \<SERVICE-NAME\>" argument by `SvcHost.exe`, so it's not necessary to explicitly make them trackable.)
-
-### Restrictions of the "Apply same rules to child processes" option
-
-The "Apply same rules to child processes" option affects only new processes.
-
-Fort Firewall checks the parent processes at any process creation.
 
 ### What is a Windows Filtering Platform?
 
