@@ -1,4 +1,4 @@
-To use your own icons, simply create three image files named "fort.png," "fort_red.png," and "fort_gray.png" and place them in the "icons" folder within the Fort Firewall installation directory. After adding the custom icons, restart the application, and Fort Firewall will display your chosen icons in place of the default ones.
+To use your own icons, simply create the image files you want to replace, renaming them after [the existing ones](https://github.com/tnodir/fort/tree/master/src/ui/icons), and place them in the "icons" folder within the Fort Firewall installation directory. After adding the custom icons, restart the application, and Fort Firewall will display your chosen icons in place of the default ones.
 
 ![image](https://user-images.githubusercontent.com/77551811/237059027-2b831cfe-b124-43cc-81a5-1d7ce397c113.png)
 
