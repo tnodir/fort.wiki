@@ -27,7 +27,7 @@ Install the [latest Visual C++ x86 (32-bit!) redistributable](https://aka.ms/vs/
 
 The "Apply same rules to child processes" option affects only new processes.
 
-Fort Firewall checks the parent processes at any process creation.
+So, you have to restart a program after changing its options.
 
 ### What the difference is between "Internet Addresses" and "Allowed Internet Addresses" on the "IP Addresses" tab?
 
