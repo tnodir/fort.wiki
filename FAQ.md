@@ -1,7 +1,3 @@
-## FAQ
-
-***
-
 ### Why doesn't Fort Firewall block any programs after installation? 
 
 Fort Firewall is in an "auto-learning" mode after installation.
