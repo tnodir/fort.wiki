@@ -69,6 +69,8 @@ For example here you can describe Internet addresses as:
 7) If **app path** is allowed, then _**PERMIT**_
 8) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” option
 
+***
+
 ### What does the "Make trackable" button do in Services?
 
 It modifies the selected Service's settings in the registry "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\\\<SERVICE-NAME\>":
@@ -79,6 +81,8 @@ It modifies the selected Service's settings in the registry "HKEY_LOCAL_MACHINE\
 For the new values to take effect, you must restart the services that have been changed or restart the computer.
 
 (Some services already run with "-s \<SERVICE-NAME\>" argument by `SvcHost.exe`, so it's not necessary to make them explicitly traceable).
+
+***
 
 ### What is a Windows Filtering Platform?
 
