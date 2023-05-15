@@ -1,38 +1,47 @@
 ## FAQ
 
-### Why Fort Firewall doesn't block any programs after installation? 
+***
 
-Fort Firewall is in a "auto-learning" mode after installation.
+### Why doesn't Fort Firewall block any programs after installation? 
 
-It indicates about alerts in the tray system icon.
+Fort Firewall is in an "auto-learning" mode after installation.
 
-You have to change a `Filter Mode` to `Block`.
-And review the auto-allowed apps in the Programs window.
+It will display alerts in the system tray.
 
-(This initial behavior is for case, when you install it on a remote computer. So the connection will not be auto-blocked.)
+You need to change a `Filter mode` to `Block` and check the automatically allowed applications in the Programs window.
 
-### Windows 7 SP1 64-bit fails to install not digitally signed drivers
+(This initial behaviour is for when you install it on a remote computer, so that the connection is not automatically blocked).
+
+***
+
+### Windows 7 SP1 64-bit fails to install drivers that are not digitally signed
 
 See "[SHA-2 Code Signing Support for Windows 7](https://docs.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/3033929)".
 
-### Fort Firewall fails to install due a missing "msvcp\*.dll" or "api-ms-\*.dll"
+***
 
-Install the [latest Visual C++ x86 (32-bit!) redistributable](https://aka.ms/vs/17/release/vc_redist.x86.exe).
+### Fort Firewall fails to install due to a missing "msvcp\*.dll" or "api-ms-\*.dll"
 
-### Restrictions of Fort Firewall's 32-bit version
+Install the [latest Visual C++ x86 (32-bit!) redistributable package](https://aka.ms/vs/17/release/vc_redist.x86.exe).
 
-- Does not support `Dark Mode`
+***
 
-### Restrictions of the "Apply same rules to child processes" option
+### Limitations of the 32-bit version of Fort Firewall
 
-The "Apply same rules to child processes" option affects only new processes.
+- `Dark Mode` is not supported.
 
-So, you have to restart a program after changing its options.
+***
 
-### What the difference is between "Internet Addresses" and "Allowed Internet Addresses" on the "IP Addresses" tab?
+### Limitations of the "Apply same rules to child processes" option
 
-1. All FW rules act on "Internet Addresses" only.
-LAN addresses are immediately allowed by FW and not checked by app groups or speed limiter.
+The "Apply the same rules to child processes" option only affects new processes, so you need to restart a program after changing its options.
+
+***
+
+### What is the difference between "Internet Addresses" and "Allowed Internet Addresses" on the "IP Addresses" tab?
+
+1. All FW rules apply to "Internet Addresses" only.
+LAN addresses are allowed immediately by the FW and are not checked by application groups or speed limiter.
 
 For example here you can describe Internet addresses as:
 - "Include All" addresses,
@@ -46,7 +55,9 @@ For example here you can describe Internet addresses as:
     - "Exclude All" addresses,
     - but include wikipedia.com: "91.198.174.192".
 
-### Do the App rules take precedence over the Allowed Internet rules?
+***
+
+### Do the App rules override the Allowed Internet rules?
 
 #### Filtering steps:
 1) If **address** is 127.* or 255.255.255.255 and "Filter Local Addresses" is turned off, then _**PERMIT**_
@@ -65,27 +76,27 @@ It modifies the selected Service's settings in the registry "HKEY_LOCAL_MACHINE\
 - adds "-s \<SERVICE-NAME\>" argument to "ImagePath" value,
 - stores old "Type" & "ImagePath" values into "_Fort*" values.
 
-For the new values to take effect, you must restart the changed services or restart the computer.
+For the new values to take effect, you must restart the services that have been changed or restart the computer.
 
-(Some services already run with "-s \<SERVICE-NAME\>" argument by `SvcHost.exe`, so it's not necessary to explicitly make them trackable.)
+(Some services already run with "-s \<SERVICE-NAME\>" argument by `SvcHost.exe`, so it's not necessary to make them explicitly traceable).
 
 ### What is a Windows Filtering Platform?
 
 Windows Filtering Platform (WFP) is configured by installing providers of filter rules: [WFP Architecture](https://docs.microsoft.com/en-us/windows/win32/fwp/windows-filtering-platform-architecture-overview).
 
-All firewalls (that based on WFP) use a filters provider: standard Windows Firewall's (WFW) provider or create custom one.
+All firewalls (those based on WFP) use a filter provider: the default Windows Firewall (WFW) provider or a custom one.
 
 ```
-For example, WFC, Glasswire use WFW's standard provider.
-But SimpleWall, TinyWall use own provider.
+For example, WFC, Glasswire use WFP's default provider.
+But SimpleWall, TinyWall use their own provider.
 ```
 
 There is a [Filter Arbitration](https://docs.microsoft.com/en-us/windows/win32/fwp/filter-arbitration) mechanism to process multiple providers in WFP.
-(BTW, filter's weight is significant only inside of provider.)
+(BTW, the weight of the filter is only important within the provider.)
 
-Also, firewalls can use WFP's standard filtering mechanism or custom mechanism by using own kernel driver - [Callout driver](https://docs.microsoft.com/en-us/windows-hardware/drivers/network/callout-driver-programming-considerations).
+In addition, firewalls can use the standard WFP filtering mechanism or a custom mechanism using a custom kernel driver - [Callout driver](https://docs.microsoft.com/en-us/windows-hardware/drivers/network/callout-driver-programming-considerations).
 
 ```
-So, some other firewalls have own driver for flexible filtering.
+Therefore, some other firewalls have their own drivers for flexible filtering.
 For example, Fort Firewall, Portmaster, PeerBlock.
 ```
