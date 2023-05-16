@@ -1,4 +1,3 @@
-## Fort Firewall
 Fort Firewall is a user-friendly yet advanced security tool for Windows 7 and above.
 It offers easy-to-use protection for beginners and customizable options for experienced users.
 ***
