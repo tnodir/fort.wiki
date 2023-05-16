@@ -1,5 +1,3 @@
-## Architecture
-
 ### Driver
 
 Driver is mandatory to work the firewall properly.
