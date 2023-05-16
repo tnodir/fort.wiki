@@ -1,5 +1,3 @@
-## Translation
-
 ### [Crowdin](https://crowdin.com)
 - Ask to add a new language in the [Fort Firewall's Crowdin project](https://crowdin.com/project/fort-firewall)
 - Translate the strings for selected language
