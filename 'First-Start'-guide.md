@@ -20,10 +20,18 @@ Requirements
 
 ***
 
-~~# Installation~~
+# Installation
 
-~~### Step by step guide to install the software~~
-~~### Details of what the various options during installation mean~~
+### Step by step guide to install the software
+![fort_installation](https://github.com/tnodir/fort/assets/77551811/38924bb3-7baf-45db-a853-4fd970fcc77e)
+
+### Details of what the various options during installation mean
+- Windows Explorer integration
+> Adds an entry to the Windows Explorer right-click menu, making it easier to control applications
+- Windows Service
+> Installs Fort Firewall as a service for increased security and stability
+- Portable
+> Makes Fort Firewall portable, so that all settings and changes are saved in the installer folder, making it easier to transfer settings to another system.
 
 ***
 
