@@ -56,12 +56,12 @@ Fort Firewall has 5 filter modes:
 
 Filter Mode                       | New App | Disabled Group | Enabled Group
 -----------------------------------|---------|----------------|--------------
- Auto-Learn                        | Allow   | Block          | App's Action*
- Block, if not allowed             | Block   | Block          | App's Action*
- Allow, if not blocked             | Allow   | Allow          | App's Action*
- Ignore, if not blocked or allowed | Ignore  | Ignore         | App's Action*
+ Auto-Learn                        | Allow   | Block          | App Group Action*
+ Block, if not allowed             | Block   | Block          | App Group Action*
+ Allow, if not blocked             | Allow   | Allow          | App Group Action*
+ Ignore, if not blocked or allowed | Ignore  | Ignore         | App Group Action*
 
-*This means that everything depends on the user rules in the App Group.
+*This means that everything depends on the user rules in the Application Groups.
 
 <br>
 
