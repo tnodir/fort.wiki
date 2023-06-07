@@ -31,7 +31,7 @@ Requirements
 - Windows Service
 > Installs Fort Firewall as a service for increased security and stability
 - Portable
-> Makes Fort Firewall portable, so that all settings and changes are saved in the installer folder, making it easier to transfer settings to another system. Please don't remove the README.portable file. This will reverse the portability of the application.
+> Makes Fort Firewall portable, so that all settings and changes are saved in the installer folder, making it easier to transfer settings to another system.
 
 ***
 
