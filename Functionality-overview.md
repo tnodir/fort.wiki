@@ -35,3 +35,10 @@ Fort Firewall includes a simple graphical display of bandwidth usage, making it 
 With the ability to add your own custom icons, Fort Firewall allows you to personalize the look and feel of your firewall.
 
 ![image](https://user-images.githubusercontent.com/77551811/237059665-091c7109-9bb7-49f5-b8a0-8787a53174f4.png)
+
+***
+Fort Firewall offers a portable installation option, which provides the advantage of being able to use the software on any system without a full installation. This enhances flexibility, as you can carry it on a USB stick or other portable devices. Furthermore, it leaves no trace on the host system, enhancing privacy.
+<br>Please don't remove the README.portable file as this will reverse the portability of the application.
+<br>The correct way to uninstall Fort Firewall is as follows
+- Open the 'My Fort' window and uninstall the driver from there.
+- Delete the folder that contains application files.
