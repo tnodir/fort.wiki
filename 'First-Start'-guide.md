@@ -31,7 +31,7 @@ Requirements
 - Windows Service
 > Installs Fort Firewall as a service for increased security and stability
 - Portable
-> Makes Fort Firewall portable, so that all settings and changes are saved in the installer folder, making it easier to transfer settings to another system.
+> Makes Fort Firewall portable, so that all settings and changes are saved in the installer folder, making it easier to transfer settings to another system. Please don't remove the README.portable file. This will reverse the portability of the application.
 
 ***
 
@@ -43,8 +43,8 @@ Fort Firewall has 5 filter modes:
 
 - Auto-Learn
 > All apps are allowed, except the blocked apps. Disabled App Groups are blocked.
-~~- Ask To Connect~~
-> Not yet implemented
+- Ask To Connect
+> !Not yet implemented!
 - Block, if not allowed
 > All apps are blocked, except the allowed apps. Disabled App Groups are blocked.
 - Allow, if not blocked
