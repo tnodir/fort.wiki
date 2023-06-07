@@ -35,9 +35,39 @@ Requirements
 
 ***
 
-~~# Basic Configuration~~
+# Basic Configuration
 
-~~### Setting up initial rules (default deny, allowing specific programs)~~
+### How Fort Firewall works by default
+Fort Firewall has 5 filter modes:
+<br><br>![image](https://github.com/tnodir/fort/assets/77551811/d31c549a-95e9-4cbe-bb43-71685965df4a)
+
+- Auto-Learn
+> All apps are allowed, except the blocked apps. Disabled App Groups are blocked.
+~~- Ask To Connect~~
+> Not yet implemented
+- Block, if not allowed
+> All apps are blocked, except the allowed apps. Disabled App Groups are blocked.
+- Allow, if not blocked
+> All apps are allowed, except the blocked apps. Disabled App Groups are allowed.
+- Ignore, if not blocked or allowed
+> Any new apps will be ignored and will not appear in the 'Programs' window.
+
+<br>
+
+Filter Mode                       | New App | Disabled Group | Enabled Group
+-----------------------------------|---------|----------------|--------------
+ Auto-Learn                        | Allow   | Block          | App's Action*
+ Block, if not allowed             | Block   | Block          | App's Action*
+ Allow, if not blocked             | Allow   | Allow          | App's Action*
+ Ignore, if not blocked or allowed | Ignore  | Ignore         | App's Action*
+
+*This means that everything depends on the user rules in the App Group.
+
+<br>
+
+**By default, the Fort Firewall operates in 'Auto-Learn' mode.**
+<br>So if you want better security, the best practice is to use 'Block, if not allowed' and manually allow any new applications that you trust.
+
 ~~### Explanation of common firewall features and their usage~~
 ~~### Discuss the need for frequent updates and where/how to set that up~~
 
