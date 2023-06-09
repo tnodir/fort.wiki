@@ -90,7 +90,7 @@ See the [details](https://github.com/tnodir/fort/wiki/Custom-icons).
 
 Fort Firewall offers a portable installation option, which provides the advantage of being able to use the software on any system without a full installation. This enhances flexibility, as you can carry it on a USB stick or other portable devices. Furthermore, it leaves no trace on the host system, enhancing privacy.
 
-Please don't remove the README.portable file as this will reverse the portability of the application!
+Please don't remove the `README.portable` file, as this will reverse the portability of the application!
 
 The correct way to uninstall Fort Firewall is as follows:
 - Open the 'My Fort' window and uninstall the driver from there.
