@@ -161,7 +161,7 @@ By organizing IP addresses into Zones, you can easily create and manage specific
 
 At the user's request, Fort Firewall has a built-in function to store traffic statistics. This functionality enables users to keep track of their network activity, providing valuable insights into data usage, connection patterns, and potential security threats.
 
-![Picture6](https://user-images.githubusercontent.com/77551811/237049034-a3d39191-d78f-4903-9a51-14db5f9ed6e2.png)
+![image](https://github.com/tnodir/fort/assets/77551811/a7a43959-df1d-4135-9887-19dafb13c679)
 
 ### Traffic Graph
 
@@ -170,6 +170,8 @@ Fort Firewall includes a simple graphical display of bandwidth usage, making it 
 With this intuitive feature, users can easily monitor their bandwidth usage, identify potential bottlenecks or congestions, and make informed decisions about managing their network connections for optimal performance.
 
 ![Picture7](https://user-images.githubusercontent.com/77551811/237049079-cabf17c7-852c-4e61-bbd4-330591646cc9.png)
+
+![image](https://github.com/tnodir/fort/assets/77551811/e4bc04e3-ad76-4de7-b397-c06ce0e14b0c)
 
 ## The need for frequent updates and where/how to set up the update
 
