@@ -60,7 +60,7 @@ Fort Firewall has 5 filter modes:
 - Auto-Learn
 > All apps are allowed, except the blocked apps. Disabled App Groups are blocked.
 
-~~- Ask To Connect
+- ~~Ask To Connect
 > !Not yet implemented!
 
 - Block, if not allowed
