@@ -183,9 +183,9 @@ First you need to go to Zones and enable the 'Update Checker' task.
 
 You can run the check manually by clicking on the 'Run' button. Alternatively, you can wait for the specified time.
 
-If the new update is found, you will receive a notification in the 'Options' tab.
+If the new update is found, you will receive a notification in the 'My Fort' window.
 
-![image](https://github.com/tnodir/fort/assets/77551811/19c9c177-72de-4df6-a441-e29754a9b82b)
+![photo_5195373032187743337_x](https://github.com/tnodir/fort/assets/116720219/c1d20d82-e29f-44c4-9dc5-4545a170aeb6)
 
 ***
 
