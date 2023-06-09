@@ -151,6 +151,7 @@ First you need to go to Zones and enable the 'Update Checker' task.
 ![image](https://github.com/tnodir/fort/assets/77551811/928bea64-6245-4fb5-8765-daa39c061bca)
 
 You can run the check manually by clicking on the 'Run' button. Alternatively, you can wait for the specified time.
+
 If the new update is found, you will receive a notification in the 'Options' tab.
 
 ![image](https://github.com/tnodir/fort/assets/77551811/19c9c177-72de-4df6-a441-e29754a9b82b)
@@ -170,12 +171,20 @@ If the new update is found, you will receive a notification in the 'Options' tab
 
 ***
 
-~~# Maintenance and Support~~
-~~### Details about regular updates~~
-~~### Contact information for support if issues arise~~
-~~### Where to look for FAQs or common issues~~
+# Maintenance and Support
+
+### Details about regular updates
+
+Nodir Temirkhodjaev generously maintains Fort Firewall in his spare time, offering this service completely free of charge.
+
+Users are encouraged to donate as a way to support both the author and the continued development of the firewall they rely on.
+
+### Contact information for support if issues arise
+
+If you encounter a problem or have an idea for improvement, you can submit it [here](https://github.com/tnodir/fort/issues).
+
+### Where to look for FAQs or common issues
+
+[FAQ](https://github.com/tnodir/fort/wiki/FAQ)
 
 ***
-
-~~# Appendices~~
-~~### Glossary of terms~~
