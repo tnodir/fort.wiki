@@ -1,6 +1,6 @@
 # Introduction
 
-### Brief overview of the guide
+## Brief overview of the guide
 
 Welcome to the 'First Start' guide for our Fort Firewall. This guide will walk you through the key steps to install, configure, and maintain our firewall. 
 
@@ -8,13 +8,13 @@ You'll learn why a firewall is essential, check system compatibility, go through
 
 Whether you're a personal user or an IT professional, this guide aims to make the process easy and understandable.
 
-### The importance of a firewall
+## The importance of a firewall
 
 A firewall is essential as it serves as a protective barrier between your network and potential cyber threats. While antivirus software may occasionally miss malware, a properly configured firewall ensures that such overlooked malware cannot communicate with the outside world or connect to command and control (C2) servers.
 
 By controlling network traffic and preventing unauthorized access, firewall safeguard against hacking attempts, viruses, and data breaches, making it an essential layer of digital protection.
 
-### System Requirements
+## System Requirements
 
 #### Supported OS versions
 
@@ -33,11 +33,11 @@ By controlling network traffic and preventing unauthorized access, firewall safe
 
 # Installation
 
-### Step by step guide to install the software
+## Step by step guide to install the software
 
 ![fort_installation](https://github.com/tnodir/fort/assets/77551811/38924bb3-7baf-45db-a853-4fd970fcc77e)
 
-### Details of what the various options during installation mean
+## Details of what the various options during installation mean
 
 - Windows Explorer integration
 > Adds an entry to the Windows Explorer right-click menu, making it easier to control applications
@@ -52,7 +52,7 @@ By controlling network traffic and preventing unauthorized access, firewall safe
 
 # Basic Configuration
 
-### How Fort Firewall works by default
+## How Fort Firewall works by default
 
 Fort Firewall has 5 filter modes:
 <br><br>![image](https://github.com/tnodir/fort/assets/77551811/d31c549a-95e9-4cbe-bb43-71685965df4a)
@@ -88,8 +88,72 @@ Filter Mode                        | New App | Disabled Group | Enabled Group
 **By default, the Fort Firewall operates in 'Auto-Learn' mode.**
 <br>So if you want better security, the best practice is to use 'Block, if not allowed' and manually allow any new applications that you trust.
 
-~~### Explanation of common firewall features and their usage~~
-~~### Discuss the need for frequent updates and where/how to set that up~~
+## Explanation of common firewall features and their usage
+
+### Programs management
+
+![image](https://github.com/tnodir/fort/assets/77551811/b7ef57d8-82e2-4781-a41c-4afe8c5a7934)
+
+Fort Firewall has several options for the blocking/allowing or even killing of processes.
+
+### Application Groups
+
+By monitoring inbound and outbound network traffic, Fort Firewall effectively filters IP addresses and application groups. It allows you to create rules to block or permit specific IP addresses and control app groups' access to the internet.
+
+Additionally, it supports wildcards in program path names, enabling flexible rule creation for various applications. This ensures a secure and customized browsing experience, tailored to your needs.
+
+![Picture2](https://user-images.githubusercontent.com/77551811/237048735-f38854c3-ead5-43f3-98ac-760a7f4efcb1.png)
+
+### Windows Explorer integration
+
+It offers seamless Windows Explorer integration, making it even easier for users to manage and block applications. With this integration, users can simply right-click on a file in Windows Explorer and access Fort Firewall's options directly from the context menu.
+
+This allows users to quickly set up custom rules, block or unblock applications, and adjust settings without needing to open the main Fort Firewall interface.
+
+![Picture1](https://user-images.githubusercontent.com/77551811/237048597-d1cf6ee7-b284-4a1d-972e-6fa1693cb860.png)
+
+### Speed limits
+
+As well as filtering IP addresses and controlling application groups' access to the web, Fort Firewall also allows you to apply speed limits to application groups.
+
+By setting custom bandwidth limits, you can manage and prioritize network usage for different applications, ensuring optimal performance and preventing network congestion.
+
+![Picture4](https://user-images.githubusercontent.com/77551811/237048881-94d91481-f5fe-4365-afa7-18f43cb68df8.png)
+
+### Zones
+
+Fort Firewall offers a unique feature called "Zones" that allows you to block IP addresses more efficiently. Zones are user-defined groups of IP addresses or IP ranges with a shared set of rules.
+
+By organizing IP addresses into Zones, you can easily create and manage specific rules for blocking or allowing access to these groups. This simplifies the process of filtering out unwanted traffic and enhances the security of your browsing experience.
+
+![Picture5](https://user-images.githubusercontent.com/77551811/237048977-368aedf9-94dc-48bd-bb5f-d9a70094e310.png)
+
+### Traffic Statistics
+
+At the user's request, Fort Firewall has a built-in function to store traffic statistics. This functionality enables users to keep track of their network activity, providing valuable insights into data usage, connection patterns, and potential security threats.
+
+![Picture6](https://user-images.githubusercontent.com/77551811/237049034-a3d39191-d78f-4903-9a51-14db5f9ed6e2.png)
+
+### Traffic Graph
+
+Fort Firewall includes a simple graphical display of bandwidth usage, making it easy for users to visualize and understand their network activity. This visual representation showcases real-time data transfer rates, highlighting both incoming and outgoing traffic.
+
+With this intuitive feature, users can easily monitor their bandwidth usage, identify potential bottlenecks or congestions, and make informed decisions about managing their network connections for optimal performance.
+
+![Picture7](https://user-images.githubusercontent.com/77551811/237049079-cabf17c7-852c-4e61-bbd4-330591646cc9.png)
+
+## The need for frequent updates and where/how to set up the update
+
+Updating Fort Firewall to the latest version ensures optimal security, compatibility, and functionality by addressing bugs, vulnerabilities, and introducing new features.
+
+First you need to go to Zones and enable the 'Update Checker' task.
+
+![image](https://github.com/tnodir/fort/assets/77551811/928bea64-6245-4fb5-8765-daa39c061bca)
+
+You can run the check manually by clicking on the 'Run' button. Alternatively, you can wait for the specified time.
+If the new update is found, you will receive a notification in the 'Options' tab.
+
+![image](https://github.com/tnodir/fort/assets/77551811/19c9c177-72de-4df6-a441-e29754a9b82b)
 
 ***
 
