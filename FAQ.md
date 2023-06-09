@@ -100,36 +100,3 @@ In addition, firewalls can use the standard WFP filtering mechanism or a custom 
 Therefore, some other firewalls have their own drivers for flexible filtering.
 For example, Fort Firewall, Portmaster, PeerBlock.
 ```
-
-***
-
-### Formatting of application rules within Application Groups
-
-Fort Firewall provides a user-friendly, efficient, and robust rule editing feature for effectively blocking applications.
-Firewall rules can be formatted using a pattern format similar to the one described in [the Git documentation for .gitignore files](https://git-scm.com/docs/gitignore#_pattern_format). This format allows for specifying patterns to match files or directories.
-
-- For example, to create a rule for the file "C:\Downloads\test.exe" using this format, you can use the following pattern:
-`C:\Downloads\test.exe`
-
-- To create a rule that blocks all .exe files in the "C:\Downloads" directory:
-`C:\Downloads\*.exe`
-
-- To create a rule that blocks all files in the "C:\Downloads\" folder and its subdirectories: 
-`C:\Downloads\**`
-
-- To create a rule that blocks all files in one-level subdirectories of the "C:\Downloads\" folder: 
-`C:\Downloads\*\*.exe`
-
-- To create a rule that blocks all files with the ".exe" extension in any subdirectory of "C:\Downloads": 
-`C:\Downloads\**\*.exe`
-
-- To create a rule that blocks any file named "secret.exe" in any location:
-`**\secret.exe`
-
-- To create a rule that blocks any file located in the folder "Downloads" on all drives: 
-`?:\Downloads\**`
-
-- To create a rule that blocks any file located in the folder "Downloads" on specific drives: 
-`[CD]:\Downloads\**`
-
-Please keep in mind that you can use the forward slash `/` and backward slash `\` at your own discretion.
