@@ -88,6 +88,9 @@ Filter Mode                        | New App | Disabled Group | Enabled Group
 **By default, the Fort Firewall operates in 'Auto-Learn' mode.**
 <br>So if you want better security, the best practice is to use 'Block, if not allowed' and manually allow any new applications that you trust.
 
+Example -
+If you have *Filter Mode* set to **Block if not allowed**, then if the application is unknown to Fort Firewall, it will be added to *Programs* with and *exclamation mark* and *Blocked state*. The exclamation mark is used to notify the user that the new application has appeared.
+
 ## Explanation of common firewall features and their usage
 
 ### Programs management
@@ -199,9 +202,19 @@ If the new update is found, you will receive a notification in the 'My Fort' win
 
 ***
 
-~~# Advanced Features~~
+# Advanced Features
+Deep dive into more complex features of the firewall software.
 
-~~### Deep dive into more complex features of the firewall software~~
+## Windows services management
+
+![image](https://github.com/tnodir/fort/assets/77551811/b97d30cf-cb5d-463f-a955-6030074f9bfa)
+
+The *Services* tab in the *Programs* window shows all the services used by SvcHost.exe, so you can make them *Trackable* by selecting the appropriate button, or add them to the *Programs* window by clicking the *Add Program* button (very rarely needed on Windows 10+).
+<br>This will make them start in a separate process.
+<br>Internet access for the services is managed from the *Programs* window.
+
+***
+
 ~~### How and when to use these features (VPN integration, Intrusion Detection System, etc.)~~
 
 ***
