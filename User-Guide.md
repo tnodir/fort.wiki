@@ -209,7 +209,7 @@ Deep dive into more complex features of the firewall software.
 
 ![image](https://github.com/tnodir/fort/assets/77551811/b97d30cf-cb5d-463f-a955-6030074f9bfa)
 
-The *Services* tab in the *Programs* window shows all the services used by SvcHost.exe, so you can make them *Trackable* by selecting the appropriate button, or add them to the *Programs* window by clicking the *Add Program* button (very rarely needed on Windows 10+).
+The *Services* tab in the *Programs* window shows all the services used by SvcHost.exe, so you can make them *Trackable* by selecting the appropriate button (very rarely needed on Windows 10+), or add them to the *Programs* window by clicking the *Add Program* button.
 <br>This will make them start in a separate process.
 <br>Internet access for the services is managed from the *Programs* window.
 
