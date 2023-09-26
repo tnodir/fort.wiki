@@ -35,5 +35,6 @@ Fort Firewall offers a portable installation option, which provides the advantag
 Please don't remove the `README.portable` file, as this will reverse the portability of the application!
 
 The correct way to uninstall Fort Firewall is as follows:
-- Open the 'My Fort' window and uninstall the driver from there.
+- Run the Fort Firewall as Administrator.
+- Open the 'My Fort' window and `Remove` the driver from there.
 - Delete the application folder.
