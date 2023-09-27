@@ -45,7 +45,7 @@ By controlling network traffic and preventing unauthorized access, firewall safe
 - Windows Service
 > Installs Fort Firewall as a service for increased security and stability
 
-- Portable
+- [Portable](https://github.com/tnodir/fort/wiki/Functionality-overview#portability)
 > Makes Fort Firewall portable, so that all settings and changes are saved in the installer folder, making it easier to transfer settings to another system.
 
 ***
