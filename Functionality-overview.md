@@ -39,3 +39,12 @@ The correct way to uninstall Fort Firewall is as follows:
 - Open the 'My Fort' window and click on Portable: `Uninstall` button.
 - Close the running Fort Firewall.
 - Delete the Fort Firewall application's folder.
+
+***
+
+### Password Protection
+Password protection of settings enhances security by requiring a password to access and modify critical firewall configurations, effectively preventing unauthorized changes. This safeguard ensures that only authorized users can manage the firewall settings, strengthening system security.
+
+![image](https://github.com/tnodir/fort/assets/77551811/6ff2dc46-99ba-41cc-9853-5a7294f4c5af)
+
+![image](https://github.com/tnodir/fort/assets/77551811/63f8ae75-ff37-4550-8f7d-92a5461c2457)
