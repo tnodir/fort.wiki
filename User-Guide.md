@@ -176,6 +176,13 @@ At the user's request, Fort Firewall has a built-in function to store traffic st
 
 ![image](https://github.com/tnodir/fort/assets/77551811/a7a43959-df1d-4135-9887-19dafb13c679)
 
+### Blocked connections
+
+In the Statistics window, you'll also discover a 'Blocked connections' tab, where you can view a list of processes along with their respective source and destination IP addresses, as well as timestamps.
+
+![image](https://github.com/tnodir/fort/assets/77551811/7bcca9f5-bd9d-4910-8994-d517ab9e718c)
+
+
 ### Traffic Graph
 
 Fort Firewall includes a simple graphical display of bandwidth usage, making it easy for users to visualize and understand their network activity. This visual representation showcases real-time data transfer rates, highlighting both incoming and outgoing traffic.
