@@ -178,7 +178,8 @@ At the user's request, Fort Firewall has a built-in function to store traffic st
 
 ### Blocked connections
 
-In the Statistics window, you'll also discover a 'Blocked connections' tab, where you can view a list of processes along with their respective source and destination IP addresses, as well as timestamps.  
+In the Statistics window, you'll also discover a 'Blocked connections' tab, where you can view a list of processes along with their respective source and destination IP addresses, as well as timestamps.
+
 Additionally, in the 'Dir.' (direction) column, the block reason is displayed as an icon, and you can see the corresponding text by hovering your mouse over this icon.
 
 ![image](https://github.com/tnodir/fort/assets/77551811/471816da-d1b2-41db-94cf-33e4adff56ae)
