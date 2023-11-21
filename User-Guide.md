@@ -143,8 +143,8 @@ You can block IP addresses in the *Options* > *IP Addresses* > right part of the
 ![image](https://github.com/tnodir/fort/assets/77551811/ae1573da-79db-49f1-8894-da8e12ae5ded)
 
 Note that there are two tabs in the IP Addresses options:
-- **Internet Addresses** - used to block ranges of IP addresses. By default, Local Area Network (LAN) addresses are excluded and not blocked/filtered.
-- **Allowed Internet Addresses** - this tab is used to block or explicitly allow IP addresses and ranges.
+- **Internet Addresses** - used to define IP addresses of Internet. By default, Local Area Network (LAN) addresses are excluded and not blocked/filtered.
+- **Allowed Internet Addresses** - this tab is used to block or explicitly allow IP addresses and ranges of Internet.
 
 ### Windows Explorer integration
 
