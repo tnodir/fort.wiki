@@ -2,7 +2,8 @@
 
 ### Visual Studio
 - latest Visual Studio Community Edition or just Build Tools for Visual Studio
-- Windows Driver Kit (WDK), same version as Visual Studio's SDK
+- latest Visual Studio SDK
+- Windows Driver Kit (WDK), same version as Visual Studio SDK
 
 ### Qt (for UI)
 - latest Qt 6 and QtCreator
@@ -22,7 +23,7 @@ Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) b
 - Open the `<PATH-TO>\fort\src\FortFirewall.pro` in QtCreator
 - Select "Release" configuration
 - Turn on the "Shadow build"
-- Change "Build directory" to `<PATH-TO>\fort\build-win10`
+- Change "Build directory" to `<PATH-TO>\fort\build-win10` (the folder will be auto-created on building later)
 - Build it
 - The `<PATH-TO>\fort\build-win10\ui_bin\FortFirewall.exe` will be created!
 
