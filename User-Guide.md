@@ -47,7 +47,7 @@ By controlling network traffic and preventing unauthorized access, firewall safe
 > Installs Fort Firewall as a service for increased security and stability
 
 - [Portable](https://github.com/tnodir/fort/wiki/Functionality-overview#portability)
-> Makes Fort Firewall portable, so that all settings and changes are saved in the installer folder, making it easier to transfer settings to another system.
+> Makes Fort Firewall portable, so that all settings and changes are saved in the installed folder, making it easier to transfer settings to another system.
 
 ***
 
@@ -90,7 +90,7 @@ Filter Mode                        | New App | Disabled Group | Enabled Group
 <br>So if you want better security, the best practice is to use 'Block, if not allowed' and manually allow any new applications that you trust.
 
 Example -
-If you have *Filter Mode* set to **Block if not allowed**, then if the application is unknown to Fort Firewall, it will be added to *Programs* with and *exclamation mark* and *Blocked state*. The exclamation mark is used to notify the user that the new application has appeared.
+If you have *Filter Mode* set to **Block if not allowed**, then if the application is unknown to Fort Firewall, it will be added to *Programs* with an *exclamation mark* and *Blocked state*. The exclamation mark is used to notify the user that the new application has appeared.
 
 ## Explanation of common firewall features and their usage
 
