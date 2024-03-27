@@ -84,10 +84,9 @@ Filter Mode                        | New App | Disabled Group | Enabled Group
 
 *This means that everything depends on the user rules in the Application Groups.
 
-<br>
+### By default, the Fort Firewall operates in 'Auto-Learn' mode.
 
-**By default, the Fort Firewall operates in 'Auto-Learn' mode.**
-<br>So if you want better security, the best practice is to use 'Block, if not allowed' and manually allow any new applications that you trust.
+So if you want better security, the best practice is to use 'Block, if not allowed' and manually allow any new applications that you trust.
 
 Example -
 If you have *Filter Mode* set to **Block if not allowed**, then if the application is unknown to Fort Firewall, it will be added to *Programs* with an *exclamation mark* and *Blocked state*. The exclamation mark is used to notify the user that the new application has appeared.
