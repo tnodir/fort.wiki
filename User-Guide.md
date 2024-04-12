@@ -26,7 +26,7 @@ By controlling network traffic and preventing unauthorized access, firewall safe
 
 #### Requirements
 
-  - Latest [Visual C++ x86 (32-bit!) redistributable package](https://aka.ms/vs/17/release/vc_redist.x86.exe)
+  - Latest [Visual C++ redistributable package](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
   - Windows 10+: Disabled [HVCI (Core Isolation)](https://github.com/tnodir/fort/discussions/40)
   - Windows 7: [KB4474419](https://learn.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/3033929)
 
