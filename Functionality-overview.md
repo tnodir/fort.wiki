@@ -73,3 +73,4 @@ Password protection of settings enhances security by requiring a password to acc
  SvcHost services handling                                   |  +  |  ?  |  +  |  -  |  -  |  -  |  -  |
  Effective IP list handling with thousands addresses         |  +  |  -  |  ?  |  -  |  -  |  -  |  ?  |
  Boot time filter                                            |  +  |  ?  |  ?  |  ?  |  +  |  -  |  ?  |
+ Password protection of settings                             |  +  |  +  |  ?  |  +  |  -  |  ?  |  ?  |
