@@ -58,7 +58,7 @@ Password protection of settings enhances security by requiring a password to acc
 - NL: NetLimiter
 - TW: TinyWall
 - Sw: Simplewall
-- GW: Glasswire
+- GW: GlassWire
 
  Feature                                                     | FFw | WFC | NL  | TW  | Sw  | GW  |
 -------------------------------------------------------------|-----|-----|-----|-----|-----|-----|
