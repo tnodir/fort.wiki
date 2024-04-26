@@ -53,12 +53,12 @@ Password protection of settings enhances security by requiring a password to acc
 
 ### Comparison with other firewalls
 
-- FFw: Fort Firewall
-- WFC: Binisoft Windows Firewall Control
-- NL: NetLimiter
-- TW: TinyWall
-- Sw: Simplewall
-- GW: GlassWire
+- FFw: [Fort Firewall](https://github.com/tnodir/fort)
+- WFC: [Binisoft Windows Firewall Control](https://binisoft.org/wfc)
+- NL: [NetLimiter](https://www.netlimiter.com)
+- TW: [TinyWall](https://tinywall.pados.hu)
+- Sw: [Simplewall](https://github.com/henrypp/simplewall)
+- GW: [GlassWire](https://www.glasswire.com)
 
  Feature                                                     | FFw | WFC | NL  | TW  | Sw  | GW  |
 -------------------------------------------------------------|-----|-----|-----|-----|-----|-----|
