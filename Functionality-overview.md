@@ -59,16 +59,17 @@ Password protection of settings enhances security by requiring a password to acc
 - TW: [TinyWall](https://tinywall.pados.hu)
 - Sw: [Simplewall](https://github.com/henrypp/simplewall)
 - GW: [GlassWire](https://www.glasswire.com)
+- Pm: [Portmaster](https://github.com/safing/portmaster)
 
- Feature                                                     | FFw | WFC | NL  | TW  | Sw  | GW  |
--------------------------------------------------------------|-----|-----|-----|-----|-----|-----|
- Has own driver (based on WFP)                               |  +  |  -  |  +  |  -  |  -  |  +  |
- Network rules per program                                   |  -  |  +  |  +  |  +  |  +  |  -  |
- Pause connection on notification                            |  -  |  -  |  +  |  -  |  -  |  -  |
- Wildcards in program paths                                  |  +  |  ~  |  +  |  -  |  -  |  -  |
- Speed limiting                                              |  +  |  -  |  +  |  -  |  -  |  -  |
- Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |
- Traffic statistics                                          |  +  |  -  |  +  |  -  |  -  |  +  |
- SvcHost services handling                                   |  +  |  ?  |  +  |  -  |  -  |  -  |
- Effective IP list handling with thousands addresses         |  +  |  -  |  ?  |  -  |  -  |  -  |
- Boot time filter                                            |  +  |  ?  |  ?  |  ?  |  +  |  -  |
+ Feature                                                     | FFw | WFC | NL  | TW  | Sw  | GW  | Pm  |
+-------------------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|
+ Has own driver (based on WFP)                               |  +  |  -  |  +  |  -  |  -  |  +  |  +  |
+ Network rules per program                                   |  -  |  +  |  +  |  +  |  +  |  -  |  +  |
+ Pause connection on notification                            |  -  |  -  |  +  |  -  |  -  |  -  |  +  |
+ Wildcards in program paths                                  |  +  |  ~  |  +  |  -  |  -  |  -  |  -  |
+ Speed limiting                                              |  +  |  -  |  +  |  -  |  -  |  -  |  -  |
+ Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |  -  |
+ Traffic statistics                                          |  +  |  -  |  +  |  -  |  -  |  +  |  +  |
+ SvcHost services handling                                   |  +  |  ?  |  +  |  -  |  -  |  -  |  -  |
+ Effective IP list handling with thousands addresses         |  +  |  -  |  ?  |  -  |  -  |  -  |  ?  |
+ Boot time filter                                            |  +  |  ?  |  ?  |  ?  |  +  |  -  |  ?  |
