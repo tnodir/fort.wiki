@@ -48,3 +48,25 @@ Password protection of settings enhances security by requiring a password to acc
 ![image](https://github.com/tnodir/fort/assets/77551811/6ff2dc46-99ba-41cc-9853-5a7294f4c5af)
 
 ![image](https://github.com/tnodir/fort/assets/77551811/63f8ae75-ff37-4550-8f7d-92a5461c2457)
+
+***
+
+### Comparison with other firewalls
+
+- FFw: Fort Firewall
+- WFC: Binisoft Windows Firewall Control
+- NL: NetLimiter
+- TW: TinyWall
+- Sw: Simplewall
+- GW: Glasswire
+
+ Feature                                                     | FFw | WFC | NL  | TW  | Sw  | GW  |
+-------------------------------------------------------------|-----|-----|-----|-----|-----|-----|
+ Network rules per program                                   |  -  |  +  |  +  |  +  |  +  |  -  |
+ Wildcards in program paths                                  |  +  |  ~  |  +  |  -  |  -  |  -  |
+ Speed limiting                                              |  +  |  -  |  +  |  -  |  -  |  -  |
+ Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |
+ Traffic statistics                                          |  +  |  -  |  +  |  -  |  -  |  +  |
+ SvcHost services handling                                   |  +  |  ?  |  +  |  -  |  -  |  -  |
+ Effective IP list handling with thousands addresses         |  +  |  -  |  ?  |  -  |  -  |  -  |
+ Boot time filter                                            |  +  |  ?  |  ?  |  ?  |  +  |  -  |
