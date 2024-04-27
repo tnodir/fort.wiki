@@ -60,18 +60,19 @@ Password protection of settings enhances security by requiring a password to acc
 - Sw: [Simplewall](https://github.com/henrypp/simplewall)
 - GW: [GlassWire](https://www.glasswire.com)
 - Pm: [Portmaster](https://github.com/safing/portmaster)
+- PB: [PeerBlock](https://www.peerblock.com)
 
- Feature                                                     | FFw | WFC | NL  | TW  | Sw  | GW  | Pm  |
--------------------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|
- Has own driver (based on WFP)                               |  +  |  -  |  +  |  -  |  -  |  +  |  +  |
- Network rules per program                                   |  -  |  +  |  +  |  +  |  +  |  -  |  +  |
- Pause connection on notification                            |  -  |  -  |  +  |  -  |  -  |  -  |  +  |
- Wildcards in program paths                                  |  +  |  ~  |  +  |  -  |  -  |  -  |  -  |
- Speed limiting                                              |  +  |  -  |  +  |  -  |  -  |  -  |  -  |
- Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |  -  |
- Traffic statistics                                          |  +  |  -  |  +  |  -  |  -  |  +  |  +  |
- SvcHost services handling                                   |  +  |  ?  |  +  |  -  |  -  |  -  |  -  |
- Effective IP list filtering with thousands addresses        |  +  |  -  |  ?  |  -  |  -  |  -  |  ?  |
- Boot time filter                                            |  +  |  ?  |  ?  |  ?  |  +  |  -  |  ?  |
- Password protection of settings                             |  +  |  +  |  ?  |  +  |  -  |  ?  |  ?  |
- Separate Windows Service                                    |  +  |  +  |  +  |  +  |  -  |  +  |  +  |
+ Feature                                                     | FFw | WFC | NL  | TW  | Sw  | GW  | Pm  | PB  |
+-------------------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|-----|
+ Has own driver (based on WFP)                               |  +  |  -  |  +  |  -  |  -  |  +  |  +  |  +  |
+ Network rules per program                                   |  -  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
+ Pause connection on notification                            |  -  |  -  |  +  |  -  |  -  |  -  |  +  |  -  |
+ Wildcards in program paths                                  |  +  |  ~  |  +  |  -  |  -  |  -  |  -  |  -  |
+ Speed limiting                                              |  +  |  -  |  +  |  -  |  -  |  -  |  -  |  -  |
+ Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |
+ Traffic statistics                                          |  +  |  -  |  +  |  -  |  -  |  +  |  +  |  -  |
+ SvcHost services handling                                   |  +  |  ?  |  +  |  -  |  -  |  -  |  -  |  -  |
+ Effective IP list filtering with thousands addresses        |  +  |  -  |  ?  |  -  |  -  |  -  |  ?  |  +  |
+ Boot time filter                                            |  +  |  ?  |  ?  |  ?  |  +  |  -  |  ?  |  ?  |
+ Password protection of settings                             |  +  |  +  |  ?  |  +  |  -  |  ?  |  ?  |  -  |
+ Separate Windows Service                                    |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
