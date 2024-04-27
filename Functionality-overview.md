@@ -71,7 +71,7 @@ Password protection of settings enhances security by requiring a password to acc
  Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |  -  |
  Traffic statistics                                          |  +  |  -  |  +  |  -  |  -  |  +  |  +  |
  SvcHost services handling                                   |  +  |  ?  |  +  |  -  |  -  |  -  |  -  |
- Effective IP list handling with thousands addresses         |  +  |  -  |  ?  |  -  |  -  |  -  |  ?  |
+ Effective IP list filtering with thousands addresses        |  +  |  -  |  ?  |  -  |  -  |  -  |  ?  |
  Boot time filter                                            |  +  |  ?  |  ?  |  ?  |  +  |  -  |  ?  |
  Password protection of settings                             |  +  |  +  |  ?  |  +  |  -  |  ?  |  ?  |
  Separate Windows Service                                    |  +  |  +  |  +  |  +  |  -  |  +  |  +  |
