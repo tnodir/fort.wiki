@@ -54,25 +54,25 @@ Password protection of settings enhances security by requiring a password to acc
 ### Comparison with other firewalls
 
 - FFw: [Fort Firewall](https://github.com/tnodir/fort)
-- WFC: [Binisoft Windows Firewall Control](https://binisoft.org/wfc)
 - NL: [NetLimiter](https://www.netlimiter.com)
+- WFC: [Binisoft Windows Firewall Control](https://binisoft.org/wfc)
 - TW: [TinyWall](https://tinywall.pados.hu)
 - Sw: [Simplewall](https://github.com/henrypp/simplewall)
 - GW: [GlassWire](https://www.glasswire.com)
 - Pm: [Portmaster](https://github.com/safing/portmaster)
 - PB: [PeerBlock](https://www.peerblock.com)
 
- Feature                                                     | FFw | WFC | NL  | TW  | Sw  | GW  | Pm  | PB  |
+ Feature                                                     | FFw | NL  | WFC | TW  | Sw  | GW  | Pm  | PB  |
 -------------------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|-----|
- Has own driver (based on WFP)                               |  +  |  -  |  +  |  -  |  -  |  +  |  +  |  +  |
+ Has own driver (based on WFP)                               |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  +  |
  Network rules per program                                   |  -  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
- Pause connection on notification                            |  -  |  -  |  +  |  -  |  -  |  -  |  +  |  -  |
- Wildcards in program paths                                  |  +  |  ~  |  +  |  -  |  -  |  -  |  -  |  -  |
- Speed limiting                                              |  +  |  -  |  +  |  -  |  -  |  -  |  -  |  -  |
+ Pause connection on notification                            |  -  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
+ Wildcards in program paths                                  |  +  |  +  |  ~  |  -  |  -  |  -  |  -  |  -  |
+ Speed limiting                                              |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
  Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |
- Traffic statistics                                          |  +  |  -  |  +  |  -  |  -  |  +  |  +  |  -  |
- SvcHost services handling                                   |  +  |  ?  |  +  |  -  |  -  |  -  |  -  |  -  |
- Effective IP list filtering with thousands addresses        |  +  |  -  |  ?  |  -  |  -  |  -  |  -  |  +  |
+ Traffic statistics                                          |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  -  |
+ SvcHost services handling                                   |  +  |  +  |  ?  |  -  |  -  |  -  |  -  |  -  |
+ Effective IP list filtering with thousands addresses        |  +  |  ?  |  -  |  -  |  -  |  -  |  -  |  +  |
  Boot time filter                                            |  +  |  ?  |  ?  |  ?  |  +  |  -  |  ?  |  ?  |
- Password protection of settings                             |  +  |  +  |  ?  |  +  |  -  |  ?  |  ?  |  -  |
+ Password protection of settings                             |  +  |  ?  |  +  |  +  |  -  |  ?  |  ?  |  -  |
  Separate Windows Service                                    |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
