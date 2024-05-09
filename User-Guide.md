@@ -213,13 +213,15 @@ If the new update is found, you will receive a notification in the 'My Fort' win
 # Advanced Features
 Deep dive into more complex features of the firewall software.
 
-## Windows services management
+## Windows SvcHost services management
 
 ![image](https://github.com/tnodir/fort/assets/77551811/b97d30cf-cb5d-463f-a955-6030074f9bfa)
 
-The *Services* tab in the *Programs* window shows all the services used by SvcHost.exe, so you can make them [*Trackable*](https://github.com/tnodir/fort/wiki/FAQ#what-does-the-make-trackable-button-do-in-services) by selecting the appropriate button (very rarely needed on Windows 10+), or add them to the *Programs* window by clicking the *Add Program* button.
-<br>This will make them start in a separate process.
-<br>Internet access for the services is managed from the *Programs* window.
+The *Services* tab in the *Programs* window shows all the services used by `SvcHost.exe`, so you can make them [*Trackable*](https://github.com/tnodir/fort/wiki/FAQ#what-does-the-make-trackable-button-do-in-services) by selecting the appropriate button (very rarely needed on Windows 10+), or add them to the *Programs* window by clicking the *Add Program* button.
+
+This will make them start in a separate process.
+
+Internet access for the services is managed from the *Programs* window.
 
 ***
 
