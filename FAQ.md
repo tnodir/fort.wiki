@@ -82,7 +82,9 @@ For the new values to take effect, you must restart the services that have been 
 
 ### What is a Windows Filtering Platform?
 
-Windows Filtering Platform (WFP) is configured by installing providers of filter rules: [WFP Architecture](https://docs.microsoft.com/en-us/windows/win32/fwp/windows-filtering-platform-architecture-overview).
+The Windows Filtering Platform (WFP) is a set of API and system services to create applications that can filter and modify TCP/IP packets, monitor or filter network connections, and enforce security policies on network traffic.
+
+WFP is configured by installing providers of filter rules: [WFP Architecture](https://docs.microsoft.com/en-us/windows/win32/fwp/windows-filtering-platform-architecture-overview).
 
 All firewalls (based on WFP) use a filter provider: the default Windows Firewall's provider or a custom one.
 
