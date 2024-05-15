@@ -84,10 +84,10 @@ For the new values to take effect, you must restart the services that have been 
 
 Windows Filtering Platform (WFP) is configured by installing providers of filter rules: [WFP Architecture](https://docs.microsoft.com/en-us/windows/win32/fwp/windows-filtering-platform-architecture-overview).
 
-All firewalls (those based on WFP) use a filter provider: the default Windows Firewall (WFW) provider or a custom one.
+All firewalls (based on WFP) use a filter provider: the default Windows Firewall's provider or a custom one.
 
 ```
-For example, WFC, Glasswire use WFP's default provider.
+For example, WFC, Glasswire use Windows Firewall's default provider.
 But SimpleWall, TinyWall use their own provider.
 ```
 
