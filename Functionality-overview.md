@@ -38,7 +38,8 @@ But disadvantages of the portable installation are:
 
 Please don't remove the `README.portable` file, as this will reverse the portability of the application!
 
-The correct way to uninstall Fort Firewall is as follows:
+#### How to uninstall a portable installation:
+
 - Run the Fort Firewall as Administrator.
 - Open the 'My Fort' window and click on Portable: `Uninstall` button.
 - Close the running Fort Firewall.
