@@ -56,8 +56,8 @@ Password protection of settings enhances security by requiring a password to acc
 
 #### How to remove a forgotten password:
 
-- Edit a "FortFirewall.ini" to remove a "passwordHash=" line.
-- Remove a "HKLM\SOFTWARE\Fort Firewall\passwordHash" key from Registry.
+- Edit "FortFirewall.ini" to remove "passwordHash=" line.
+- Remove "HKLM\SOFTWARE\Fort Firewall\passwordHash" key from Registry.
 
 ***
 
