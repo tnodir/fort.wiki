@@ -54,6 +54,11 @@ Password protection of settings enhances security by requiring a password to acc
 
 ![image](https://github.com/tnodir/fort/assets/77551811/63f8ae75-ff37-4550-8f7d-92a5461c2457)
 
+#### How to remove a forgotten password:
+
+- Edit a "FortFirewall.ini" to remove a "passwordHash=" line.
+- Remove a "HKLM\SOFTWARE\Fort Firewall\passwordHash" key from Registry.
+
 ***
 
 ### Comparison with other firewalls
