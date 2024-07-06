@@ -81,10 +81,10 @@ Password protection of settings enhances security by requiring a password to acc
  Speed limiting                                              |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
  Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |
  Traffic statistics                                          |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  -  |
- SvcHost services handling                                   |  +  |  +  |  ?  |  -  |  -  |  -  |  -  |  -  |
+ SvcHost services handling                                   |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
  Effective IP list filtering with thousands addresses        |  +  |  ?  |  -  |  -  |  -  |  -  |  -  |  +  |
  Boot time filter                                            |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
- Password protection of settings                             |  +  |  +  |  +  |  +  |  -  |  ?  |  +  |  -  |
+ Password protection of settings                             |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
  Separate Windows Service                                    |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
  Can filter localhost (127.0.0.1)                            |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  +  |
  Customizable block-lists to (auto)download                  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  +  |
