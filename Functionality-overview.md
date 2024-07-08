@@ -87,4 +87,4 @@ Password protection of settings enhances security by requiring a password to acc
  Password protection of settings                             |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
  Separate Windows Service                                    |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
  Can filter localhost (127.0.0.1)                            |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  +  |
- Customizable block-lists to (auto)download                  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  +  |
+ Customizable block-lists to (auto)download                  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  +  |
