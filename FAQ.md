@@ -1,12 +1,10 @@
 ### Why doesn't Fort Firewall block any programs after installation? 
 
-Fort Firewall is in an "auto-learning" mode after installation.
+Fort Firewall is in "Auto-Learn" mode after installation.
 
-It will display alerts in the system tray.
+You need to change a `Filter mode` to `Block, if not allowed` and check the automatically allowed applications in the Programs window.
 
-You need to change a `Filter mode` to `Block` and check the automatically allowed applications in the Programs window.
-
-(This initial behaviour is for when you install it on a remote computer, so that the connection is not automatically blocked).
+This initial behavior is for when you install it on a remote computer, so that the connection is not automatically blocked.
 
 ***
 
