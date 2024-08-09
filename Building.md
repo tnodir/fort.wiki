@@ -34,6 +34,16 @@ Qt 6 can be built [from sources](https://doc.qt.io/qt-5/windows-building.html) b
 - Run `msvcbuild-win10-64.bat`
 - The `<PATH-TO>\fort\build-driver-win10\x64\fortfw.sys` will be created!
 
+#### Driver with EWDK
+Alternatively you can build the driver with EWDK.
+
+EWDK installation:
+- download latest EWDK (https://learn.microsoft.com/en-us/legal/windows/hardware/enterprise-wdk-license-2022)
+- mount the downloaded .iso file in the Windows Explorer
+
+EWDK Command Prompt for targeting x64:
+- run `<EWDK_MOUNTED_DRIVE>:\LaunchBuildEnv.cmd amd64`
+
 ## Deploy
 
 ### Certificates
