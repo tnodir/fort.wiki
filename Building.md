@@ -41,7 +41,7 @@ EWDK installation:
 - download latest EWDK (https://learn.microsoft.com/en-us/legal/windows/hardware/enterprise-wdk-license-2022)
 - mount the downloaded .iso file in the Windows Explorer
 
-EWDK Command Prompt for targeting x64:
+EWDK Command Prompt for targeting x64 (instead of Visual Studio 2022 Tools Command Prompt):
 - run `<EWDK_MOUNTED_DRIVE>:\LaunchBuildEnv.cmd amd64`
 
 ## Deploy
