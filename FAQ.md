@@ -57,8 +57,8 @@ For example here you can describe Internet addresses as:
 1) If **address** is 127.* or 255.255.255.255 and "Filter Local Addresses" is turned off, then _**PERMIT**_
 2) If "Filter Enabled" is turned off, then _**PERMIT**_
 3) If "Stop Traffic" is turned on, then _**BLOCK**_
-4) If **address** is not from "Internet Addresses", then _**PERMIT**_
-5) If "Stop Internet Traffic" is turned on, then _**BLOCK**_
+4) If **address** is not from "Internet Addresses" and "Filter Local Network" is turned off, then _**PERMIT**_
+5) If "Stop Internet Traffic" is turned on and **address** is from "Internet Addresses", then _**BLOCK**_
 6) If **address** is not from "Allowed Internet Addresses", then _**BLOCK**_
 7) If **app path** is allowed, then _**PERMIT**_
 8) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” option
