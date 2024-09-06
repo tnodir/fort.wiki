@@ -99,13 +99,7 @@ If you have *Filter Mode* set to **Block if not allowed**, then if the applicati
 
 Fort Firewall has several options for the blocking/allowing or even killing of processes.
 
-### Application Groups
-
-By monitoring inbound and outbound network traffic, Fort Firewall effectively filters IP addresses and application groups. It allows you to create rules to block or permit specific IP addresses and control app groups' access to the internet.
-
 Additionally, it supports wildcards in program path names, enabling flexible rule creation for various applications. This ensures a secure and customized browsing experience, tailored to your needs.
-
-![Picture2](https://user-images.githubusercontent.com/77551811/237048735-f38854c3-ead5-43f3-98ac-760a7f4efcb1.png)
 
 Fort Firewall provides a user-friendly, efficient, and robust rule editing feature for effectively blocking applications.
 Firewall rules can be formatted using a pattern format similar to the one described in [the Git documentation for .gitignore files](https://git-scm.com/docs/gitignore#_pattern_format). This format allows for specifying patterns to match files or directories.
@@ -135,6 +129,10 @@ Firewall rules can be formatted using a pattern format similar to the one descri
 `[CD]:\Downloads\**`
 
 Please keep in mind that you can use the forward slash `/` and backward slash `\` at your own discretion.
+
+### Application Groups
+
+By monitoring inbound and outbound network traffic, Fort Firewall effectively filters IP addresses and application groups. It allows you to create rules to block or permit specific IP addresses and control app groups' access to the internet.
 
 ### Blocking IP addresses or ranges of IP addresses
 
