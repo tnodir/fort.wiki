@@ -81,7 +81,7 @@ Password protection of settings enhances security by requiring a password to acc
  Speed limiting                                              |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
  Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |
  Traffic statistics                                          |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  -  |
- SvcHost services handling                                   |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
+ SvcHost services handling for Windows Update                |  +  |  ?  |  -  |  -  |  -  |  -  |  -  |  -  |
  Effective IP list filtering with thousands addresses        |  +  |  ?  |  -  |  -  |  -  |  -  |  -  |  +  |
  Boot time filter                                            |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
  Password protection of settings                             |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
