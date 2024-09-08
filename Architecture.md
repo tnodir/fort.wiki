@@ -13,7 +13,7 @@ Driver works with `Administrator` privileges.
 Fort Firewall can be configured to run as a Service in background via Options: Startup.
 Service controls the Driver, the Database and settings processing from the UI Program.
 
-Driver works with `Administrator` privileges.
+Service works with `Administrator` privileges.
 
 ### UI Program
 
