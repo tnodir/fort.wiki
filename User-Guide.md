@@ -99,6 +99,8 @@ If you have *Filter Mode* set to **Block if not allowed**, then if the applicati
 
 Fort Firewall has several options for the blocking/allowing or even killing of processes.
 
+#### Wildcard paths
+
 Additionally, it supports wildcards in program path names, enabling flexible rule creation for various applications. This ensures a secure and customized browsing experience, tailored to your needs.
 
 Fort Firewall provides a user-friendly, efficient, and robust rule editing feature for effectively blocking applications.
