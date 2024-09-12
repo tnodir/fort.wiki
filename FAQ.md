@@ -60,10 +60,11 @@ For example here you can describe Internet addresses as:
 4) If **address** is not from "Internet Addresses" and "Filter Local Network" is turned off, then _**PERMIT**_
 5) If "Block Internet Traffic" is turned on and **address** is from "Internet Addresses", then _**BLOCK**_
 6) If **address** is not from "Allowed Internet Addresses", then _**BLOCK**_
-7) If **app** has "Block Internet Traffic" and **address** is from "Internet Addresses", then _**BLOCK**_
-8) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
-9) If **app path** is allowed, then _**PERMIT**_
-10) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” option
+7) If **app path** is blocked, then _**BLOCK**_
+8) If **app** has "Block Internet Traffic" and **address** is from "Internet Addresses", then _**BLOCK**_
+9) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
+10) If **app path** is allowed, then _**PERMIT**_
+11) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” option
 
 ***
 
