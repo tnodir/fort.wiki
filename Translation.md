@@ -1,10 +1,10 @@
-### [Crowdin](https://crowdin.com)
+### Crowdin
 - Ask to add a new language in the [Fort Firewall's Crowdin project](https://crowdin.com/project/fort-firewall)
 - Translate the strings for selected language
-- Export as `.ts` file into `<PATH-TO>\fort\src\ui\i18n\` folder
+- Download as `.ts` file into `<PATH-TO>\fort\src\ui\i18n\` folder
 
 ### Qt Linguist
-- Open the `.ts` file in Qt Linguist
+- Open the `.ts` file in [Qt Linguist](https://github.com/thurask/Qt-Linguist/releases/latest)
 - Save to normalize the structure
 - Release to create a `.qm` file
 
