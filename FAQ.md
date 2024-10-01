@@ -90,16 +90,15 @@ WFP is configured by installing providers of filter rules: [WFP Architecture](ht
 All firewalls (based on WFP) use a filter provider: the default Windows Firewall's provider or a custom one.
 
 ```
-For example, WFC, Glasswire use Windows Firewall's default provider.
-But SimpleWall, TinyWall use their own provider.
+For example, WFC and Glasswire use Windows Firewall's default provider.
+But SimpleWall and TinyWall use their own provider.
 ```
 
 There is a [Filter Arbitration](https://docs.microsoft.com/en-us/windows/win32/fwp/filter-arbitration) mechanism to process multiple providers in WFP.
-(BTW, the weight of the filter is only important within the provider.)
 
 In addition, firewalls can use the standard WFP filtering mechanism or a custom mechanism using a custom kernel driver - [Callout driver](https://docs.microsoft.com/en-us/windows-hardware/drivers/network/callout-driver-programming-considerations).
 
 ```
 Therefore, some firewalls use their own drivers for flexible filtering.
-For example, Fort Firewall, NetLimiter, Portmaster.
+For example, Fort Firewall, NetLimiter and Portmaster.
 ```
