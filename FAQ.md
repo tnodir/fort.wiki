@@ -1,4 +1,4 @@
-### Why doesn't Fort Firewall block any programs after installation? 
+### Why doesn't Fort Firewall block any programs after installation?
 
 Fort Firewall is in [`Auto-Learn`](https://github.com/tnodir/fort/wiki/User-Guide#by-default-the-fort-firewall-operates-in-auto-learn-mode) mode after installation.
 
@@ -8,15 +8,17 @@ This initial behavior is for when you install it on a remote computer, so that t
 
 ***
 
-### Windows 7 SP1 64-bit fails to install drivers that are not digitally signed
+### Why are all my programs blocked when I use Fort Firewall?
 
-See "[SHA-2 Code Signing Support for Windows 7](https://docs.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/3033929)".
+You can check Blocked Connections in the Statistics window.
+
+Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check blocked connections.
 
 ***
 
-### Fort Firewall fails to install due to a missing "msvcp\*.dll" or "api-ms-\*.dll"
+### Fort Firewall fails to install due to a missing DLL
 
-Install the [latest Visual C++ x86 (32-bit!) redistributable package](https://aka.ms/vs/17/release/vc_redist.x86.exe).
+Install the [latest Visual C++ x86 redistributable package](https://aka.ms/vs/17/release/vc_redist.x86.exe).
 
 ***
 
