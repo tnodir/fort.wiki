@@ -32,9 +32,8 @@ See the [details](https://github.com/tnodir/fort/wiki/Custom-icons).
 
 Fort Firewall offers a portable installation option. This enhances flexibility, as you can carry it on a USB stick or other portable devices. Furthermore, it leaves no trace on the host system, enhancing privacy.
 
-But disadvantages of the portable installation are:
+#### Disadvantages of the portable installation:
 - you have to run the program as Administrator.
-- you can not silently auto-update the program.
 
 Please don't remove the `README.portable` file, as this will reverse the portability of the application!
 
