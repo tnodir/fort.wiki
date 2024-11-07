@@ -66,7 +66,7 @@ For example here you can describe Internet addresses as:
 8) If **app** has "Block Internet Traffic" and **address** is from "Internet Addresses", then _**BLOCK**_
 9) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
 10) If **app's** Group is disabled, then _**BLOCK**_
-11) _**BLOCK**_ or _**PERMIT**_ due to App Group's and “Filter Mode” options
+11) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” options
 
 ***
 
