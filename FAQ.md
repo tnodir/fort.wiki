@@ -53,23 +53,6 @@ For example here you can describe Internet addresses as:
 
 ***
 
-### Do the App rules override the Allowed Internet rules?
-
-#### Filtering steps:
-1) If **address** is 127.* or 255.255.255.255 and "Filter Local Addresses" is turned off, then _**PERMIT**_
-2) If "Filter Enabled" is turned off, then _**PERMIT**_
-3) If "Block All Traffic" is turned on, then _**BLOCK**_
-4) If **address** is not from "Internet Addresses" and "Filter Local Network" is turned off, then _**PERMIT**_
-5) If "Block Internet Traffic" is turned on and **address** is from "Internet Addresses", then _**BLOCK**_
-6) If **address** is not from "Allowed Internet Addresses", then _**BLOCK**_
-7) If **app path** is blocked, then _**BLOCK**_
-8) If **app** has "Block Internet Traffic" and **address** is from "Internet Addresses", then _**BLOCK**_
-9) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
-10) If **app's** Group is disabled, then _**BLOCK**_
-11) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” options
-
-***
-
 ### What does the "Make trackable" button do in Services?
 
 It modifies the selected Service's settings in the registry "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\\\<SERVICE-NAME\>":
