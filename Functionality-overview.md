@@ -34,7 +34,7 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 5) If **address** is 255.255.255.255 and "Filter Local Addresses" is off, then _**PERMIT**_
 
 6) If **address** is excluded from "Internet Addresses" and "Filter Local Network" is off, then _**PERMIT**_
-7) If **address** is included to "Internet Addresses" and "Block Internet Traffic" is on, then _**BLOCK**_
+7) If "Block Internet Traffic" is on, then _**BLOCK**_
 
 8) If **address** is not from "Allowed Internet Addresses", then _**BLOCK**_
 9) If **app path** is blocked, then _**BLOCK**_
