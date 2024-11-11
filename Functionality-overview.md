@@ -38,7 +38,7 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 8) If **address** is not from "Allowed Internet Addresses", then _**BLOCK**_
 9) If **app path** is blocked, then _**BLOCK**_
-10) If **app** has "Block Internet Traffic" and **address** is from "Internet Addresses", then _**BLOCK**_
+10) If **app** has "Block Internet Traffic" and **address** is included to "Internet Addresses", then _**BLOCK**_
 11) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
 12) If **app's** Group is disabled, then _**BLOCK**_
 13) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” options
