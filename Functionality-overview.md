@@ -11,20 +11,35 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 ***
 
-### Filtering steps
+### Filtering logic
 
-#### Filtering steps:
-1) If **address** is 127.* or 255.255.255.255 and "Filter Local Addresses" is turned off, then _**PERMIT**_
-2) If "Filter Enabled" is turned off, then _**PERMIT**_
-3) If "Block All Traffic" is turned on, then _**BLOCK**_
-4) If **address** is not from "Internet Addresses" and "Filter Local Network" is turned off, then _**PERMIT**_
-5) If "Block Internet Traffic" is turned on and **address** is from "Internet Addresses", then _**BLOCK**_
-6) If **address** is not from "Allowed Internet Addresses", then _**BLOCK**_
-7) If **app path** is blocked, then _**BLOCK**_
-8) If **app** has "Block Internet Traffic" and **address** is from "Internet Addresses", then _**BLOCK**_
-9) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
-10) If **app's** Group is disabled, then _**BLOCK**_
-11) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” options
+#### Driver is not running:
+
+1) If "Block traffic when Fort Firewall is not running" is on, then _**BLOCK**_
+
+#### Service is not running:
+
+1) If **address** is 127.* or 255.255.255.255 and "Filter Local Addresses" is off, then _**PERMIT**_ else _**BLOCK**_
+
+#### Service is running:
+
+1) If "Filter Enabled" is off, then _**PERMIT**_
+
+2) If "Block All Traffic" is on, then _**BLOCK**_
+3) If **address** is 127.* and "Filter Local Addresses" is off, then _**PERMIT**_
+
+4) If "Block Internet and LAN Traffic" is on, then _**BLOCK**_
+5) If **address** is 255.255.255.255 and "Filter Local Addresses" is off, then _**PERMIT**_
+
+6) If **address** is excluded from "Internet Addresses" and "Filter Local Network" is off, then _**PERMIT**_
+7) If **address** is included to "Internet Addresses" and "Block Internet Traffic" is on, then _**BLOCK**_
+
+8) If **address** is not from "Allowed Internet Addresses", then _**BLOCK**_
+9) If **app path** is blocked, then _**BLOCK**_
+10) If **app** has "Block Internet Traffic" and **address** is from "Internet Addresses", then _**BLOCK**_
+11) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
+12) If **app's** Group is disabled, then _**BLOCK**_
+13) _**BLOCK**_ or _**PERMIT**_ due to “Filter Mode” options
 
 ***
 
