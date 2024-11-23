@@ -64,6 +64,14 @@ Address 1.1.1.1 AND NOT (port 80 AND outgoing).
 - "tcp": `tcp(...)` is optimized sugar for `{ proto(TCP):port(...) }`
 - "udp": `udp(...)` is optimized sugar for `{ proto(UDP):port(...) }`
 
+## Rule's settings
+
+### "Exclusive" Rule
+
+You can check the Rule's "Exclusive" flag to skip the rule's filters and preset rules, when the rule's filters is blocked. The flag is effective, when the Rule is Allowed only.
+
+Example: Allowed Exclusive Rule with text "profile(PUBLIC)" and its presets. When current network profile is not Public (but Private or Domain), then the Rule will not be processed.
+
 ### Limits
 
 - rules max count = 1024
@@ -71,10 +79,3 @@ Address 1.1.1.1 AND NOT (port 80 AND outgoing).
 - rule's preset sub-rules max count = 32
 - rule's max depth count = 7 (max level of {{{...}}})
 - rule's preset sub-rules max depth count = 8 (max level of preset sub-rules)
-
-## "Exclusive" Rule
-
-You can check the Rule's "Exclusive" flag to skip the rule's filters and preset rules, when the rule's filters is blocked. The flag is effective, when the Rule is Allowed only.
-
-Example: Allowed Exclusive Rule with text "profile(PUBLIC)" and its presets. When current network profile is not Public (but Private or Domain), then the Rule will not be processed.
-
