@@ -2,6 +2,7 @@ Welcome to the Fort Firewall wiki!
 
 - [User Guide](https://github.com/tnodir/fort/wiki/User-Guide)
 - [Functionality overview](https://github.com/tnodir/fort/wiki/Functionality-overview)
+- [Rules](https://github.com/tnodir/fort/wiki/Rules)
 - [FAQ](https://github.com/tnodir/fort/wiki/FAQ) (Frequently Asked Questions)
 - [Building](https://github.com/tnodir/fort/wiki/Building) the Program & Driver
 - [Translation](https://github.com/tnodir/fort/wiki/Translation) of the Program's strings
