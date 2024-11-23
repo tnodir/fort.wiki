@@ -47,6 +47,16 @@ Example:
 ```
 Address 1.1.1.1 AND NOT (port 80 AND outgoing).
 
+It's more effective to use values list in one filter, than several filter lines:
+```
+(
+1.1.1.1
+2.2.2.2
+3.3.3.3
+):(80, 443)
+```
+
+
 ### Possible Filter names
 
 - "ip": `ip(1.1.1.1, 2.2.2.2/16, [::1])`
