@@ -108,7 +108,7 @@ Password protection of settings enhances security by requiring a password to acc
  Feature                                                     | FFw | NL  | WFC | TW  | Sw  | GW  | Pm  | PB  |
 -------------------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|-----|
  Has own driver (based on WFP)                               |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  +  |
- Network rules per program                                   |  -  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
+ Network rules per program                                   |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
  Pause connection on notification                            |  -  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
  Wildcards in program paths                                  |  +  |  +  |  ~  |  -  |  -  |  -  |  -  |  -  |
  Speed limiting                                              |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
