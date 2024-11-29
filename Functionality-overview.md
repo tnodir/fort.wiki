@@ -120,5 +120,5 @@ Password protection of settings enhances security by requiring a password to acc
  Boot time filter                                            |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
  Password protection of settings                             |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
  Separate Windows Service                                    |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
- Can filter localhost (127.0.0.1)                            |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  +  |
+ Can filter localhost (127.0.0.1)                            |  +  |  +  |  -  |  -  |  ~  |  -  |  +  |  +  |
  Customizable block-lists to (auto)download                  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  +  |
