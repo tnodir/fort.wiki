@@ -122,3 +122,4 @@ Password protection of settings enhances security by requiring a password to acc
  Separate Windows Service                                    |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
  Can filter localhost (127.0.0.1)                            |  +  |  +  |  -  |  -  |  ~  |  -  |  +  |  +  |
  Customizable block-lists to (auto)download                  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  +  |
+ Open Source                                                 |  +  |  -  |  -  |  +  |  +  |  -  |  +  |  +  |
