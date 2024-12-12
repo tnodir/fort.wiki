@@ -18,7 +18,7 @@ Or use [System Informer](https://github.com/winsiderss/systeminformer) program's
 
 ### Fort Firewall fails to install due to a missing DLL
 
-Install the [latest Visual C++ x86 redistributable package](https://aka.ms/vs/17/release/vc_redist.x86.exe).
+Install the [latest Visual C++ x86 redistributable packages](https://github.com/tnodir/fort#system-requirements).
 
 ***
 
@@ -28,28 +28,11 @@ Install the [latest Visual C++ x86 redistributable package](https://aka.ms/vs/17
 
 ***
 
-### Limitations of the "Apply same rules to child processes" option
+### Where does Fort Firewall store its settings?
 
-The "Apply the same rules to child processes" option only affects new processes, so you need to restart a program after changing its options.
-
-***
-
-### What is the difference between "Internet Addresses" and "Allowed Internet Addresses" on the "IP Addresses" tab?
-
-1. All FW rules apply to "Internet Addresses" only.
-LAN addresses are allowed immediately by the FW and are not checked by application groups or speed limiter.
-
-For example here you can describe Internet addresses as:
-- "Include All" addresses,
-- but exclude 127.0.0.0/8, 192.168.0.0/16.
-
-2. "Allowed Internet Addresses" may be used for example:
-- to block only some addresses:
-    - "Include All" addresses,
-    - but exclude facebook.com: "31.13.72.36".
-- to allow only some addresses:
-    - "Exclude All" addresses,
-    - but include wikipedia.com: "91.198.174.192".
+For a recommended installation with "Windows Service":
+- `C:\ProgramData\Fort Firewall\`
+- `C:\Users\[USER-NAME]\AppData\Local\Fort Firewall\`
 
 ***
 
