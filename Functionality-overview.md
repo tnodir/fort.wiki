@@ -98,6 +98,7 @@ Password protection of settings enhances security by requiring a password to acc
 ### Comparison with other firewalls
 
 - FFw: [Fort Firewall](https://github.com/tnodir/fort)
+- CF: [Comodo Firewall](https://www.comodo.com/antivirus-internet-security/#firewall)
 - NL: [NetLimiter](https://www.netlimiter.com)
 - WFC: [Binisoft Windows Firewall Control](https://binisoft.org/wfc)
 - TW: [TinyWall](https://tinywall.pados.hu)
@@ -106,21 +107,21 @@ Password protection of settings enhances security by requiring a password to acc
 - Pm: [Portmaster](https://github.com/safing/portmaster)
 - PB: [PeerBlock](https://www.peerblock.com)
 
- Feature                                                     | FFw | NL  | WFC | TW  | Sw  | GW  | Pm  | PB  |
--------------------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|-----|
- Has own driver (based on WFP)                               |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  +  |
- Network rules per program                                   |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
- Domain names in network rules                               |  -  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
- Pause connection on notification                            |  -  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
- Wildcards in program paths                                  |  +  |  +  |  ~  |  -  |  -  |  -  |  -  |  -  |
- Speed limiting                                              |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
- Program groups                                              |  +  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |
- Traffic statistics                                          |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  -  |
- SvcHost services handling for Windows Update                |  +  |  ?  |  -  |  -  |  -  |  -  |  -  |  -  |
- Effective IP list filtering with thousands addresses        |  +  |  ?  |  -  |  -  |  -  |  -  |  -  |  +  |
- Boot time filter                                            |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
- Password protection of settings                             |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
- Separate Windows Service                                    |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
- Can filter localhost (127.0.0.1)                            |  +  |  +  |  -  |  -  |  ~  |  -  |  +  |  +  |
- Customizable block-lists to (auto)download                  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  +  |
- Open Source                                                 |  +  |  -  |  -  |  +  |  +  |  -  |  +  |  +  |
+ Feature                                                     | FFw | CF  | NL  | WFC | TW  | Sw  | GW  | Pm  | PB  |
+-------------------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+ Has own driver (based on WFP)                               |  +  |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  +  |
+ Network rules per program                                   |  +  |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
+ Domain names in network rules                               |  -  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
+ Pause connection on notification                            |  -  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
+ Wildcards in program paths                                  |  +  |  +  |  +  |  ~  |  -  |  -  |  -  |  -  |  -  |
+ Speed limiting                                              |  +  |  -  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
+ Program groups                                              |  +  |  ?  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |
+ Traffic statistics                                          |  +  |  ?  |  +  |  -  |  -  |  -  |  +  |  +  |  -  |
+ SvcHost services handling for Windows Update                |  +  |  ?  |  ?  |  -  |  -  |  -  |  -  |  -  |  -  |
+ Effective IP list filtering with thousands addresses        |  +  |  ?  |  ?  |  -  |  -  |  -  |  -  |  -  |  +  |
+ Boot time filter                                            |  +  |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
+ Password protection of settings                             |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
+ Separate Windows Service                                    |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
+ Can filter localhost (127.0.0.1)                            |  +  |  +  |  +  |  -  |  -  |  ~  |  -  |  +  |  +  |
+ Customizable block-lists to (auto)download                  |  +  |  ?  |  +  |  -  |  -  |  -  |  -  |  -  |  +  |
+ Open Source                                                 |  +  |  -  |  -  |  -  |  +  |  +  |  -  |  +  |  +  |
