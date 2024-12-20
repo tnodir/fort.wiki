@@ -70,3 +70,8 @@ BcdEdit.exe -set TESTSIGNING OFF
 - Run `<PATH-TO>\fort\deploy\setup-deployment-win10.bat` to make the `<PATH-TO>\fort\deploy\build`
 - Run `<PATH-TO>\fort\deploy\create-installer.bat`
 - The `<PATH-TO>\fort\deploy\out\FortFirewall-*.exe` will be created!
+
+## Debugging
+
+### Running without Service and Admin rights
+Add to registry: "HKLM/SOFTWARE/Fort Firewall”: “isDriverNonAdmin” (DWORD) = 1
