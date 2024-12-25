@@ -65,7 +65,7 @@ It's more effective to use values list in one filter, than several filter lines:
   IP address's next filter's name is "port" by default.
 - "local_ip"
 - "local_port"
-- "proto" or "protocol": `proto(TCP, UDP)`
+- "proto" or "protocol": `proto(TCP, UDP, ICMP, ICMPv6)`
 - "icmp_type": `icmp_type(8, 10-18)`
 - "icmp_code": `icmp_code(0-9)`
 - "dir" or "direction": `dir(IN, OUT)`
