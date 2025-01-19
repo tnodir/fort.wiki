@@ -46,8 +46,9 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 ***
 
-### Command-line parameters for `FortFirewall.exe -c ...`
+### Command-line parameters
 
+`FortFirewall.exe -c ` ...
 ```
 home show
 block no|inet|lan|all
