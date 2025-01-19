@@ -46,6 +46,20 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 ***
 
+### Command-line parameters for `FortFirewall.exe -c ...`
+
+```
+home show
+block no|inet|lan|all
+prog add|del|allow|block|kill|show [app-path]
+backup export|import [dir-path]
+zone update
+```
+
+For example, the `FortFirewall.exe -c home show` will open the "My Fort" window of running Fort instance.
+
+***
+
 ### SvcHost.exe service names
 
 By using SvcHost.exe service names, Fort Firewall effectively filters network traffic.
