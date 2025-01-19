@@ -56,7 +56,7 @@ backup export|import [dir-path]
 zone update
 ```
 
-For example, the `FortFirewall.exe -c home show` will open the "My Fort" window of running Fort instance.
+For example, the `FortFirewall.exe -c home show` command will open the "My Fort" window of running Fort instance.
 
 ***
 
