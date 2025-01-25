@@ -13,17 +13,17 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 ### Filtering logic
 
-#### Driver is not running:
+#### Filtering, when Driver is not running:
 
 1) If "Block traffic when Fort Firewall is not running" is on, then _**BLOCK**_
 
-#### Service is not running:
+#### Filtering, when Service is not running:
 
 1) If **address** is 127.* or 255.255.255.255 and "Filter Local Addresses" is off, then _**PERMIT**_
 
 2) If "Block traffic when Fort Firewall is not running" is on, then _**BLOCK**_
 
-#### Service is running:
+#### Filtering, when Service is running:
 
 1) If "Filter Enabled" is off, then _**PERMIT**_
 
