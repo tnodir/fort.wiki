@@ -27,6 +27,7 @@ Install the [latest Visual C++ x86 redistributable packages](https://github.com/
 ### Limitations of the 32-bit version of Fort Firewall
 
 - `Dark Mode` is not supported.
+- Qt 6.1 used and can not be updated.
 
 ***
 
