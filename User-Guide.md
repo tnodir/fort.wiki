@@ -86,6 +86,8 @@ Filter Mode                        | New App | Disabled Group | Enabled Group
 
 ### By default, the Fort Firewall operates in 'Auto-Learn' mode.
 
+Also by default a popup alert about new program will not be shown for 'Auto-Learn' mode.
+
 So if you want better security, the best practice is to use 'Block, if not allowed' and manually allow any new applications that you trust.
 
 Example -
