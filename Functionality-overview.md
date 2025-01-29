@@ -55,6 +55,8 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 `FortFirewall.exe -c ` ...
 ```
 home show
+filter on|off
+filter-mode learn|ask|block|allow|ignore
 block no|inet|lan|all
 prog add|del|allow|block|kill|show [app-path]
 backup export|import [dir-path]
