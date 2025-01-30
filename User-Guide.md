@@ -59,7 +59,7 @@ Fort Firewall has 5 filter modes:
 <br><br>![image](https://github.com/tnodir/fort/assets/77551811/d31c549a-95e9-4cbe-bb43-71685965df4a)
 
 - Auto-Learn
-> All apps are allowed, except the blocked apps. Disabled App Groups are blocked.
+> All apps are allowed, except the blocked apps.
 
 - ~~Ask To Connect~~
 > !Not yet implemented!
