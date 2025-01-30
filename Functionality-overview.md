@@ -33,18 +33,20 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 4) If "Block Internet and LAN Traffic" is on, then _**BLOCK**_
 5) If **address** is 255.255.255.255 and "Filter Local Addresses" is off, then _**PERMIT**_
 
-6) If **address** is excluded from "Internet Addresses" and "Filter Local Network" is off, then _**PERMIT**_
+6) If **address** is from "Local Network Addresses" and "Filter Local Network" is off, then _**PERMIT**_
 7) If "Block Internet Traffic" is on, then _**BLOCK**_
 
-8) If **address** is not from "Allowed Internet Addresses", then _**BLOCK**_
-9) If **app path** is blocked, then _**BLOCK**_
-10) If **app** has "Block Internet Traffic" and **address** is included to "Internet Addresses", then _**BLOCK**_
-11) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
+8) If **address** is from "Block Internet Addresses", then _**BLOCK**_
 
-12) If Global Rule is filtered, applied **before** Apps, then _**PERMIT**_/_**BLOCK**_
-13) If **app's** Group is disabled, then _**BLOCK**_
+9) If Global Rule, applied **before** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
+
+10) If **app path** is blocked, then _**BLOCK**_
+11) If **app's** Group is disabled, then _**BLOCK**_
+12) If **app** has "Block Internet Traffic" and **address** is not from "Local Network Addresses", then _**BLOCK**_
+13) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
+
 14) If **app's** Rule is filtered, then _**PERMIT**_/_**BLOCK**_
-15) If Global Rule is filtered, applied **after** Apps, then _**PERMIT**_/_**BLOCK**_
+15) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
 
 16) _**PERMIT**_/_**BLOCK**_ due to “Filter Mode” option
 
