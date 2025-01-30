@@ -65,24 +65,13 @@ Fort Firewall has 5 filter modes:
 > !Not yet implemented!
 
 - Block, if not allowed
-> All apps are blocked, except the allowed apps. Disabled App Groups are blocked.
+> All apps are blocked, except the allowed apps.
 
 - Allow, if not blocked
-> All apps are allowed, except the blocked apps. Disabled App Groups are allowed.
+> All apps are allowed, except the blocked apps.
 
 - Ignore, if not blocked or allowed
 > Any new apps will be ignored and will not appear in the 'Programs' window.
-
-<br>
-
-Filter Mode                        | New App | Disabled Group | Enabled Group
------------------------------------|---------|----------------|--------------
- Auto-Learn                        | Allow   | Block          | App Group Action*
- Block, if not allowed             | Block   | Block          | App Group Action*
- Allow, if not blocked             | Allow   | Allow          | App Group Action*
- Ignore, if not blocked or allowed | Ignore  | Ignore         | App Group Action*
-
-*This means that everything depends on the user rules in the Application Groups.
 
 ### By default, the Fort Firewall operates in 'Auto-Learn' mode.
 
@@ -128,9 +117,6 @@ Firewall rules can be formatted using a pattern format similar to the one descri
 
 - To create a rule that blocks any file located in the folder "Downloads" on all drives: 
 `?:\Downloads\**`
-
-- To create a rule that blocks any file located in the folder "Downloads" on specific drives: 
-`[CD]:\Downloads\**`
 
 Please keep in mind that you can use the forward slash `/` and backward slash `\` at your own discretion.
 
