@@ -18,6 +18,12 @@ Or use [System Informer](https://github.com/winsiderss/systeminformer) program's
 
 ***
 
+### Why does my program fail with error "Error 0x00000005: Access is denied" when I use Fort Firewall?
+
+When you set a "Kill Process" action to some program, then you'll get this error on its launching.
+
+***
+
 ### Fort Firewall fails to install due to a missing DLL
 
 Install the [latest Visual C++ x86 redistributable packages](https://github.com/tnodir/fort#system-requirements).
