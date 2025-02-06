@@ -59,7 +59,7 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 home show
 filter on|off
 filter-mode learn|ask|block|allow|ignore
-block no|inet|lan|all
+block no|inet|lan|inet-lan|all
 prog add|del|allow|block|kill|show [app-path]
 backup export|import [dir-path]
 zone update
