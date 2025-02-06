@@ -12,7 +12,7 @@ This initial behavior is for when you install it on a remote computer, so that t
 
 Make sure that you allowed a "DNSCache" service in the Programs window. (You have to make the "DNSCache" service trackable in the Programs: Services window, if the service was not alerted.)
 
-You can check Blocked Connections in the Statistics window.
+You can check Connections in the Statistics window.
 
 Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check blocked connections.
 
