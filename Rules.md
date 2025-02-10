@@ -84,7 +84,7 @@ Example: Allowed Exclusive Rule with text "profile(PUBLIC)" and its presets. Whe
 
 ## "Terminating Rule"
 
-You can turn on the Rule's "Terminating Rule" flag to set mandatory action, when no others filters or preset rules did not trigger.
+You can turn on the Rule's "Terminating Rule" flag to set mandatory action, when no others filters or preset rules did trigger.
 
 ## Limits
 
