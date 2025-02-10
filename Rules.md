@@ -61,11 +61,11 @@ It's more effective to use values list in one filter, than several filter lines:
 
 - "ip": `ip(1.1.1.1, 2.2.2.2/16, [::1])`
   First filter's name is "ip" by default.
-- "port": `port(53, 80)`
+- "port": `port(53, 80, HTTPS, 1024-3000)`
   IP address's next filter's name is "port" by default.
 - "local_ip"
 - "local_port"
-- "proto" or "protocol": `proto(TCP, UDP, ICMP, ICMPv6)`
+- "proto" or "protocol": `proto(TCP, UDP, ICMP, ICMPv6, 97, 100-140)`
 - "icmp_type": `icmp_type(8, 10-18)`
 - "icmp_code": `icmp_code(0-9)`
 - "dir" or "direction": `dir(IN, OUT)`
@@ -78,9 +78,13 @@ It's more effective to use values list in one filter, than several filter lines:
 
 ## "Exclusive" Rule
 
-You can check the Rule's "Exclusive" flag to skip the rule's preset rules, when the rule's filters is blocked. The flag is effective, when the Rule is Allowed only.
+You can turn on the Rule's "Exclusive" flag to skip the rule's preset rules, when the rule's filters is blocked. The flag is effective, when the Rule is Allowed only.
 
 Example: Allowed Exclusive Rule with text "profile(PUBLIC)" and its presets. When current network profile is not Public (but Private or Domain), then the Rule will not be processed.
+
+## "Terminating Rule"
+
+You can turn on the Rule's "Terminating Rule" flag to set mandatory action, when no others filters or preset rules did not trigger.
 
 ## Limits
 
