@@ -22,7 +22,7 @@ You can only add 1 rule per program, but you can add different preset rules to a
 - Filter can contain optional name and values
 - Filter's values can be wrapped by `(` and `)`, separated with `,` or new line
 - Filter can be negated by `!`
-- Use '=' to check local port/ip is equal to remote one
+- Use `=` to check local port/ip is equal to remote one
 
 Example:
 ```
