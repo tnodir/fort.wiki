@@ -21,7 +21,7 @@ You can only add 1 rule per program, but you can add different preset rules to a
 - Filter Line can contain Sub-Filter Lines, wrapped by `{` and `}`
 - Filter can contain optional name and values
 - Filter's values can be wrapped by `(` and `)`, separated with `,` or new line
-- Filter's can be negated by `!`
+- Filter can be negated by `!`
 
 Example:
 ```
