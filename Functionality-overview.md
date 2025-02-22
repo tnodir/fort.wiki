@@ -131,7 +131,7 @@ Password protection of settings enhances security by requiring a password to acc
 - PB: [PeerBlock](https://www.peerblock.com)
 
  Feature                                                     | FFw | CF  | NL  | WFC | TW  | Sw  | GW  | Pm  | PB  |
--------------------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+-------------------------------------------------------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
  Has own driver (based on WFP)                               |  +  |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  +  |
  Network rules per program                                   |  +  |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
  Domain names in network rules                               |  -  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
