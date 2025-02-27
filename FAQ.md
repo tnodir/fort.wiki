@@ -12,15 +12,32 @@ You need to change a `Filter mode` to `Block, if not allowed`. And review the au
 
 This initial behavior is for when you install it on a remote computer, so that the connection is not automatically blocked.
 
+---
+You can check Connections in the Statistics window after enabling the Options: Statistics: "Collect allowed connections" flag.
+
+Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check allowed connections.
+
 ***
 
 ### Why are all my programs blocked when I use Fort Firewall?
 
 Make sure that you allowed a "DNSCache" service in the Programs window. (You have to make the "DNSCache" service trackable in the Programs: Services window, if the service was not alerted.)
 
-You can check Connections in the Statistics window.
+---
+You can check Connections in the Statistics window after enabling the Options: Statistics: "Collect blocked connections" flag.
 
 Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check blocked connections.
+
+***
+
+### Do I need to / Should I have - Windows Firewall (Microsoft Defender Firewall) enabled and running together with Fort?
+
+You do not need to disable Windows Firewall (WF).
+
+But if you block some program in WF, then it'll be blocked anyway, even if you allow it in Fort Firewall.
+
+---
+If you disable the WF, then consider the Options: "Self Protection" flags.
 
 ***
 
