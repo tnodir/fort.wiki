@@ -34,7 +34,7 @@ You do not need to keep the Windows Firewall (WF) enabled and running together w
 
 If you disable the WF, then consider the Options: "Self Protection" flags.
 
-Also you do not need to disable Windows Firewall (WF).
+Also you do not need to disable the Windows Firewall - Fort Firewall will work fine with it.
 
 But if you block some program in WF, then it'll be blocked anyway, even if you allow it in Fort Firewall.
 
