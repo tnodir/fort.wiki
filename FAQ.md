@@ -28,13 +28,15 @@ Or use [System Informer](https://github.com/winsiderss/systeminformer) program's
 
 ***
 
-### Do I need to / Should I have - Windows Firewall (Microsoft Defender Firewall) enabled and running together with Fort?
+### Do I need to / Should I have - Windows Firewall (Microsoft Defender Firewall) enabled and running together with Fort Firewall?
 
-You do not need to disable Windows Firewall (WF).
-
-But if you block some program in WF, then it'll be blocked anyway, even if you allow it in Fort Firewall.
+You do not need to keep the Windows Firewall (WF) enabled and running together with Fort Firewall.
 
 If you disable the WF, then consider the Options: "Self Protection" flags.
+
+Also you do not need to disable Windows Firewall (WF).
+
+But if you block some program in WF, then it'll be blocked anyway, even if you allow it in Fort Firewall.
 
 ***
 
