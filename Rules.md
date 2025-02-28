@@ -6,7 +6,13 @@ Rules are for defining network rules for applications and global rules.
 
 ### Application Rules
 
-You can only add 1 rule per program, but you can add different preset rules to app rule.
+You can set a rule per app, and add different preset rules to the app rule.
+
+If app's action is "Block", then it will be blocked immediately.
+
+If app's action is "Allow", then you can set various restrictions before allowing it.
+
+So because of some restrictions the app's connection will be blocked. If no restriction applied, then the app's connection will be allowed.
 
 ### Global Rules, applied before or after Application Rules
 
@@ -16,12 +22,12 @@ You can only add 1 rule per program, but you can add different preset rules to a
 
 ## Basic syntax
 
-- Rule's text can contain Filter Lines, separated with new line (`\n`)
-- Filter Line can contain Filters, separated with `:`
-- Filter Line can contain Sub-Filter Lines, wrapped by `{` and `}`
-- Filter can contain optional name and values
-- Filter's values can be wrapped by `(` and `)`, separated with `,` or new line
-- Filter can be negated by `!`
+- Rule's text can contain Filters, separated with new line (`\n`)
+- Filter can contain Filter Functions, separated with `:`
+- Filter can contain Sub-Filters, wrapped by `{` and `}`
+- Filter Function can contain optional name and values
+- Filter Function's values can be wrapped by `(` and `)`, separated with `,` or new line
+- Filter Function can be negated by `!`
 - Use `=` to check local port/ip is equal to remote one
 
 Example:
@@ -29,7 +35,7 @@ Example:
 104.21.5.235:udp(443)
 172.67.154.192:udp(443)
 ```
-This rule has 2 filter lines.
+This rule has 2 filters.
 
 Example:
 ```
@@ -38,7 +44,7 @@ Example:
     tcp(80):dir(in)
 }
 ```
-This rule has 1 filter line. Example's logic:
+This rule has 1 filter with several functions:
 - the IP should be "104.21.5.235"
 - AND ( the Port should be UDP 443 OR (TCP 80 AND incoming) )
 
@@ -48,7 +54,7 @@ Example:
 ```
 Address 1.1.1.1 AND NOT (port 80 AND outgoing).
 
-It's more effective to use values list in one filter, than several filter lines:
+It's more effective to use values list in one filter function, than several filters:
 ```
 (
 1.1.1.1
@@ -57,8 +63,7 @@ It's more effective to use values list in one filter, than several filter lines:
 ):(80, 443)
 ```
 
-
-### Possible Filter names
+### Possible Filter Function names
 
 - "ip": `ip(1.1.1.1, 2.2.2.2/16, [::1])`
   First filter's name is "ip" by default.
@@ -92,5 +97,5 @@ You can turn on the Rule's "Terminating Rule" flag to set mandatory action, when
 - rules max count = 1024
 - global rules max count = 64
 - rule's preset sub-rules max count = 32
-- rule's max depth count = 7 (max level of {{{...}}})
 - rule's preset sub-rules max depth count = 8 (max level of preset sub-rules)
+- rule filters' max depth count = 7 (max level of {{{...}}})
