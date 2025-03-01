@@ -45,7 +45,8 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 12) If **app** has "Block Internet Traffic" and **address** is not from "Local Network Addresses", then _**BLOCK**_
 13) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
 
-14) If **app's** Rule is filtered, then _**PERMIT**_/_**BLOCK**_
+14) If **app's** Rule is [filtered](https://github.com/tnodir/fort/wiki/Rules#rules-filtering-logic), then _**PERMIT**_/_**BLOCK**_
+
 15) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
 
 16) _**PERMIT**_/_**BLOCK**_ due to “Filter Mode” option
