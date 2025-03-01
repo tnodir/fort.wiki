@@ -100,6 +100,23 @@ You can turn on the Rule's "Terminating Rule" flag to set mandatory action, when
 - rule's preset sub-rules max depth count = 8 (max level of preset sub-rules)
 - rule filters' max depth count = 7 (max level of {{{...}}})
 
+# Rule's filtering logic
+
+Only Allowed App can have a Rule. So if no Rule's filters or sub-rules are applied for connection, then the connection will be allowed, because of App's action.
+
+1) If **rule** is disabled, then _**IGNORE**_
+
+2) If **rule** has Zones and **address** is filtered by Zones, then remember _**Zone-Or-Filter**_
+3) Else if **rule** has Filters and **connection** is filtered by Filters, then remember _**Zone-Or-Filter**_
+
+4) If **rule** is Exclusive and **rule's** action is Allow:
+  - If _**Zone-Or-Filter**_ is **not** applied, then _**IGNORE**_
+5) Else if _**Zone-Or-Filter**_ is applied, then _**APPLY**_
+
+6) If **rule** has Preset Rules and any of them is filtered, then _**APPLY**_
+
+6) If **rule** has Terminating Rule, then _**APPLY**_
+
 # Examples
 
 ## How to allow an Application, but only specific IP and port
