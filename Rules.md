@@ -110,10 +110,10 @@ If no Rule's filters or sub-rules are applied for a connection, then the default
 3) Else if **rule** has Filters and **connection** is filtered by Filters, then remember _**Zone-Or-Filter**_
 
 4) If **rule** is Exclusive and **rule's** action is Allow:
-  - If _**Zone-Or-Filter**_ is **not** applied, then _**IGNORE**_
+    - If _**Zone-Or-Filter**_ is **not** applied, then _**IGNORE**_
 5) Else if _**Zone-Or-Filter**_ is applied, then _**APPLY**_
 
-6) If **rule** has Preset Rules and any of them is filtered, then _**APPLY**_
+6) If **rule** has Preset Rules and any of them is [filtered](#rules-filtering-logic), then _**APPLY**_
 
 6) If **rule** has Terminating Rule, then _**APPLY**_
 
