@@ -99,3 +99,37 @@ You can turn on the Rule's "Terminating Rule" flag to set mandatory action, when
 - rule's preset sub-rules max count = 32
 - rule's preset sub-rules max depth count = 8 (max level of preset sub-rules)
 - rule filters' max depth count = 7 (max level of {{{...}}})
+
+# Examples
+
+## How to allow an Application, but only specific IP and port
+
+### Allow the app to connect only to 1.2.3.4 address and 9100 port
+
+- create allowing App Rule named "Allow App to only some"
+- add the following text to filters field:
+```
+1.2.3.4:9100
+```
+- tick on the "Terminating Rule" and select "Block". So any connections will be blocked, when the filters are not applied.
+
+The logic here:
+- if some filter is applied to connection, then allow it
+- otherwise block it, as terminating
+
+Caveat:
+- if you don't tick on the "Terminating Rule", then all connections will be allowed
+
+### Block all connections of the app except only 1.2.3.4 address and 9100 port
+
+- create blocking App Rule named "Block App except some"
+- add the following text to filters field:
+```
+!{
+1.2.3.4:9100
+}
+```
+
+The logic here:
+- if some filter is applied to connection, then block it
+- otherwise allow it, as default app's action
