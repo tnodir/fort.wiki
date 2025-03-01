@@ -102,7 +102,7 @@ You can turn on the Rule's "Terminating Rule" flag to set mandatory action, when
 
 # Rule's filtering logic
 
-Only Allowed App can have a Rule. So if no Rule's filters or sub-rules are applied for connection, then the connection will be allowed, because of App's action.
+If no Rule's filters or sub-rules are applied for a connection, then the default action will be used.
 
 1) If **rule** is disabled, then _**IGNORE**_
 
