@@ -32,6 +32,8 @@ Or use [System Informer](https://github.com/winsiderss/systeminformer) program's
 
 You do not need to keep the Windows Firewall (WF) enabled and running together with Fort Firewall.
 
+Fort Firewall can not register in Security Center, so you will get a warning with disabled WF.
+
 If you disable the WF, then consider the Options: "Self Protection" flags.
 
 Also you do not need to disable the Windows Firewall - Fort Firewall will work fine with it.
