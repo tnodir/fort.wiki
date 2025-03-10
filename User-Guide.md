@@ -75,7 +75,9 @@ Fort Firewall has 5 filter modes:
 
 ### By default, the Fort Firewall operates in 'Auto-Learn' mode.
 
-'Auto-Learn seconds' is 1 minute by default. So 'Auto-Learn' mode will be auto-switched to "Block, if not allowed" mode.
+This initial behavior is for when you install it on a remote computer, so that the connection is not automatically blocked.
+
+'Auto-Learn' mode will be auto-switched to "Block, if not allowed" mode after 1 minute by default ('Auto-Learn seconds' option).
 
 Popup alerts about new programs will not be shown for 'Auto-Learn' mode.
 
