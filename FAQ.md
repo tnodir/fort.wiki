@@ -12,7 +12,7 @@ You need to change a `Filter mode` to `Block, if not allowed`. And review the au
 
 This initial behavior is for when you install it on a remote computer, so that the connection is not automatically blocked.
 
-You can check Connections in the Statistics window after enabling the Options: Statistics: "Collect allowed connections" flag.
+Inspect the allowed Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect allowed connections" flag.
 
 Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check allowed connections.
 
@@ -22,7 +22,7 @@ Or use [System Informer](https://github.com/winsiderss/systeminformer) program's
 
 Make sure that you allowed a "DNSCache" service in the Programs window. (You have to make the "DNSCache" service trackable in the Programs: Services window, if the service was not alerted.)
 
-You can check Connections in the Statistics window after enabling the Options: Statistics: "Collect blocked connections" flag.
+Inspect the blocked Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect blocked connections" flag.
 
 Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check blocked connections.
 
