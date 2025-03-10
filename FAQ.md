@@ -10,8 +10,6 @@ Fort Firewall is in [`Auto-Learn`](https://github.com/tnodir/fort/wiki/User-Guid
 
 You need to change a `Filter mode` to `Block, if not allowed`. And review the automatically allowed applications in the Programs window.
 
-This initial behavior is for when you install it on a remote computer, so that the connection is not automatically blocked.
-
 Inspect the allowed Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect allowed connections" flag.
 
 Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check allowed connections.
