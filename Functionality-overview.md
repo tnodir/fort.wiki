@@ -62,6 +62,7 @@ filter on|off
 filter-mode learn|ask|block|allow|ignore
 block no|inet|lan|inet-lan|all
 prog add|del|allow|block|kill|show [app-path]
+conf update-driver
 backup export|import [dir-path]
 zone update
 ```
