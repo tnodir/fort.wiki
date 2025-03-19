@@ -77,6 +77,7 @@ It's more effective to use values list in one filter function, than several filt
 - "dir" or "direction": `dir(IN, OUT)`
 - "area": predefined network areas `area(LOCALHOST, LAN, INET)`
 - "profile": network interface's profile `profile(PUBLIC, PRIVATE, DOMAIN)`
+- "act" or "action": `action(ALLOW)`, `action(BLOCK)`
 - "tcp": `tcp(...)` is optimized sugar for `{ proto(TCP):port(...) }`
 - "udp": `udp(...)` is optimized sugar for `{ proto(UDP):port(...) }`
 
