@@ -74,6 +74,7 @@ It's more effective to use values list in one filter function, than several filt
 - "proto" or "protocol": `proto(TCP, UDP, ICMP, ICMPv6, 97, 100-140)`
 - "icmp_type": `icmp_type(8, 10-18)`
 - "icmp_code": `icmp_code(0-9)`
+- "ip_ver" or "ip_version": `ip_ver(6)`
 - "dir" or "direction": `dir(IN, OUT)`
 - "area": predefined network areas `area(LOCALHOST, LAN, INET)`
 - "profile": network interface's profile `profile(PUBLIC, PRIVATE, DOMAIN)`
