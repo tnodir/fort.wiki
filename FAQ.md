@@ -16,7 +16,7 @@ Or use [System Informer](https://github.com/winsiderss/systeminformer) program's
 
 ***
 
-### Why are all my programs blocked when I use Fort Firewall?
+### Why are all/some my programs blocked when I use Fort Firewall?
 
 Make sure that you allowed a "DNSCache" service in the Programs window. (You have to make the "DNSCache" service trackable in the Programs: Services window, if the service was not alerted.)
 
