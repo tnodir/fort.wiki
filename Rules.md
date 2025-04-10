@@ -29,6 +29,7 @@ So because of some restrictions the app's connection will be blocked. If no rest
 - Filter Function's values can be wrapped by `(` and `)`, separated with `,` or new line
 - Filter Function can be negated by `!`
 - Use `=` to check local port/ip is equal to remote one
+- Use `#` to comment a line
 
 Example:
 ```
@@ -40,8 +41,8 @@ This rule has 2 filters.
 Example:
 ```
 104.21.5.235:{
-    udp(443)
-    tcp(80):dir(in)
+    udp(443) # HTTPS
+    tcp(80):dir(in) # Inbound HTTP
 }
 ```
 This rule has 1 filter with several functions:
