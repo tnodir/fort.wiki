@@ -77,7 +77,7 @@ It's more effective to use values list in one filter function, than several filt
 - "icmp_code": `icmp_code(0-9)`
 - "ip_ver" or "ip_version": `ip_ver(6)`
 - "dir" or "direction": `dir(IN, OUT)`
-- "area": predefined network areas `area(LOCALHOST, LAN, INET)`
+- "area": predefined network areas `area(LOCALHOST, LAN, INET, INTERNET)`
 - "profile": network interface's profile `profile(PUBLIC, PRIVATE, DOMAIN)`
 - "act" or "action": `action(ALLOW)`, `action(BLOCK)`
 - "tcp": `tcp(...)` is optimized sugar for `{ proto(TCP):port(...) }`
@@ -119,6 +119,12 @@ If no Rule's filters or sub-rules are applied for a connection, then the default
 6) If **rule** has Preset Rules and any of them is [filtered](#rules-filtering-logic), then _**APPLY**_
 
 6) If **rule** has Terminating Rule, then _**APPLY**_
+
+# Global Rule's processing order
+
+The global rules are processed in the same order as shown in the Rules window, i.e. by `name` field.
+
+You can name the global rules like "01 Allow Some", "02 Block Some", ...
 
 # Examples
 
