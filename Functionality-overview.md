@@ -70,6 +70,8 @@ zone update
 
 For example, the `FortFirewall.exe -c home show` command will open the "My Fort" window of running Fort instance.
 
+The `report` commands return also as exit code, starting from `70`.
+
 ***
 
 ### SvcHost.exe service names
