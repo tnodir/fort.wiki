@@ -159,3 +159,48 @@ Caveat:
 The logic here:
 - if some filter is applied to connection, then block it
 - otherwise allow it, as default app's action
+
+## How to setup a Kill-Switch for NekoBox (TUN mode)
+
+### About NekoBox in TUN mode
+
+- "172.19.*" addresses added to routing table:
+```
+> route print
+===========================================================================
+Interface List
+  8...........................sing-tun Tunnel
+...
+  1...........................Software Loopback Interface 1
+===========================================================================
+
+IPv4 Route Table
+===========================================================================
+Active Routes:
+Network Destination        Netmask          Gateway       Interface  Metric
+...
+       172.19.0.0  255.255.255.240         On-link        172.19.0.1    256
+       172.19.0.1  255.255.255.255         On-link        172.19.0.1    256
+      172.19.0.15  255.255.255.255         On-link        172.19.0.1    256
+...
+```
+
+- Programs connect to Internet via "172.19.*" addresses:
+![fort-conn](https://github.com/user-attachments/assets/5d4b763d-670e-4f6c-a75e-9502eebd9ec3)
+
+### How to configure Kill-Switch in Fort Firewall for NekoBox
+
+The "Kill-Switch" means that programs should connect to Internet via NekoBox, when it's working.
+But when NekoBox is not working, then programs should be blocked.
+
+- Create Global Rule, applied **before** App Rules, to Allow connections when local address is `172.19.*`:
+![fort-global-allow](https://github.com/user-attachments/assets/2c1fced5-4bce-424e-aabd-d99623849817)
+
+- Create Global Rule, applied **after** App Rules, to Block connections when local address is **not** `172.19.*`:
+![fort-global-block](https://github.com/user-attachments/assets/bc01b40e-090d-42fc-a727-67c924ee66a1)
+
+- Create App Rule to Allow connections when local address is **not** `172.19.*`:
+![fort-allow](https://github.com/user-attachments/assets/9b41c229-d72d-45fe-a08d-a085bff27c42)
+
+- Set the App Rule to `nekobox_core.exe`:
+![fort-nekobox](https://github.com/user-attachments/assets/bc0d09f1-731f-4d07-b543-0bfe939b7bd0)
