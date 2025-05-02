@@ -160,7 +160,10 @@ The logic here:
 - if some filter is applied to connection, then block it
 - otherwise allow it, as default app's action
 
-## How to setup a Kill-Switch for NekoBox (TUN mode)
+## How to setup a Kill-Switch for NekoBox
+
+The "Kill-Switch" means that programs should connect to Internet via NekoBox, when it's working.
+But when NekoBox is not working, then programs should be blocked.
 
 ### About NekoBox in TUN mode
 
@@ -190,10 +193,21 @@ Network Destination        Netmask          Gateway       Interface  Metric
 
 ![fort-conn](https://github.com/user-attachments/assets/5d4b763d-670e-4f6c-a75e-9502eebd9ec3)
 
-### How to configure Kill-Switch in Fort Firewall for NekoBox
+### How to configure Kill-Switch in Fort Firewall for NekoBox (TUN or Proxy mode)
 
-The "Kill-Switch" means that programs should connect to Internet via NekoBox, when it's working.
-But when NekoBox is not working, then programs should be blocked.
+- For Proxy mode enable the Options: IP Addresses: Local Area Network: "Filter Local Addresses (127.0.0.0/8)" flag
+
+- Create Global Rule, applied **after** App Rules, to Block connections when local address is `192.168.*`:
+
+![fort-block](https://github.com/user-attachments/assets/ed725047-184e-4e78-8e98-5c06844b432d)
+
+- Create App Rule to Allow connections when local address is `192.168.*`:
+
+![fort-allow](https://github.com/user-attachments/assets/a49988fc-dcdf-4bb2-a37f-e7d0a30be6ff)
+
+- Set the App Rule to `nekobox_core.exe`
+
+### How to configure Kill-Switch in Fort Firewall for NekoBox (TUN mode)
 
 - Create Global Rule, applied **before** App Rules, to Allow connections when local address is `172.19.*`:
 
