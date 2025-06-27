@@ -77,7 +77,7 @@ It's more effective to use values list in one filter function, than several filt
 - "icmp_code": `icmp_code(0-9)`
 - "ip_ver" or "ip_version": `ip_ver(6)`
 - "dir" or "direction": `dir(IN, OUT)`
-- "zones": `zones()`, `zones(ACCEPTED | REJECTED)`, when "Inline Zones" checked on
+- "zones": `zones()`, `zones(ACCEPTED)`, `zones(REJECTED)`; when "Inline Zones" checked on
 - "area": predefined network areas `area(LOCALHOST, LAN, INET, INTERNET)`
 - "profile": network interface's profile `profile(PUBLIC, PRIVATE, DOMAIN)`
 - "act" or "action": `action(ALLOW)`, `action(BLOCK)`
