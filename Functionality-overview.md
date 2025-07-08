@@ -153,3 +153,4 @@ Password protection of settings enhances security by requiring a password to acc
  Can filter localhost (127.0.0.1)                            |  +  |  +  |  +  |  -  |  -  |  ~  |  -  |  +  |  +  |
  Customizable block-lists to (auto)download                  |  +  |  ?  |  +  |  -  |  -  |  -  |  -  |  -  |  +  |
  Open Source                                                 |  +  |  -  |  -  |  -  |  +  |  +  |  -  |  +  |  +  |
+ RAM usage (~ MB)                                            |  20 |  20 |  60 |  40 |  40 |  10 |  60 |  80 |  10 |
