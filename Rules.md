@@ -16,7 +16,7 @@ So because of some restrictions the app's connection will be blocked. If no rest
 
 ### Global Rules, applied before or after Application Rules
 
-
+You can also create Global Rules.
 
 # Syntax of Rules
 
