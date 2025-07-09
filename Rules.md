@@ -14,9 +14,9 @@ If app's action is "Allow", then you can set various restrictions before allowin
 
 So because of some restrictions the app's connection will be blocked. If no restriction applied, then the app's connection will be allowed.
 
-### Global Rules, applied before or after Application Rules
+### Global Rules
 
-You can also create Global Rules.
+You can also create Global Rules, applied before or after Application Rules.
 
 # Syntax of Rules
 
