@@ -4,6 +4,16 @@ Install the [latest Visual C++ x86 redistributable packages](https://github.com/
 
 ***
 
+### Why are all/some my programs blocked when I use Fort Firewall?
+
+Make sure that you allowed a "DNSCache" service in the Programs window. (You have to make the "DNSCache" service trackable in the Programs: Services window, if the service was not alerted.)
+
+Inspect the blocked Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect blocked connections" flag.
+
+Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check blocked connections.
+
+***
+
 ### Why doesn't Fort Firewall block any programs after installation?
 
 Fort Firewall is in [`Auto-Learn`](https://github.com/tnodir/fort/wiki/User-Guide#by-default-the-fort-firewall-operates-in-auto-learn-mode) mode after installation.
@@ -13,16 +23,6 @@ You need to change a `Filter mode` to `Block, if not allowed`. And review the au
 Inspect the allowed Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect allowed connections" flag.
 
 Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check allowed connections.
-
-***
-
-### Why are all/some my programs blocked when I use Fort Firewall?
-
-Make sure that you allowed a "DNSCache" service in the Programs window. (You have to make the "DNSCache" service trackable in the Programs: Services window, if the service was not alerted.)
-
-Inspect the blocked Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect blocked connections" flag.
-
-Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check blocked connections.
 
 ***
 
@@ -37,12 +37,6 @@ If you disable the WF, then consider the Options: "Self Protection" flags.
 Also you do not need to disable the Windows Firewall - Fort Firewall will work fine with it.
 
 But if you block some program in WF, then it'll be blocked anyway, even if you allow it in Fort Firewall.
-
-***
-
-### Why does my program fail with error "Error 0x00000005: Access is denied" when I use Fort Firewall?
-
-When you set a "Kill Process" action to some program, then you'll get this error on its launching.
 
 ***
 
