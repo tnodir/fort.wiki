@@ -122,6 +122,12 @@ Firewall rules can be formatted using a pattern format similar to the one descri
 - To create a rule that blocks any file located in the folder "Downloads" on all drives: 
 `?:\Downloads\**`
 
+- To create a rule that blocks any file located in the folder "Downloads" on specific drives: 
+`[CD]:\Downloads\**`
+
+- To create a rule that blocks a file located in the specific drives: 
+`^[CD]:\Downloads\app.exe`
+
 Please keep in mind that you can use the forward slash `/` and backward slash `\` at your own discretion.
 
 ### Application Groups
