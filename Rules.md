@@ -197,7 +197,7 @@ Network Destination        Netmask          Gateway       Interface  Metric
 
 ### How to configure Kill-Switch in Fort Firewall for NekoBox (TUN or Proxy mode)
 
-- For Proxy mode enable the Options: IP Addresses: Local Area Network: "Filter Local Addresses (127.0.0.0/8)" flag
+- For Proxy mode tick on the Options: IP Addresses: Local Area Network: "Filter Local Addresses (127.0.0.0/8)" and the "Filter Local Network" flags
 
 - Create Global Rule, applied **after** App Rules, to Block connections when local address is `192.168.*`:
 
