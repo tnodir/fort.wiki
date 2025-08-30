@@ -53,6 +53,16 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 ***
 
+### Connections logging logic
+
+1) If the Options: Statistics: "Collect ... connections" is off, then _**DO NOT LOG**_
+2) If the Program: More: "Collect ... connections" is off, then _**DO NOT LOG**_
+3) If the Rule: "Collect ... connections" is off and the filter does not have "LOG" option, then _**DO NOT LOG**_
+4) If the Rule: "Collect ... connections" is on and the filter has "NOLOG" option, then _**DO NOT LOG**_
+5) Else _**LOG**_ the connection
+
+***
+
 ### Command-line parameters
 
 `FortFirewall.exe -c ` ...
