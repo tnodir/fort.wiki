@@ -19,7 +19,7 @@ Or use [System Informer](https://github.com/winsiderss/systeminformer) program's
 Fort Firewall is in [`Auto-Learn`](https://github.com/tnodir/fort/wiki/User-Guide#by-default-the-fort-firewall-operates-in-auto-learn-mode) mode after installation.
 You have to change a `Filter mode` to `Block, if not allowed`. And review the automatically allowed applications in the Programs window.
 
-LAN & Localhost addresses are not blocked by default. See the Options: IP Addresses: Local Area Network: "Filter Local *" flags.
+LAN & LocalHost addresses are not blocked by default. See the Options: IP Addresses: Local Area Network: "Filter Local Addresses" & "Filter Local Network" flags.
 
 Inspect the allowed Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect allowed connections" flag.
 
