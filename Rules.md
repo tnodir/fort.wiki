@@ -22,7 +22,7 @@ You can also create Global Rules, applied before or after Application Rules.
 
 ## Basic syntax
 
-- Rule's text can contain Filters, separated with new line `\n`
+- Rule's text can contain Filters, separated with new line or vertical line `|`
 - Filter can contain Filter Functions, separated with `:`
 - Filter can contain Sub-Filters, wrapped by `{` and `}`
 - Filter Function can contain optional name and values
