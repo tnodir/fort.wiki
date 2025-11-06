@@ -21,4 +21,6 @@ UI Program is used to configure the firewall.
 
 UI Program works with current user privileges.
 
-(If there is no installed Service, then the UI Program can control the Driver and other settings processing if properly configured by registry setting.)
+---
+If there is no installed Service, then the UI Program can control the Driver and other settings processing if properly configured by registry setting:
+- set "HKLM\SOFTWARE\Fort Firewall\isDriverNonAdmin" key to "1" as DWORD
