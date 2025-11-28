@@ -58,7 +58,10 @@ For a recommended installation with "Windows Service":
 
 ### What does the "Make trackable" button do in Services?
 
-It modifies the selected Service's settings in the registry "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\\\<SERVICE-NAME\>":
+Fort Firewall can't identify services running in a shared group process.
+Only services running in the own process can be identified.
+
+The "Make trackable" button modifies the selected Service's settings in the registry "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\\\<SERVICE-NAME\>":
 - changes the "Type" value to "16" (Own Process),
 - adds "-s \<SERVICE-NAME\>" argument to "ImagePath" value,
 - stores old "Type" & "ImagePath" values into "_Fort*" values.
