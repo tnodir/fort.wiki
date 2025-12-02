@@ -130,6 +130,14 @@ Firewall rules can be formatted using a pattern format similar to the one descri
 
 Please keep in mind that you can use the forward slash `/` and backward slash `\` at your own discretion.
 
+#### Wildcard paths: Environment Variables
+
+The environment variables are resolved by Service for Local System account.
+
+See the "HKEY_USERS\S-1-5-18\Environment" registry key for Local System account's variables.
+
+%USERPROFILE% for Local System is typically located at "C:\Windows\System32\config\systemprofile".
+
 ### Application Groups
 
 By monitoring inbound and outbound network traffic, Fort Firewall effectively filters IP addresses and application groups. It allows you to create rules to block or permit specific IP addresses and control app groups' access to the internet.
