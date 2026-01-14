@@ -10,7 +10,7 @@ Make sure that you allowed a "DNSCache" service in the Programs window. (You hav
 
 Inspect the blocked Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect blocked connections" flag.
 
-Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check blocked connections.
+Or use [System Informer](https://systeminformer.io) program's "Firewall" tab to check blocked connections.
 
 ***
 
@@ -23,7 +23,17 @@ LAN & LocalHost addresses are not blocked by default. See the Options: IP Addres
 
 Inspect the allowed Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect allowed connections" flag.
 
-Or use [System Informer](https://github.com/winsiderss/systeminformer) program's "Firewall" tab to check allowed connections.
+Or use [System Informer](https://systeminformer.io) program's "Firewall" tab to check allowed connections.
+
+***
+
+### Why is an allowed program in Fort Firewall blocked when using another firewall?
+
+All firewalls use [Windows Filtering Platform](https://github.com/tnodir/fort/wiki/FAQ#what-is-a-windows-filtering-platform).
+
+If a program is blocked by any firewall, then it'll be blocked anyway - even if you allow it by other firewalls.
+
+Use [System Informer](https://systeminformer.io) program's "Firewall" tab to check blocked connections.
 
 ***
 
