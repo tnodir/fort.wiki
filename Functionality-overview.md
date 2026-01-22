@@ -84,6 +84,17 @@ The `report` commands return also as exit code, starting from `70`.
 
 ***
 
+### Keyboard Shortcuts
+
+See the Options window: Interface:
+- Hot Keys: configure Menu's actions
+- Tray: configure Icon's actions
+
+Special Shortcuts in the Statistics window:
+- use "Ctrl + Double mouse click" on some tab to initially open it on window's opening (applicable for top tabs and for traffic's period tabs)
+
+***
+
 ### SvcHost.exe service names
 
 By using SvcHost.exe service names, Fort Firewall effectively filters network traffic.
