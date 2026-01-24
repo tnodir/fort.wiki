@@ -1,6 +1,6 @@
 Fort Firewall uses custom driver, which creates an executable and writable memory area to run a payload code.
 
-A "Core Isolation: Memory Integrity" feature of Windows 10+ prevents creating such memory area.
+A "Core Isolation: Memory Integrity" feature of Windows 10+ prevents creating such memory area (leading to [BSOD](https://github.com/tnodir/fort/discussions/40)).
 
 We tried to attestation sign the driver via new EV certificate by MS to fix the driver's limitation, but failed (see [#108](https://github.com/tnodir/fort/discussions/108)).
 
