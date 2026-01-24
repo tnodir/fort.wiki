@@ -18,7 +18,7 @@ So for now users have to disable the "Core Isolation: Memory Integrity" feature:
 ---
 You can disable the "Memory Integrity" by editing a registry and restarting computer.
 
-*** hvci-off.reg
+### hvci-off.reg
 ```
 Windows Registry Editor Version 5.00
 
@@ -37,7 +37,7 @@ Windows Registry Editor Version 5.00
 "Hardware_HVCI_Off"=dword:00000000
 ```
 
-*** hvci-on.reg
+### hvci-on.reg
 ```
 Windows Registry Editor Version 5.00
 
@@ -56,7 +56,7 @@ Windows Registry Editor Version 5.00
 "Hardware_HVCI_Off"=dword:00000001
 ```
 
-*** hvci-all-off.reg
+### hvci-all-off.reg
 ```
 Windows Registry Editor Version 5.00
 
