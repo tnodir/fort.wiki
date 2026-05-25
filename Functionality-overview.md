@@ -172,7 +172,7 @@ Password protection of settings enhances security by requiring a password to acc
  Boot time filter                                            |  +  |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
  Password protection of settings                             |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
  Separate Windows Service                                    |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  +  |  -  |
- Can filter localhost (127.0.0.1)                            |  +  |  +  |  +  |  -  |  -  |  ~  |  -  |  +  |  +  |
+ Can filter localhost (127.0.0.1)                            |  +  |  +  |  +  |  -  |  +  |  +  |  -  |  +  |  +  |
  Customizable block-lists to (auto)download                  |  +  |  ?  |  +  |  -  |  -  |  -  |  -  |  -  |  +  |
  Open Source                                                 |  +  |  -  |  -  |  -  |  +  |  +  |  -  |  +  |  +  |
  RAM usage (~ MB)                                            |  20 |  20 |  60 |  40 |  40 |  10 |  60 |  80 |  10 |
