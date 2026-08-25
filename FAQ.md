@@ -27,6 +27,12 @@ Or use [System Informer](https://systeminformer.io) program's "Firewall" tab to 
 
 ***
 
+### Why is the Programs window empty after restarting the computer?
+
+Check your cleaner and antivirus software and exclude Fort's files from them.
+
+***
+
 ### Why is an allowed program in Fort Firewall blocked when using another firewall?
 
 All firewalls use [Windows Filtering Platform](https://github.com/tnodir/fort/wiki/FAQ#what-is-a-windows-filtering-platform).
