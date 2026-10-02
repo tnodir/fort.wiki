@@ -86,6 +86,8 @@ For the new values to take effect, you must restart the services that have been 
 
 (Some services already run with "-s \<SERVICE-NAME\>" argument by `SvcHost.exe`, so it's not necessary to make them explicitly traceable).
 
+Also see [NetLimiter Docs](https://netlimiter.com/docs/basic-concepts/filters/system-services-and-windows-store-apps): "Forcing services to be visible".
+
 ***
 
 ### What is a Windows Filtering Platform?
