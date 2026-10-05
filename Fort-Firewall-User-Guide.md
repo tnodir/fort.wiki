@@ -51,7 +51,7 @@ Fort uses its own Windows Filtering Platform (WFP) driver; it does not configure
 
 Fort identifies the program behind every connection by its executable path. It then decides whether to allow or block the connection: see [How Fort decides](#how-fort-decides).
 
-<img width="1178" height="858" alt="2026-10-05_150758" src="https://github.com/user-attachments/assets/7642412e-c4fa-41d5-8b12-820deec9476e" />
+<img width="1178" alt="2026-10-05_150758" src="https://github.com/user-attachments/assets/7642412e-c4fa-41d5-8b12-820deec9476e" />
 
 ### Main features
 
