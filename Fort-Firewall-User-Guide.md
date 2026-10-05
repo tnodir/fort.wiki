@@ -119,7 +119,7 @@ On a new install, the installer stops with *"This program is not compatible with
 
 The [HVCI wiki page](https://github.com/tnodir/fort/wiki/HVCI) has the details.
 
-<img width="1026" height="802" alt="2026-10-05_151154" src="https://github.com/user-attachments/assets/235da87c-e60e-4457-ad6d-31454bfa5f62" />
+<img width="1026" alt="2026-10-05_151154" src="https://github.com/user-attachments/assets/235da87c-e60e-4457-ad6d-31454bfa5f62" />
 
 > [!CAUTION]
 > Turning Memory integrity off removes a layer of kernel protection. If your organization's policy requires HVCI, get approval first.
@@ -135,7 +135,7 @@ The [HVCI wiki page](https://github.com/tnodir/fort/wiki/HVCI) has the details.
 
 You can change the service, Explorer integration and auto-run later in **My Fort**.
 
-<img width="499" height="387" alt="2026-10-05_151323" src="https://github.com/user-attachments/assets/b92df2c8-3f9f-40f6-acff-da2526b7531a" />
+<img width="499" alt="2026-10-05_151323" src="https://github.com/user-attachments/assets/b92df2c8-3f9f-40f6-acff-da2526b7531a" />
 
 ### Quick start
 
@@ -172,7 +172,7 @@ There is no uninstaller. To remove portable Fort:
 | **Auto-install after download** | Installs it silently after downloading. |
 | **Keep current version** | Keeps the current release available in **About** for download or reinstall when no newer release exists, and keeps its downloaded installer. |
 
-<img width="676" height="508" alt="2026-10-05_151527" src="https://github.com/user-attachments/assets/42eecf59-02b6-4d20-b210-bf4b04b56a7f" />
+<img width="676" alt="2026-10-05_151527" src="https://github.com/user-attachments/assets/42eecf59-02b6-4d20-b210-bf4b04b56a7f" />
 
 ### Where Fort stores its data
 
@@ -246,7 +246,7 @@ Notes on the menu:
 - After **Quit**, filtering continues if the service is installed. Without the service, Fort's program settings stop applying.
 - While Fort is locked by its password, or while **Options** is open, these items are disabled: **Filter Enabled**, **Snooze Alerts**, **Block Traffic**, **Filter Mode** and the Group items.
 
-<img width="164" height="328" alt="2026-10-05_151911" src="https://github.com/user-attachments/assets/43f3b7a4-a02f-4a95-9af9-a023a9e0102d" />
+<img width="164" alt="2026-10-05_151911" src="https://github.com/user-attachments/assets/43f3b7a4-a02f-4a95-9af9-a023a9e0102d" />
 
 ### My Fort window
 
@@ -267,7 +267,7 @@ Also in the window:
 - **Lock** / **Unlock**: shown if a password is set.
 - *Admin-only controls:* the driver, service and all-users controls require Administrator rights.
 
-<img width="676" height="507" alt="2026-10-05_152052" src="https://github.com/user-attachments/assets/d9b58d75-dc0f-4d9e-88c2-8fe2af70f2f5" />
+<img width="676" alt="2026-10-05_152052" src="https://github.com/user-attachments/assets/d9b58d75-dc0f-4d9e-88c2-8fe2af70f2f5" />
 
 ---
 
@@ -384,7 +384,7 @@ You can also drag an `.exe` onto the window to add it.
 > [!WARNING]
 > **Edit** with several programs selected writes *all* of the current program's settings to every selected program, including Notes, icon and Rule. Only each program's path and name are kept.
 
-<img width="1030" height="804" alt="2026-10-05_1507581" src="https://github.com/user-attachments/assets/96735eac-c257-4f74-a34f-ee09bc53ebe3" />
+<img width="1030" alt="2026-10-05_1507581" src="https://github.com/user-attachments/assets/96735eac-c257-4f74-a34f-ee09bc53ebe3" />
 
 ### Edit Program dialog
 
@@ -439,7 +439,7 @@ Available only when the action is **Allow**.
 
 Shows this program's logged connections.
 
-<img width="1021" height="501" alt="2026-10-05_152846" src="https://github.com/user-attachments/assets/014d924f-a14e-4c24-ab20-c9d5fa3fa076" />
+<img width="1021" alt="2026-10-05_152846" src="https://github.com/user-attachments/assets/014d924f-a14e-4c24-ab20-c9d5fa3fa076" />
 
 ### Alerts
 
@@ -448,7 +448,7 @@ The **Alert Program** window is the Edit Program dialog for the newest alerted p
 - Choose an action and click **OK**, or use a quick button. The window then moves on to the next alert.
 - Programs you skip stay alerted; find them with **Review Alerts**.
 
-<img width="554" height="434" alt="2026-10-05_153211" src="https://github.com/user-attachments/assets/4e3290d1-b995-473b-8c2c-6d23b1e9fde5" />
+<img width="554" alt="2026-10-05_153211" src="https://github.com/user-attachments/assets/4e3290d1-b995-473b-8c2c-6d23b1e9fde5" />
 
 ### Wildcard paths
 
@@ -516,7 +516,7 @@ Notes:
 - If Windows Update resets a trackable service, Fort makes it trackable again at startup.
 - On Windows 10+, many services already run separately, so **Make Trackable** is rarely needed.
 
-<img width="833" height="633" alt="2026-10-05_153503" src="https://github.com/user-attachments/assets/0ff259cb-8157-42fe-a8c1-17fdd0d3b7c0" />
+<img width="833" alt="2026-10-05_153503" src="https://github.com/user-attachments/assets/0ff259cb-8157-42fe-a8c1-17fdd0d3b7c0" />
 
 ### Windows Explorer integration
 
@@ -526,7 +526,7 @@ Right-click an `.exe` and choose **Fort Firewall ...** to open **Edit Program** 
 - The integration is per user.
 - It does not work when **Disable command line management** is on.
 
-<img width="1217" height="818" alt="2026-10-05_153700" src="https://github.com/user-attachments/assets/850cc438-1fd2-480e-9ca8-30b93deaca3d" />
+<img width="1217" alt="2026-10-05_153700" src="https://github.com/user-attachments/assets/850cc438-1fd2-480e-9ca8-30b93deaca3d" />
 
 ---
 
@@ -549,7 +549,7 @@ How Groups work:
 - Programs without Groups are unaffected.
 - If a program is in several active Groups, their Rules run in ascending Group ID order (the number shown in the Groups window). The first Rule that decides wins.
 
-<img width="504" height="634" alt="2026-10-05_153906" src="https://github.com/user-attachments/assets/1beb12e4-7fab-41b1-9bc6-5adfb6d6d4ab" />
+<img width="504" alt="2026-10-05_153906" src="https://github.com/user-attachments/assets/1beb12e4-7fab-41b1-9bc6-5adfb6d6d4ab" />
 
 ---
 
@@ -572,7 +572,7 @@ How limits behave:
 - The window's **Queue** and **Dropped** columns show the limiter at work.
 - A limit with speed 0 can only come from an older configuration. It is ignored, including its latency and packet loss.
 
-<img width="704" height="632" alt="2026-10-05_154015" src="https://github.com/user-attachments/assets/cb4baa65-909b-4e1d-adf3-b3fc614f42c6" />
+<img width="704" alt="2026-10-05_154015" src="https://github.com/user-attachments/assets/cb4baa65-909b-4e1d-adf3-b3fc614f42c6" />
 
 ---
 
@@ -587,7 +587,7 @@ A Time Period is a weekly schedule used by Groups and Speed Limits. Open it from
 - A disabled period never restricts anything. An enabled period with no intervals is never active.
 - Fort checks periods every minute.
 
-<img width="704" height="533" alt="2026-10-05_154120" src="https://github.com/user-attachments/assets/6878601c-53b4-48da-a690-166ac4cb0fa6" />
+<img width="704" alt="2026-10-05_154120" src="https://github.com/user-attachments/assets/6878601c-53b4-48da-a690-166ac4cb0fa6" />
 
 ---
 
@@ -635,7 +635,7 @@ The zone selector has three states:
 > - *Zones and rule text are combined with OR, not AND.* For example, an Allow Rule with an accepted zone and the text `tcp(443)` allows *any* port to that zone, plus TCP 443 to any address. To require both, turn on **Inline Zones** and write `zones:tcp(443)`.
 > - *Accepted zones restrict even when they cannot match.* Only enabled zones with downloaded addresses match. If a program's accepted zones are disabled or empty, its connections that reach the zone check are blocked. To remove the restriction, set the zone back to partially checked.
 
-<img width="904" height="434" alt="2026-10-05_154229" src="https://github.com/user-attachments/assets/1412e690-4de3-4d69-bbdc-716d173c9475" />
+<img width="904" alt="2026-10-05_154229" src="https://github.com/user-attachments/assets/1412e690-4de3-4d69-bbdc-716d173c9475" />
 
 ---
 
@@ -670,7 +670,7 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 > - When a Preset Rule decides, its own checkboxes count too. A preset with logging on still logs. A preset with logging off suppresses logging, even if the containing rule's box is ticked.
 > - The global and per-program logging switches still apply.
 
-<img width="510" height="634" alt="2026-10-05_154901" src="https://github.com/user-attachments/assets/ee0eafa4-ba5b-4edd-88b4-e49b8c0c7665" />
+<img width="510" alt="2026-10-05_154901" src="https://github.com/user-attachments/assets/ee0eafa4-ba5b-4edd-88b4-e49b8c0c7665" />
 
 ### Rule syntax
 
@@ -746,7 +746,7 @@ The **Traffic** tab shows per-program **Download** and **Upload** in **Hourly**,
 - The **All** row is the sum of all programs.
 - The **Edit** menu has **Reset Total**, **Clear All** and more.
 
-<img width="1027" height="802" alt="2026-10-05_155002" src="https://github.com/user-attachments/assets/a1a147df-491b-4217-bdcf-f805ec434c48" />
+<img width="1027" alt="2026-10-05_155002" src="https://github.com/user-attachments/assets/a1a147df-491b-4217-bdcf-f805ec434c48" />
 
 ### Connections
 
@@ -774,7 +774,7 @@ The **Options** button has **Auto scroll** and **Show host names**.
 > - The log is cleared when the Fort service restarts, because **Clear connections on exit (reduce disk writes)** is on.
 > - Connections decided at steps 1–4, and unknown programs in Ignore mode, are never logged.
 
-<img width="1147" height="802" alt="2026-10-05_155111" src="https://github.com/user-attachments/assets/34e1318d-2aab-45e7-86a9-4ff493e0bd1b" />
+<img width="1147" alt="2026-10-05_155111" src="https://github.com/user-attachments/assets/34e1318d-2aab-45e7-86a9-4ff493e0bd1b" />
 
 ### Traffic Graph
 
@@ -787,7 +787,7 @@ The tray **Traffic Graph** item toggles a small live graph of download and uploa
 | Double-click | Maximize |
 | Right-click | Tray menu |
 
-<img width="404" height="204" alt="2026-10-05_155259" src="https://github.com/user-attachments/assets/5e1b58f7-9330-40b0-84a0-2efc7e9393d0" />
+<img width="404" alt="2026-10-05_155259" src="https://github.com/user-attachments/assets/5e1b58f7-9330-40b0-84a0-2efc7e9393d0" />
 
 ---
 
@@ -838,7 +838,7 @@ The buttons at the bottom:
 | **Show log messages in console** | Off | For diagnostics. |
 | **Trace Driver Events** | Off | For diagnostics. |
 
-<img width="1030" height="598" alt="2026-10-05_155411" src="https://github.com/user-attachments/assets/9afc3ace-0b96-4e19-8dda-cb6c566e6efa" />
+<img width="1030" alt="2026-10-05_155411" src="https://github.com/user-attachments/assets/9afc3ace-0b96-4e19-8dda-cb6c566e6efa" />
 
 ### Interface tab
 
@@ -896,7 +896,7 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 > - The built-in LAN list includes Teredo (`2001::/32`), 6to4 (`2002::/16`) and NAT64 (`64:ff9b::/96`), which can reach the Internet. Remove them if you filter IPv6.
 > - The 3.15.0 ChangeLog announced that these fields will move to Global Rules. Prefer a Global Rule for blocking addresses.
 
-<img width="1030" height="598" alt="2026-10-05_155512" src="https://github.com/user-attachments/assets/f421dbc5-22ac-489d-9df6-51f42514585c" />
+<img width="1030" alt="2026-10-05_155512" src="https://github.com/user-attachments/assets/f421dbc5-22ac-489d-9df6-51f42514585c" />
 
 ### Statistics tab
 
@@ -952,7 +952,7 @@ To configure a task:
 - The **Options** button sets **Run On Startup** and retries.
 - **Run** runs the selected task now; **Abort** stops it.
 
-<img width="1030" height="534" alt="2026-10-05_154618" src="https://github.com/user-attachments/assets/fdcaf5e2-2eab-40db-95d9-5aff8d01ec71" />
+<img width="1030" alt="2026-10-05_154618" src="https://github.com/user-attachments/assets/fdcaf5e2-2eab-40db-95d9-5aff8d01ec71" />
 
 ---
 
@@ -978,7 +978,7 @@ It protects:
 
 To force a new password prompt, close the protected windows and click **Lock** in **My Fort**.
 
-<img width="332" height="143" alt="2026-10-05_155643" src="https://github.com/user-attachments/assets/9b1642e3-5c13-41de-a5f7-25c95ebbb220" />
+<img width="332" alt="2026-10-05_155643" src="https://github.com/user-attachments/assets/9b1642e3-5c13-41de-a5f7-25c95ebbb220" />
 
 ### Self-protection options
 
