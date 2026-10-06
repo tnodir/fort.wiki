@@ -75,6 +75,7 @@ prog allow|block|kill|add|del|report [app-path]
 group on|off|report [group-index]
 rule on|off|report <rule-name>
 rule set-text|get-text <rule-name> <file-path>
+graph show|hide|switch
 conf update-driver
 backup export|import [dir-path]
 zone update
