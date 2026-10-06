@@ -73,6 +73,8 @@ filter-mode learn|ask|block|allow|ignore|report
 block no|inet|lan|inet-lan|all|report
 prog allow|block|kill|add|del|report [app-path]
 group on|off|report [group-index]
+rule on|off|report <rule-name>
+rule set-text|get-text <rule-name> <file-path>
 conf update-driver
 backup export|import [dir-path]
 zone update
