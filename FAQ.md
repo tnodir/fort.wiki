@@ -6,9 +6,11 @@ Install the [latest Visual C++ x86 redistributable packages](https://github.com/
 
 ### Why are all/some my programs blocked when I use Fort Firewall?
 
-Make sure that you allowed a "DNSCache" service in the Programs window. (You have to make the "DNSCache" service trackable in the Programs: Services window, if the service was not alerted.)
+Make sure that you allowed a "DNSCache" service in the Programs window. (You have to make the "DNSCache" service trackable in the Services window (tray menu: Options ▸ Services), if the service was not alerted.)
 
-Inspect the blocked Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect blocked connections" flag.
+Inspect the blocked Connection's Reason in the Connections window (tray menu: Statistics ▸ Connections) after enabling the Options: Statistics: "Collect blocked connections" flag.
+
+Use the Filter Simulator (tray menu: Statistics ▸ Filter Simulator, or a connection's context menu in the Connections window) to check what Fort decides on a connection and why.
 
 Or use [System Informer](https://systeminformer.io) program's "Firewall" tab to check blocked connections.
 
@@ -21,7 +23,7 @@ You have to change a `Filter mode` to `Block, if not allowed`. And review the au
 
 LAN & LocalHost addresses are not blocked by default. See the Options: IP Addresses: Local Area Network: "Filter Local Addresses" & "Filter Local Network" flags.
 
-Inspect the allowed Connection's Reason in the Statistics window after enabling the Options: Statistics: "Collect allowed connections" flag.
+Inspect the allowed Connection's Reason in the Connections window (tray menu: Statistics ▸ Connections) after enabling the Options: Statistics: "Collect allowed connections" flag.
 
 Or use [System Informer](https://systeminformer.io) program's "Firewall" tab to check allowed connections.
 

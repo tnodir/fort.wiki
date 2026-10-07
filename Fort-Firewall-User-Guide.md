@@ -1,8 +1,8 @@
 # Fort Firewall User Guide
 
-<!-- guide-version: 3.20.0 — when updating, follow "Maintaining this guide" at the end. -->
+<!-- guide-version: 3.20.1 -->
 
-*Applies to Fort Firewall 3.20.0.*
+*Applies to Fort Firewall 3.20.1.*
 
 Fort Firewall is a firewall for Windows 7 and later. It allows or blocks network access *per program*. It can also filter by address, port, protocol, direction, network area and network profile, and limit bandwidth.
 
@@ -26,7 +26,7 @@ Fort uses its own Windows Filtering Platform (WFP) driver; it does not configure
 - [Time Periods](#time-periods)
 - [Zones](#zones)
 - [Rules](#rules)
-- [Statistics and connection log](#statistics-and-connection-log)
+- [Traffic, connections and Filter Simulator](#traffic-connections-and-filter-simulator)
 
 *Reference*
 - [Options reference](#options-reference)
@@ -38,12 +38,12 @@ Fort uses its own Windows Filtering Platform (WFP) driver; it does not configure
 - [Common tasks](#common-tasks)
 - [Troubleshooting](#troubleshooting)
 - [Further documentation](#further-documentation)
-- [Maintaining this guide](#maintaining-this-guide)
 
 > [!TIP]
-> Most windows open from the tray menu (right-click the Fort icon). Most windows also have two buttons in the top-right corner:
-> - a menu button, which opens the tray menu;
-> - a cog button, which opens **Options**.
+> Most windows open from the tray menu (right-click the Fort icon). Most windows also have three buttons in the top-right corner:
+> - a cog button, which opens **Options**;
+> - a chart button, which opens **Traffic**; its arrow opens the **Statistics** menu (**Traffic**, **Connections**, **Filter Simulator**);
+> - a menu button, which opens the tray menu.
 
 ---
 
@@ -62,6 +62,7 @@ Fort identifies the program behind every connection by its executable path. It t
 - **Zones**: address lists, including downloadable block lists.
 - Text-based **Rules**.
 - Traffic statistics, a connection log with block reasons, and a live **Traffic Graph**.
+- A **Filter Simulator**, which shows how Fort would decide on a connection.
 - Password protection and a command line.
 
 ### Components
@@ -145,12 +146,14 @@ You can change the service, Explorer integration and auto-run later in **My Fort
    - Start your usual Internet programs now.
 3. Then Fort switches to **Block, if not allowed**. Programs not in the list are blocked and marked as alerts.
 4. Open **Programs**. Allow the programs you trust and block the rest.
-5. If something doesn't work, check **Statistics ▸ Connections**. See [Troubleshooting](#troubleshooting).
+5. If something doesn't work, check **Connections**. See [Troubleshooting](#troubleshooting).
 6. Optional: enable update checks. See [Updating](#updating).
 
 ### Portable mode
 
 Fort keeps its data in a `Data` folder next to `FortFirewall.exe`. It recognizes portable mode by a `README.portable` file in the same folder. The driver still needs Administrator rights.
+
+A portable copy can use the Windows Service too: **My Fort ▸ Windows Service ▸ Install** also installs the driver, and then Fort runs without Administrator rights. **Remove** removes both.
 
 There is no uninstaller. To remove portable Fort:
 
@@ -220,15 +223,16 @@ Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 |---|---|
 | **Single Click** | **Show Programs Or Alert Window** |
 | **Ctrl + Single Click** | **Show Options** |
-| **Middle Click** | **Show Statistics** |
+| **Middle Click** | **Show Traffic** |
 | **Right Click** | **Show Tray Menu** |
 
 ### Tray menu
 
 | Item | Description |
 |---|---|
-| **My Fort**, **Programs**, **Statistics** | Open these windows. |
+| **My Fort**, **Programs** | Open these windows. |
 | **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods** and **Services** windows. |
+| **Statistics** ▸ | The **Traffic**, **Connections** and **Filter Simulator** windows. |
 | **Traffic Graph** | Shows or hides the graph. |
 | **Filter Enabled** | The master switch for *network* filtering. |
 | **Snooze Alerts** | Stops the alert window from opening automatically. |
@@ -255,7 +259,7 @@ The **My Fort** page has four sections:
 | Section | Contents |
 |---|---|
 | **Driver** | Status, **Reinstall**, and **Remove** (shown only without the service). |
-| **Windows Service** | **Install** or **Remove**. |
+| **Windows Service** | **Install** or **Remove**. Without Administrator rights, Windows asks for them (UAC). |
 | **Portable** | **Uninstall** (portable mode only). |
 | **Integration** | **Windows Explorer integration**, **Control Panel: Sounds integration**, **Auto-run:** (**Disabled** / **For current user** / **For all users**). |
 
@@ -265,7 +269,8 @@ Also in the window:
 
 - *Footer links:* **Profile**, **Logs**, **Service Logs**, **Releases** and **Help**.
 - **Lock** / **Unlock**: shown if a password is set.
-- *Admin-only controls:* the driver, service and all-users controls require Administrator rights.
+- *Admin-only controls:* the driver, portable and all-users controls require Administrator rights.
+- Without the service and Administrator rights, Fort cannot access the driver: at startup it offers to install the Windows Service.
 
 <img width="676" alt="2026-10-05_152052" src="https://github.com/user-attachments/assets/d9b58d75-dc0f-4d9e-88c2-8fe2af70f2f5" />
 
@@ -273,7 +278,7 @@ Also in the window:
 
 ## How Fort decides
 
-The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in this order. *The first step that decides wins.* The **Reason** column in [Connections](#connections) shows which step decided.
+The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in this order. *The first step that decides wins.* The **Reason** column in [Connections](#connections) shows which step decided. The [Filter Simulator](#filter-simulator) shows it for a connection you describe, without making it.
 
 | # | Step | Configure in | Reason shown |
 |:-:|---|---|---|
@@ -731,26 +736,41 @@ udp(53)
 ```
 
 > [!TIP]
-> In **Statistics ▸ Connections**, right-click a row and choose **Copy as Filter** to get rule text for that connection. For more examples, see the [Rules wiki page](https://github.com/tnodir/fort/wiki/Rules).
+> - In **Connections**, right-click a row and choose **Copy as Filter** to get rule text for that connection. For more examples, see the [Rules wiki page](https://github.com/tnodir/fort/wiki/Rules).
+> - To check a rule, describe a connection in the [Filter Simulator](#filter-simulator): it shows the deciding **Rule:**.
+> - To edit a rule's text in a file, use `-c rule get-text` and `-c rule set-text`. See [Command line](#command-line).
 
 ---
 
-## Statistics and connection log
+## Traffic, connections and Filter Simulator
 
-Open the window from the tray: **Statistics**.
+These windows open from the tray **Statistics** ▸ menu, or from the chart button in the top-right corner of most windows.
 
 ### Traffic
 
-The **Traffic** tab shows per-program **Download** and **Upload** in **Hourly**, **Daily**, **Monthly** and **Total** views.
+Open it from the tray: **Statistics ▸ Traffic** (or **Middle Click** on the tray icon).
+
+The **Traffic** window shows per-program **Download** and **Upload** in **Hourly**, **Daily**, **Monthly** and **Total** views.
 
 - The **All** row is the sum of all programs.
-- The **Edit** menu has **Reset Total**, **Clear All** and more.
+- **Search /** filters the programs. A leading `/` searches by regular expression.
+- **Units:** sets the units of the values: **Adaptive**, **Bytes**, KB … PB.
+- The **Edit** menu has **Add Program**, **Remove Application**, **Reset Total** and **Clear All**.
+- *Ctrl + double-click* a view's tab to make it the active one when the window opens.
 
 <img width="1027" alt="2026-10-05_155002" src="https://github.com/user-attachments/assets/a1a147df-491b-4217-bdcf-f805ec434c48" />
 
 ### Connections
 
-The **Connections** tab is the connection log. Hover the **Reason** icon to see which step of [How Fort decides](#how-fort-decides) decided, and which **Rule:** or **Zone:**.
+Open it from the tray: **Statistics ▸ Connections**.
+
+The **Connections** window is the connection log. Hover the **Reason** icon to see which step of [How Fort decides](#how-fort-decides) decided, and which **Rule:** or **Zone:**.
+
+**Search /** filters the connections:
+
+- Space-separated words must *all* be found, case-insensitively. A leading `/` searches by regular expression.
+- It searches the program's file name and name, the process ID, the protocol, the local and remote IP addresses and ports (also by service names, e.g. `https`), the direction, the action and the reason with its rule or zone name.
+- It does not search the host names and the time.
 
 | Columns | Notes |
 |---|---|
@@ -763,6 +783,7 @@ The right-click menu has:
 
 - **Copy as Filter**, **Copy** and **Lookup IP**;
 - **Add Program**;
+- **Filter Simulator**, which opens the [Filter Simulator](#filter-simulator) for this connection;
 - **Remove**, which removes the row and all older rows;
 - **Clear All**.
 
@@ -775,6 +796,35 @@ The **Options** button has **Auto scroll** and **Show host names**.
 > - Connections decided at steps 1–4, and unknown programs in Ignore mode, are never logged.
 
 <img width="1147" alt="2026-10-05_155111" src="https://github.com/user-attachments/assets/34e1318d-2aab-45e7-86a9-4ff493e0bd1b" />
+
+### Filter Simulator
+
+The **Filter Simulator** shows what Fort would decide on a connection, without making it. Open it from the tray: **Statistics ▸ Filter Simulator**, or from a row's right-click menu in **Connections**, which fills in that connection and simulates it at once.
+
+| **Connection** | Description |
+|---|---|
+| **Program Path:** | The program's executable. The button next to it selects a file. |
+| **Direction:** | **Out** or **In**. |
+| **Protocol:** | A name, e.g. `TCP`, or a number. |
+| **Remote IP:**, **Port:** | The remote address and port. An IPv6 address may be written in `[ ]`. |
+| **Local IP:**, **Port:** | The local address and port. An empty **Local IP:** means any. |
+| **Loopback** | A connection to an address of this computer. `127.0.0.0/8` and `::1` are always loopback. |
+| **Network Profile:** | **Public**, **Private** or **Domain**, for the rules' `profile` filter. |
+
+Click **Simulate** to see the **Result**:
+
+| **Result** | Description |
+|---|---|
+| **Action:** | **Allowed**, **Blocked**, **Ask to Connect**, or **Ignored: other firewalls decide** (the Ignore mode). |
+| **Reason:** | The step of [How Fort decides](#how-fort-decides), as in **Connections**. |
+| **Rule:**, **Zone:** | The deciding Rule or Zone, if any. |
+| **Program:** | The program entry found for the path, or **Not found**: then the Filter Mode decides. |
+
+The simulation uses the current options, programs, Rules, active Groups and the last downloaded Zones.
+
+> [!NOTE]
+> - *The program is checked by its path only:* the settings propagated from a parent process (see [Rules inheritance](#rules-inheritance)) aren't taken into account.
+> - Nothing is logged, and no program is added to the list.
 
 ### Traffic Graph
 
@@ -806,7 +856,7 @@ The buttons at the bottom:
 > [!WARNING]
 > *Backup choices:*
 > - **Export** saves the configuration, settings and statistics to a folder.
-> - **Import** *replaces* all options and programs with the backup.
+> - **Import** *replaces* all options and programs with the backup. The windows are restored by the backup's settings too.
 > - **Import new programs** only adds programs whose path is not yet in the list, and leaves existing entries unchanged.
 >   - The added programs keep basic flags, such as the Allow/Block action, and are marked as alerts.
 >   - They lose their Groups, Zones, Rule, Speed Limits and custom icon. Review and reassign those.
@@ -948,7 +998,7 @@ The tab also sets **Colors (Light | Dark)**.
 
 To configure a task:
 
-- Tick a task to enable it, and choose its interval.
+- Tick a task to enable it, and choose its interval: from **Each 5 minutes** to **Monthly**, or **Custom** in minutes. The list shows it as e.g. `1d 6h 30m`.
 - The **Options** button sets **Run On Startup** and retries.
 - **Run** runs the selected task now; **Abort** stops it.
 
@@ -964,19 +1014,20 @@ Set it in **Options ▸ Options ▸ Password:**.
 
 It protects:
 
-- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Services** and **Statistics** windows;
+- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Services**, **Traffic**, **Connections** and **Filter Simulator** windows;
 - the alert window;
-- command-line commands, except `home show` and `conf update-driver`.
+- command-line commands, except `home show`, `graph` and `conf update-driver`.
 
-**Unlock till:** has three choices:
+**Unlock till:** has these choices:
 
 | Choice | How long Fort stays unlocked |
 |---|---|
 | **Window closed** | Until *all* open protected windows are closed, not just the first one. |
 | **Session lockout** | Until Windows is locked. Already-open protected windows stay usable, and another protected window can be opened from them without the password. |
 | **Program exit** | Until Fort exits. |
+| **5 minutes**, **10 minutes**, **30 minutes**, **1 hour** | For this time. |
 
-To force a new password prompt, close the protected windows and click **Lock** in **My Fort**.
+To force a new password prompt, close the protected windows and click **Lock** in **My Fort**. With a choice other than **Window closed**, **Options ▸ Options** also shows a **Lock the password (unlocked till "…")** button below **Password:**.
 
 <img width="332" alt="2026-10-05_155643" src="https://github.com/user-attachments/assets/9b1642e3-5c13-41de-a5f7-25c95ebbb220" />
 
@@ -1012,20 +1063,25 @@ To force a new password prompt, close the protected windows and click **Lock** i
 | `filter on\|off\|report` | Filtering on/off. |
 | `filter-mode learn\|ask\|block\|allow\|ignore\|report` | The Filter Mode (`ask` has no effect). |
 | `block no\|inet\|lan\|inet-lan\|all\|report` | Block Traffic. |
-| `prog allow\|block\|kill\|add\|del\|report <path>` | A program. `add` opens Edit Program. |
+| `prog allow\|block\|kill\|add\|del\|report <path>` | A program. `add` opens Edit Program, without the Programs window. |
 | `group on\|off\|report <group-id>` | A Group, by the number shown in the Groups window. |
+| `rule on\|off\|report <rule-name>` | Enables or disables a Rule, by its exact name (case-sensitive). |
+| `rule get-text\|set-text <rule-name> <file>` | Saves the Rule's text to a file, or replaces it by the file's text. The text is checked first. |
 | `zone update` | Runs the Zones Downloader. |
+| `graph show\|hide\|switch` | Shows, hides or toggles the Traffic Graph. |
 | `backup export\|import <folder>` | Configuration, settings and statistics. |
 | `conf update-driver` | Resends the configuration to the driver. |
+
+A relative `<file>` of `rule get-text|set-text` is resolved against the command's current folder. Give `backup` a full `<folder>` path.
 
 ### Exit codes
 
 | Code | Meaning |
 |:-:|---|
 | 0 | Success. |
-| 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72. |
-| 99 | `prog report`: the program is not in the list. `group`: no Group with that ID. |
-| 2 | Any other failure, e.g. `prog del` for a program that is not in the list. |
+| 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72; for `rule report`, on = 70, off = 71. |
+| 99 | `prog report`: the program is not in the list. `group`: no Group with that ID. `rule`: no Rule with that name, or several. |
+| 2 | Any other failure, e.g. `prog del` for a program that is not in the list, or an invalid rule text for `rule set-text`. |
 
 ### Other switches
 
@@ -1034,8 +1090,10 @@ To force a new password prompt, close the protected windows and click **Lock** i
 | `--lang <code>` | The default language, used at first start. |
 | `-p <folder>` | The main profile folder. See [Where Fort stores its data](#where-fort-stores-its-data). |
 | `--no-splash` | No splash screen. |
-| `-i service\|auto-run\|explorer\|portable\|boot-filter` | Install a component. Must be the first argument. |
+| `-i service\|auto-run\|explorer\|portable\|boot-filter` | Install a component. Must be the first argument. In portable mode, `-i service` also installs the driver. |
 | `-u` | Remove the service, Explorer integration, auto-run and boot filter, but not the driver. Must be the first argument. |
+| `-u service` | Remove only the service (in portable mode, also the driver). |
+| `-u explorer` | Remove only the Explorer integration. |
 
 ---
 
@@ -1101,6 +1159,8 @@ Each task ends with a check.
 2. Open **Statistics ▸ Connections** and hover over **Reason**.
 3. Fix only the setting from that step of [How Fort decides](#how-fort-decides).
    - Exception: **Old connection** is not caused by a setting; see [Troubleshooting](#troubleshooting).
+4. *Check:* right-click the row and choose **Filter Simulator**. It shows the new decision without a retry.
+   - A connection that isn't logged, e.g. LAN traffic, can be described there by hand.
 
 ---
 
@@ -1120,6 +1180,7 @@ Expected in **Block, if not allowed** mode. Allow it in **Programs**; look for t
 
 1. Check **Statistics ▸ Connections ▸ Reason**. It usually tells you which step decided.
 2. Find that step in [How Fort decides](#how-fort-decides); its row shows where to fix it.
+3. To check the fix, use the [Filter Simulator](#filter-simulator).
 
 **Old connection** is the exception: it is not caused by a setting. The driver could not associate or track the connection. This can happen:
 

@@ -25,31 +25,35 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 #### Filtering, when Service is running:
 
-1) If "Filter Enabled" is off, then _**PERMIT**_
+1) If **address** is loopback (an address of this computer) and "Filter Local Addresses" is off, then _**PERMIT**_, unless "Block All Traffic" is on
+2) If **address** is broadcast (255.255.255.255) and "Filter Local Addresses" is off, then _**PERMIT**_, unless LAN traffic is blocked
 
-2) If "Block All Traffic" is on, then _**BLOCK**_
-3) If **address** is 127.* and "Filter Local Addresses" is off, then _**PERMIT**_
+3) If "Filter Enabled" is off, then _**PERMIT**_
 
-4) If "Block Internet and LAN Traffic" is on, then _**BLOCK**_
-5) If **address** is 255.255.255.255 and "Filter Local Addresses" is off, then _**PERMIT**_
+4) If "Block All Traffic" is on, then _**BLOCK**_
+5) If **address** is from "Local Network Addresses":
+    - If "Block LAN Traffic" or "Block Internet and LAN Traffic" is on, then _**BLOCK**_
+    - If "Filter Local Network" is off, then _**PERMIT**_
+6) Else if "Block Internet Traffic" or "Block Internet and LAN Traffic" is on, then _**BLOCK**_
 
-6) If **address** is from "Local Network Addresses" and "Filter Local Network" is off, then _**PERMIT**_
-7) If "Block Internet Traffic" is on, then _**BLOCK**_
+7) If **address** is from "Block Addresses", then _**BLOCK**_
 
-8) If **address** is from "Block Internet Addresses", then _**BLOCK**_
+8) If Global Rule, applied **before** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_ (skipped for unknown apps in "Ignore" mode)
 
-9) If Global Rule, applied **before** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
+9) If **app** is unknown (not in the Programs list), then _**PERMIT**_/_**BLOCK**_ due to "Filter Mode" option; only the step 16 can still block an allowed one
 
-10) If **app path** is blocked, then _**BLOCK**_
-11) If **app's** Group is disabled, then _**BLOCK**_
-12) If **app** has "Block Internet Traffic" and **address** is not from "Local Network Addresses", then _**BLOCK**_
-13) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_
+10) If **app's** action is Block (or Kill Process), then _**BLOCK**_
+11) If **app** has "Block: Inbound" and the connection is inbound, then _**BLOCK**_
+12) If **app** has "Block: Internet" and **address** is not from "Local Network Addresses", then _**BLOCK**_
+13) If none of the **app's** Groups is enabled and "Block traffic for disabled Groups" is on, then _**BLOCK**_
+14) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_; if accepted, then _**PERMIT**_
+15) If a Rule of the **app's** enabled Groups, then the **app's** Rule, is [filtered](https://github.com/tnodir/fort/wiki/Rules#rules-filtering-logic), then _**PERMIT**_/_**BLOCK**_
 
-14) If **app's** Rule is [filtered](https://github.com/tnodir/fort/wiki/Rules#rules-filtering-logic), then _**PERMIT**_/_**BLOCK**_
+16) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
 
-15) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
+17) _**PERMIT**_ the **app**
 
-16) _**PERMIT**_/_**BLOCK**_ due to “Filter Mode” option
+See also the [User Guide: How Fort decides](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#how-fort-decides). To check a connection without making it, use the Filter Simulator (tray menu: Statistics ▸ Filter Simulator).
 
 ***
 
@@ -93,8 +97,8 @@ See the Options window: Interface:
 - Hot Keys: configure Menu's actions
 - Tray: configure Icon's actions
 
-Special Shortcuts in the Statistics window:
-- use "Ctrl + Double mouse click" on some tab to initially open it on window's opening (applicable for top tabs and for traffic's period tabs)
+Special Shortcuts in the Traffic window:
+- use "Ctrl + Double mouse click" on some period's tab (Hourly, Daily, Monthly, Total) to initially open it on window's opening
 
 ***
 

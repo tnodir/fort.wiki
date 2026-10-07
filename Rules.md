@@ -77,11 +77,13 @@ It's more effective to use values list in one filter function, than several filt
 - "icmp_code": `icmp_code(0-9)`
 - "ip_ver" or "ip_version": `ip_ver(6)`
 - "dir" or "direction": `dir(IN, OUT)`
-- "zones": `zones()`, `zones(ACCEPTED)`, `zones(REJECTED)`
+- "zones": `zones()` or `zones(RESULT)`, `zones(ACCEPTED)`, `zones(REJECTED)`
   Available when "Inline Zones" ticked on.
 - "area": predefined network areas `area(LOCALHOST, LAN, INET, INTERNET)`
-- "profile": network interface's profile `profile(PUBLIC, PRIVATE, DOMAIN)`
-- "act" or "action": `action(ALLOW)`, `action(BLOCK)`
+- "profile": network interface's profile `profile(PUBLIC)`, `profile(PRIVATE)`, `profile(DOMAIN)`
+  One value per function: use several filters (lines) for several profiles.
+- "act" or "action": `action(ALLOW)`, `action(BLOCK)`, `action(DROP)`
+  The filter's own action, instead of the rule's one. `DROP` blocks silently (the packet is absorbed).
 - "opt" or "option": `option(LOG, NOLOG, ALERT)`
 - "tcp": `tcp(...)` is optimized sugar for `{ proto(TCP):port(...) }`
 - "udp": `udp(...)` is optimized sugar for `{ proto(UDP):port(...) }`
@@ -121,13 +123,24 @@ If no Rule's filters or sub-rules are applied for a connection, then the default
 
 6) If **rule** has Preset Rules and any of them is [filtered](#rules-filtering-logic), then _**APPLY**_
 
-6) If **rule** has Terminating Rule, then _**APPLY**_
+7) If **rule** has Terminating Rule, then _**APPLY**_
 
 # Global Rule's processing order
 
 The global rules are processed in the same order as shown in the Rules window, i.e. by `name` field.
 
 You can name the global rules like "01 Allow Some", "02 Block Some", ...
+
+# Testing and managing Rules
+
+- Use the Filter Simulator (tray menu: Statistics ▸ Filter Simulator) to check, which Rule decides on a connection. A connection's context menu in the Connections window opens it with the connection's data.
+- Use the "Copy as Filter" in the Connections window's context menu to get a filter's text for a connection.
+- Use the command line to switch a Rule or to edit its text in a file (the Rule is found by its exact name):
+```
+FortFirewall.exe -c rule on|off|report <rule-name>
+FortFirewall.exe -c rule get-text <rule-name> <file-path>
+FortFirewall.exe -c rule set-text <rule-name> <file-path>
+```
 
 # Examples
 
