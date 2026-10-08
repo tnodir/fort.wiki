@@ -294,7 +294,7 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 | 10 | **Block:** **Internet**, for non-LAN addresses | **Edit Program** | **LAN only** |
 | 11 | None of the program's Groups is active (see note 5) | [Groups](#groups) | **App. Group** |
 | 12 | The program's Zones (see note 6) | [Zones](#zones) | **Zone** |
-| 13 | The Rules of the program's active Groups, then its own Rule (see note 7) | [Rules](#rules) | **Rule** |
+| 13 | The Rules of the program's active Groups, then its own Rule, then its Network Filters (see note 7) | [Rules](#rules), [Network Filters](#network-filters-tab) | **Rule**, **Program's Network Filter** |
 | 14 | **Global Rules, applied after App Rules** | **Rules** | **Global Rule after App Rules** |
 | 15 | Nothing decided: the program is allowed | — | **Program's action** |
 
@@ -311,7 +311,9 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
    - An address in a rejected zone is blocked.
    - An address in an accepted zone is allowed.
    - Once accepted zones are set, any other address is blocked.
-7. *Group Rules:* they run in ascending Group ID order. The first rule that decides wins.
+7. *Rules and Network Filters:*
+   - The Group Rules run in ascending Group ID order. The first rule that decides wins.
+   - A rule or the Network Filters with a **Terminating Rule** always decide: if nothing else matched, the terminating action applies, and the later checks of steps 13–14 are skipped. E.g. the program's Rule with a Terminating Rule leaves its Network Filters unused.
 
 > [!IMPORTANT]
 > - *LAN traffic is not filtered by default.* Step 4 allows it before programs, Groups and Rules are checked, and it is not speed-limited. `127.0.0.0/8` and `255.255.255.255` are in the default LAN list too.
@@ -426,6 +428,11 @@ Available only when the action is **Allow**.
 | **Block:** **Internet** | Allow the LAN only. |
 | **Zones** | See [Zones](#zones). |
 | **Rule** | See [Rules](#rules). |
+| Filters list | The program's own filters, checked one by one *after* its Rule. **Add Filter** / **Edit** open the filter dialog (action, direction, protocol, area, addresses, ports, options); **Move Up** / **Move Down** set the order. The first matching filter decides. **Add Filter** in the **Connections** tab fills the dialog from a connection. |
+| **Terminating Rule:** | If no filter matched, apply **Allow**, **Block** or **Drop** (optionally with **Alert**) anyway. Without it, the connection goes on to the Global Rules after App Rules. |
+
+> [!NOTE]
+> The **Rule** and the filters list are checked in this order: the Rule first, then the filters. *A Rule that decides, including by its own Terminating Rule, leaves the filters unused.* See step 13 of [How Fort decides](#how-fort-decides).
 
 #### More tab
 
@@ -666,7 +673,7 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 | **Zones** / **Inline Zones** | See [Zones](#where-zones-are-used). |
 | Rule text | The condition. See [Rule syntax](#rule-syntax). Right-click ▸ **Help** opens the wiki. |
 | Preset rules | Sub-rules, tried in the listed order. Use **Add Preset Rule**, **Move Up** and **Move Down**. |
-| **Terminating Rule:** | If nothing matched, apply **Allow** or **Block** (optionally with **Alert**) anyway. |
+| **Terminating Rule:** | If nothing matched, apply **Allow**, **Block** or **Drop** (optionally with **Alert**) anyway. The rule then always decides, so the later rules and the program's Network Filters are not checked. |
 | **Collect allowed connections** / **Collect blocked connections** | On by default. Untick to stop logging what this rule decides (see the note below). |
 
 > [!NOTE]

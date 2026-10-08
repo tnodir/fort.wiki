@@ -98,7 +98,23 @@ Example: Allowed Exclusive Rule with text "profile(PUBLIC)" and its presets. Whe
 
 ## "Terminating Rule"
 
-You can turn on the Rule's "Terminating Rule" flag to set mandatory action, when no other filters or preset rules triggered.
+You can turn on the Rule's "Terminating Rule" flag to set mandatory action (Allow, Block or Drop, optionally with Alert), when no other filters or preset rules triggered.
+
+So a Terminating Rule always decides a connection: nothing after it is checked.
+
+### Terminating Rule of the Program's Network Filters
+
+The Edit Program dialog's "Network Filters" tab has its own filters list and "Terminating Rule". They work as an additional rule of the program, checked after the program's Rule:
+
+1) The Rules of the program's Groups, then the program's Rule (from the Edit Rule dialog)
+2) The program's Network Filters: the first matching filter decides
+3) The Network Filters' Terminating Rule, if set
+4) Global Rules, applied after App Rules
+5) The program's action (Allow)
+
+The first step that decides wins. So:
+- If the program's Rule has the Terminating Rule, then the program's Network Filters are never checked: use the Terminating Rule in one of them only.
+- If the program's Network Filters have the Terminating Rule, then the Global Rules after App Rules are not checked for the program.
 
 ## Limits
 
