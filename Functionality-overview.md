@@ -40,18 +40,19 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 8) If Global Rule, applied **before** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_ (skipped for unknown apps in "Ignore" mode)
 
-9) If **app** is unknown (not in the Programs list), then _**PERMIT**_/_**BLOCK**_ due to "Filter Mode" option; only the step 16 can still block an allowed one
+9) If **app** is unknown (not in the Programs list), then _**PERMIT**_/_**BLOCK**_ due to "Filter Mode" option; only the step 17 can still block an allowed one
 
 10) If **app's** action is Block (or Kill Process), then _**BLOCK**_
-11) If **app** has "Block: Inbound" and the connection is inbound, then _**BLOCK**_
-12) If **app** has "Block: Internet" and **address** is not from "Local Network Addresses", then _**BLOCK**_
-13) If none of the **app's** Groups is enabled and "Block traffic for disabled Groups" is on, then _**BLOCK**_
-14) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_; if accepted, then _**PERMIT**_
-15) If a Rule of the **app's** enabled Groups, then the **app's** Rule, is [filtered](https://github.com/tnodir/fort/wiki/Rules#rules-filtering-logic), then _**PERMIT**_/_**BLOCK**_
+11) If **app** has "Block: In" and the connection is inbound, then _**BLOCK**_
+12) If **app** has "Block: Out" and the connection is outbound, then _**BLOCK**_
+13) If **app** has "Block: Internet" and **address** is not from "Local Network Addresses", then _**BLOCK**_
+14) If none of the **app's** Groups is enabled and "Block traffic for disabled Groups" is on, then _**BLOCK**_
+15) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_; if accepted, then _**PERMIT**_
+16) If a Rule of the **app's** enabled Groups, then the **app's** Rule, then the **app's** Network Filters, is [filtered](https://github.com/tnodir/fort/wiki/Rules#rules-filtering-logic) (or has a Terminating Rule), then _**PERMIT**_/_**BLOCK**_
 
-16) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
+17) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
 
-17) _**PERMIT**_ the **app**
+18) _**PERMIT**_ the **app**
 
 See also the [User Guide: How Fort decides](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#how-fort-decides). To check a connection without making it, use the Filter Simulator (tray menu: Statistics ▸ Filter Simulator).
 

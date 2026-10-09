@@ -153,7 +153,7 @@ You can change the service, Explorer integration and auto-run later in **My Fort
 
 Fort keeps its data in a `Data` folder next to `FortFirewall.exe`. It recognizes portable mode by a `README.portable` file in the same folder. The driver still needs Administrator rights.
 
-A portable copy can use the Windows Service too: **My Fort ▸ Windows Service ▸ Install** also installs the driver, and then Fort runs without Administrator rights. **Remove** removes both.
+A portable copy can use the Windows Service too: **My Fort ▸ Windows Service ▸ Install** also installs the driver, and then Fort runs without Administrator rights. **Remove** removes both. On **Quit**, such a copy asks *"Remove the Windows Service and the Driver before quitting?"*: **Yes** removes them (with a UAC prompt) and quits, **No** just quits, **Cancel** keeps Fort running.
 
 There is no uninstaller. To remove portable Fort:
 
@@ -290,13 +290,14 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 | 6 | **Global Rules, applied before App Rules** (see note 3) | **Rules** | **Global Rule before App Rules** |
 | 7 | *Unknown program:* the Filter Mode decides (see note 4) | [Filter modes](#filter-modes) | **Filter Mode** |
 | 8 | The program's action is **Block** or **Kill Process** | **Programs** | **Program's action** |
-| 9 | **Block:** **Inbound**, for inbound connections | **Edit Program** | **Block Inbound** |
-| 10 | **Block:** **Internet**, for non-LAN addresses | **Edit Program** | **LAN only** |
-| 11 | None of the program's Groups is active (see note 5) | [Groups](#groups) | **App. Group** |
-| 12 | The program's Zones (see note 6) | [Zones](#zones) | **Zone** |
-| 13 | The Rules of the program's active Groups, then its own Rule, then its Network Filters (see note 7) | [Rules](#rules), [Network Filters](#network-filters-tab) | **Rule**, **Program's Network Filter** |
-| 14 | **Global Rules, applied after App Rules** | **Rules** | **Global Rule after App Rules** |
-| 15 | Nothing decided: the program is allowed | — | **Program's action** |
+| 9 | **Block:** **In**, for inbound connections | **Edit Program** | **Block Inbound** |
+| 10 | **Block:** **Out**, for outbound connections | **Edit Program** | **Block Outbound** |
+| 11 | **Block:** **Internet**, for non-LAN addresses | **Edit Program** | **LAN only** |
+| 12 | None of the program's Groups is active (see note 5) | [Groups](#groups) | **App. Group** |
+| 13 | The program's Zones (see note 6) | [Zones](#zones) | **Zone** |
+| 14 | The Rules of the program's active Groups, then its own Rule, then its Network Filters (see note 7) | [Rules](#rules), [Network Filters](#network-filters-tab) | **Rule**, **Program's Network Filter** |
+| 15 | **Global Rules, applied after App Rules** | **Rules** | **Global Rule after App Rules** |
+| 16 | Nothing decided: the program is allowed | — | **Program's action** |
 
 *Notes*
 
@@ -305,7 +306,7 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
    - The LAN block modes block broadcast.
 2. *Internet:* in the **Block Traffic** modes, "Internet" means any address not in **Local Network Addresses:**.
 3. *Ignore mode:* unknown programs in Ignore mode skip step 6 and every later step.
-4. *Unknown programs:* the Filter Mode either blocks them here, or allows them; in that case only step 14 still applies.
+4. *Unknown programs:* the Filter Mode either blocks them here, or allows them; in that case only step 15 still applies.
 5. *Groups:* if the program has exclusive Groups, only those count. This step requires **Block traffic for disabled Groups**.
 6. *Zones:*
    - An address in a rejected zone is blocked.
@@ -313,12 +314,12 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
    - Once accepted zones are set, any other address is blocked.
 7. *Rules and Network Filters:*
    - The Group Rules run in ascending Group ID order. The first rule that decides wins.
-   - A rule or the Network Filters with a **Terminating Rule** always decide: if nothing else matched, the terminating action applies, and the later checks of steps 13–14 are skipped. E.g. the program's Rule with a Terminating Rule leaves its Network Filters unused.
+   - A rule or the Network Filters with a **Terminating Rule** always decide: if nothing else matched, the terminating action applies, and the later checks of steps 14–15 are skipped. E.g. the program's Rule with a Terminating Rule leaves its Network Filters unused.
 
 > [!IMPORTANT]
 > - *LAN traffic is not filtered by default.* Step 4 allows it before programs, Groups and Rules are checked, and it is not speed-limited. `127.0.0.0/8` and `255.255.255.255` are in the default LAN list too.
 > - A Global Rule applied before App Rules can override a program's **Block**.
-> - An allowed program can still be blocked by steps 9–14.
+> - An allowed program can still be blocked by steps 9–15.
 
 ---
 
@@ -375,6 +376,7 @@ A program entry holds:
 | **Add** / **Add Wildcard** | Ctrl+N / Ctrl+Shift+N | Add a program entry or a [wildcard](#wildcard-paths) entry. |
 | **Edit** / **Remove** | Enter / Del | Edit or remove the selected programs. |
 | **Copy Path** / **Open Folder** | Ctrl+Shift+C / Ctrl+Shift+O | Copy the path, or open the folder. |
+| **Connections** | — | Opens a [Program Connections](#program-connections-window) window for the selected program. |
 | **Review Alerts**, **Clear Alerts**, **Remove Alerted Programs** | — | Work through the alert marks. |
 | **Purge Obsolete** | Ctrl+Alt+P | Removes programs whose file is gone. Keeps **Parked** programs, wildcard entries and service entries. |
 
@@ -424,15 +426,15 @@ Available only when the action is **Allow**.
 | Control | Description |
 |---|---|
 | **Download:** / **Upload:** | Assign a [Speed Limit](#speed-limits). |
-| **Block:** **Inbound** | Block incoming connections. |
+| **Block:** **In** / **Out** | Block incoming / outgoing connections. |
 | **Block:** **Internet** | Allow the LAN only. |
 | **Zones** | See [Zones](#zones). |
 | **Rule** | See [Rules](#rules). |
-| Filters list | The program's own filters, checked one by one *after* its Rule. **Add Filter** / **Edit** open the filter dialog (action, direction, protocol, area, addresses, ports, options); **Move Up** / **Move Down** set the order. The first matching filter decides. **Add Filter** in the **Connections** tab fills the dialog from a connection. |
+| Filters list | The program's own filters, checked one by one *after* its Rule. **Add Filter** / **Edit** open the [filter dialog](#filter-dialog); **Move Up** / **Move Down** set the order. The first matching filter decides. **Add Filter** in the [Program Connections](#program-connections-window) window fills the dialog from a connection. |
 | **Terminating Rule:** | If no filter matched, apply **Allow**, **Block** or **Drop** (optionally with **Alert**) anyway. Without it, the connection goes on to the Global Rules after App Rules. |
 
 > [!NOTE]
-> The **Rule** and the filters list are checked in this order: the Rule first, then the filters. *A Rule that decides, including by its own Terminating Rule, leaves the filters unused.* See step 13 of [How Fort decides](#how-fort-decides).
+> The **Rule** and the filters list are checked in this order: the Rule first, then the filters. *A Rule that decides, including by its own Terminating Rule, leaves the filters unused.* See step 14 of [How Fort decides](#how-fort-decides).
 
 #### More tab
 
@@ -447,11 +449,31 @@ Available only when the action is **Allow**.
 > [!NOTE]
 > **Kill child processes** works even while **Filter Enabled** is off. Children that are already running are not terminated. *Restart the program after changing this option:* a running instance keeps its previous behavior.
 
-#### Connections tab
+#### Filter dialog
 
-Shows this program's logged connections.
+The **Add Filter** / **Edit Filter** dialog builds one filter line; the **Text** box shows it, **Copy Text** copies it.
+
+| Field | Description |
+|---|---|
+| **Action:** | **By Rule** (the action of the Rule), **Allow**, **Block** or **Drop** (block silently, without a response). |
+| **Direction:**, **Protocol:**, **Area:** | **Area:** is **Localhost**, **LAN** (by **Local Network Addresses:** in Options) or **Internet**. |
+| **Remote IP:**, **Remote Port:**, **Local IP:**, **Local Port:** | Empty means any. **Remote IP:** takes an address, a range or a subnet per line, the others comma-separated values, e.g. ports `53, 80-8080`. |
+| **Options:** | **Log**, **No Log**, **Alert**. |
+
+- The `=` / `≠` button before a field inverts it: *all, except these*.
+- The clear button after a non-empty field clears it.
+
+#### Program Connections window
+
+The **Connections** button in the corner of the dialog's tab bar opens and closes the **Program Connections** window: this program's logged connections, also those inherited from it (see [Rules inheritance](#rules-inheritance)). A new program's connections are shown by its path.
+
+- The window opens next to the dialog and closes with it.
+- On the **Network Filters** tab, its **Add Filter** fills the [filter dialog](#filter-dialog) from the selected connection.
+- **Edit ▸ Connections** in the Programs window opens it for the selected program, too.
 
 <img width="1021" alt="2026-10-05_152846" src="https://github.com/user-attachments/assets/014d924f-a14e-4c24-ab20-c9d5fa3fa076" />
+
+*TODO: The screenshot may be outdated: it shows the former Connections tab of the dialog.*
 
 ### Alerts
 
@@ -461,6 +483,8 @@ The **Alert Program** window is the Edit Program dialog for the newest alerted p
 - Programs you skip stay alerted; find them with **Review Alerts**.
 
 <img width="554" alt="2026-10-05_153211" src="https://github.com/user-attachments/assets/4e3290d1-b995-473b-8c2c-6d23b1e9fde5" />
+
+*TODO: The screenshot may be outdated.*
 
 ### Wildcard paths
 
@@ -590,7 +614,7 @@ How limits behave:
 
 ## Time Periods
 
-A Time Period is a weekly schedule used by Groups and Speed Limits. Open it from the tray: **Options ▸ Time Periods**.
+A Time Period is a weekly schedule used by Groups, Speed Limits, Rules and the Statistics' active period. Open it from the tray: **Options ▸ Time Periods**.
 
 - A period is active during *any* of its intervals.
 - A new period starts with one interval, 09:00–18:00 on all days. **Add Interval** adds another with the same defaults.
@@ -659,22 +683,26 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 |---|---|
 | **Application Rules** | Programs and Groups that select the rule; each can select one. |
 | **Global Rules, applied before App Rules** | All connections, at step 6 of [How Fort decides](#how-fort-decides). |
-| **Global Rules, applied after App Rules** | Connections that are still undecided, at step 14. |
+| **Global Rules, applied after App Rules** | Connections that are still undecided, at step 15. |
 | **Preset Rules** | Building blocks that you add to other rules. |
 
 ### Edit Rule dialog
 
-| Field | Meaning |
-|---|---|
-| **Name:** | Global Rules run in case-insensitive alphabetical order of their names. Use `01 …`, `02 …` prefixes. |
-| **Enabled** / **Tray Menu** | Turn the rule on or off; show it as a tray toggle. |
-| **Allow** / **Block** | The action when the rule matches. |
-| **Exclusive** | Allow rules only. The rule's own condition must match before its presets are checked. |
-| **Zones** / **Inline Zones** | See [Zones](#where-zones-are-used). |
-| Rule text | The condition. See [Rule syntax](#rule-syntax). Right-click ▸ **Help** opens the wiki. |
-| Preset rules | Sub-rules, tried in the listed order. Use **Add Preset Rule**, **Move Up** and **Move Down**. |
-| **Terminating Rule:** | If nothing matched, apply **Allow**, **Block** or **Drop** (optionally with **Alert**) anyway. The rule then always decides, so the later rules and the program's Network Filters are not checked. |
-| **Collect allowed connections** / **Collect blocked connections** | On by default. Untick to stop logging what this rule decides (see the note below). |
+| Tab | Field | Meaning |
+|---|---|---|
+| **General** | **Name:** | Global Rules run in case-insensitive alphabetical order of their names. Use `01 …`, `02 …` prefixes. |
+| | **Notes** | Your notes. |
+| | **Type:** | The rule's type, see above. |
+| | **Enabled** / **Tray Menu** | Turn the rule on or off; show it as a tray toggle. |
+| | **Allow** / **Block** | The action when the rule matches. |
+| | **Exclusive** | Allow rules only. The rule's own condition must match before its presets are checked. |
+| | **Zones** / **Inline Zones** | See [Zones](#where-zones-are-used). |
+| | **Add Filter** | Appends a line built by the [filter dialog](#filter-dialog) to the rule text. |
+| | Rule text | The condition. See [Rule syntax](#rule-syntax). Right-click ▸ **Help** opens the wiki. |
+| | **Terminating Rule:** | If nothing matched, apply **Allow**, **Block** or **Drop** (optionally with **Alert**) anyway. The rule then always decides, so the later rules and the program's Network Filters are not checked. |
+| | **Time Period:** | The rule is active only during this [Time Period](#time-periods); otherwise it is skipped. In the Rules window, a clock icon marks it; hover it for the period's name. |
+| **Presets** | Preset rules | Sub-rules, tried in the listed order. Use **Add Preset Rule**, **Move Up** and **Move Down**. |
+| **More** | **Collect allowed connections** / **Collect blocked connections** | On by default. Untick to stop logging what this rule decides (see the note below). |
 
 > [!NOTE]
 > *Logging exceptions:*
@@ -683,6 +711,8 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 > - The global and per-program logging switches still apply.
 
 <img width="510" alt="2026-10-05_154901" src="https://github.com/user-attachments/assets/ee0eafa4-ba5b-4edd-88b4-e49b8c0c7665" />
+
+*TODO: The screenshot may be outdated.*
 
 ### Rule syntax
 
@@ -767,11 +797,13 @@ The **Traffic** window shows per-program **Download** and **Upload** in **Hourly
 
 <img width="1027" alt="2026-10-05_155002" src="https://github.com/user-attachments/assets/a1a147df-491b-4217-bdcf-f805ec434c48" />
 
+*TODO: The screenshot may be outdated.*
+
 ### Connections
 
 Open it from the tray: **Statistics ▸ Connections**.
 
-The **Connections** window is the connection log. Hover the **Reason** icon to see which step of [How Fort decides](#how-fort-decides) decided, and which **Rule:** or **Zone:**.
+The **Connections** window is the connection log. Hover the **Reason** icon to see which step of [How Fort decides](#how-fort-decides) decided, and which **Rule:** or **Zone:**. It also shows **Loopback** for a loopback connection, and **Inherited from:** with the parent program's path for a connection decided by the inherited settings (see [Rules inheritance](#rules-inheritance)).
 
 **Search /** filters the connections:
 
@@ -784,7 +816,7 @@ The **Connections** window is the connection log. Hover the **Reason** icon to s
 | **Program**, **Process ID**, **Protocol** | — |
 | **Local Host Name**, **Local IP**, **Local Port** | **Local IP** is hidden by default. |
 | **Remote Host Name**, **Remote IP**, **Remote Port** | **Remote IP** is hidden by default. |
-| **Direction**, **Action**, **Reason**, **Time** | **Action** has an overlay for alerted connections. |
+| **Direction**, **Action**, **Reason**, **Time** | **Action** has an overlay for alerted connections; its tool tip is **Allowed**, **Blocked** or **Dropped** (blocked silently). |
 
 The right-click menu has:
 
@@ -804,6 +836,8 @@ The **Options** button has **Auto scroll** and **Show host names**.
 
 <img width="1147" alt="2026-10-05_155111" src="https://github.com/user-attachments/assets/34e1318d-2aab-45e7-86a9-4ff493e0bd1b" />
 
+*TODO: The screenshot may be outdated.*
+
 ### Filter Simulator
 
 The **Filter Simulator** shows what Fort would decide on a connection, without making it. Open it from the tray: **Statistics ▸ Filter Simulator**, or from a row's right-click menu in **Connections**, which fills in that connection and simulates it at once.
@@ -811,8 +845,8 @@ The **Filter Simulator** shows what Fort would decide on a connection, without m
 | **Connection** | Description |
 |---|---|
 | **Program Path:** | The program's executable. The button next to it selects a file. |
-| **Direction:** | **Out** or **In**. |
-| **Protocol:** | A name, e.g. `TCP`, or a number. |
+| **Direction:** | **Inbound** or **Outbound**. |
+| **Protocol:** | A number, or a named one from the list: `TCP`, `UDP`, `ICMP`, `ICMPv6`, `IGMP`, `GRE`, `ESP`, `AH`, `SCTP`. |
 | **Remote IP:**, **Port:** | The remote address and port. An IPv6 address may be written in `[ ]`. |
 | **Local IP:**, **Port:** | The local address and port. An empty **Local IP:** means any. |
 | **Loopback** | A connection to an address of this computer. `127.0.0.0/8` and `::1` are always loopback. |
@@ -845,6 +879,8 @@ The tray **Traffic Graph** item toggles a small live graph of download and uploa
 | Right-click | Tray menu |
 
 <img width="404" alt="2026-10-05_155259" src="https://github.com/user-attachments/assets/5e1b58f7-9330-40b0-84a0-2efc7e9393d0" />
+
+*TODO: The screenshot may be outdated.*
 
 ---
 
@@ -961,7 +997,8 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 |---|---|
 | **Collect Traffic Statistics** | On |
 | **Collect Traffic, when Filter Disabled** | On |
-| **Active time period:** | Off |
+| **Collect Traffic re-injected by other drivers** | Off |
+| **Time Period:** (the active period) | Off |
 | **Month starts on:** | 1 |
 | **Keep data for 'Hourly':** | 3 months |
 | **Keep data for 'Daily':** | 1 year |
@@ -976,7 +1013,8 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 
 How these interact:
 
-- **Active time period:** limits when traffic is stored and when quotas count. The live graph keeps running outside the period.
+- **Collect Traffic re-injected by other drivers** counts the packets that another driver re-injects, e.g. the inbound packets diverted by WinDivert, which otherwise aren't counted. Turn it on only when such traffic is missing: else the same traffic may be counted twice.
+- The **Time Period:** ([Time Periods](#time-periods)) limits when traffic is stored and when quotas count. The live graph keeps running outside the period. The former "Active time period" from/to times are converted into a Time Period on the update.
 - Quotas count only downloaded traffic that Fort tracks. When a quota is exceeded, Fort shows a **Quota Alert**.
 - If **Block Internet traffic when quota exceeds** is on, Fort also turns on Internet blocking. You must undo it yourself.
 - Turning off **Collect Traffic Statistics** stops the history but *not* the quota checks. To stop those, set the quota to **Disabled**.
@@ -987,13 +1025,18 @@ How these interact:
 |---|---|
 | **Always on top** | On |
 | **Hide on close**, **Frameless**, **Click through**, **Hide on hover**, **Show speed** | Off |
+| **Animation** (smooth scroll, rising bars) | Off |
+| **Axis ticks** | Off |
+| **Show:** **Total** / **Download** / **Upload** | Off / On / On |
 | **Opacity:** / **Hover opacity:** | 90 / 95 |
 | **Tick label size:** | 9 |
+| **Bar width:** (pixels of a second) | 5 |
 | **Max seconds:** | 500 |
 | **Fixed speed:** | **Auto-scale** |
+| **Graph type:** | **Column** (or **Line**) |
 | **Units:** | b/s |
 
-The tab also sets **Colors (Light | Dark)**.
+The tab also sets **Colors (Light | Dark)**, incl. the **Total:** color of the download and upload sum.
 
 ### Schedule tab
 
