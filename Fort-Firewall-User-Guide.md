@@ -1343,6 +1343,45 @@ Turn off Memory integrity, then restart. See [HVCI / Memory integrity](#hvci--me
 
 </details>
 
+### Collecting data for a bug report
+
+If the problem persists, attach a zip with Fort's logs and the driver's state to the [issue](https://github.com/tnodir/fort/issues).
+
+1. Reproduce the problem.
+2. Right-click the Start button ▸ **Terminal (Admin)**, **Windows PowerShell (Admin)** or **Command Prompt (Admin)**. Use the Windows account you run Fort with.
+3. In Terminal or PowerShell, type `cmd` and press Enter first. Then paste and run these commands:
+
+```bat
+cd /d %TEMP%
+rmdir /s /q FortReport 2>nul
+mkdir FortReport
+cd FortReport
+xcopy /e /i /q "%ProgramData%\Fort Firewall\logs" ServiceLogs
+xcopy /e /i /q "%LOCALAPPDATA%\Fort Firewall\logs" UserLogs
+wevtutil qe System "/q:*[System[Provider[@Name='fortfw']]]" /f:xml /rd:true /c:100 > fortfw-events.xml
+netsh wfp show state file=wfpstate.xml
+(ver & sc query fortfw & sc qc fortfw & sc query FortFirewallSvc) > system.txt
+cd ..
+tar -a -c -f "%USERPROFILE%\Desktop\FortReport.zip" -C FortReport .
+```
+
+4. Attach `FortReport.zip` from your Desktop to the issue.
+
+The zip contains:
+
+| File | Contents |
+|---|---|
+| `ServiceLogs`, `UserLogs` | The Windows Service's and the UI's logs. **My Fort ▸ Logs** / **Service Logs** open these folders. |
+| `fortfw-events.xml` | The driver's events from the System event log. Turn on **Trace Driver Events** for more of them. |
+| `wfpstate.xml` | The Windows Filtering Platform's state: the filters of Fort and of other programs. |
+| `system.txt` | The Windows version and the state of the driver and the service. |
+
+> [!NOTE]
+> - The logs contain programs' paths, and `wfpstate.xml` the filters of other programs. Check the files, if this matters to you.
+> - A "File not found" message from `xcopy` only means that folder doesn't exist, e.g. without the service.
+> - In portable mode, copy the `Data\logs` folder next to `FortFirewall.exe` instead.
+> - Windows 7 has no `tar`: zip the `%TEMP%\FortReport` folder by its context menu ▸ **Send to ▸ Compressed (zipped) folder**.
+
 ---
 
 ## Limits
