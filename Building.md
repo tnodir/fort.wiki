@@ -15,7 +15,7 @@ Qt 6 can be built [from sources](https://doc.qt.io/qt-6/windows-building.html) b
 - add [Environment variable](https://thegeekpage.com/environment-variables-in-windows-11/) "GOOGLETEST_DIR" (upper case!) with value of cloned path (i.e. it should contain `googlemock` & `googletest` folders)
 
 ### Inno Setup (for Installer)
-- download [Inno Setup 5](https://jrsoftware.org/isdlold.php) and install it somewhere
+- download [Inno Setup 7](https://jrsoftware.org/isdl.php) and install it somewhere
 
 ## Building
 
@@ -66,7 +66,7 @@ BcdEdit.exe -set TESTSIGNING OFF
 ```
 
 ### Installer
-- Edit `<PATH-TO>\fort\deploy\create-installer.bat` to correct the `INNO_PATH`
+- Set the `INNO_HOME` environment variable to the Inno Setup's folder, if it's not `C:\Program Files\Inno Setup 7`
 - Run `<PATH-TO>\fort\deploy\setup-deployment-win10.bat` to make the `<PATH-TO>\fort\deploy\build`
 - Run `<PATH-TO>\fort\deploy\create-installer.bat`
 - The `<PATH-TO>\fort\deploy\out\FortFirewall-*.exe` will be created!
