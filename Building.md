@@ -20,7 +20,7 @@ Qt 6 can be built [from sources](https://doc.qt.io/qt-6/windows-building.html) b
 ## Building
 
 ### UI
-- Run the `<PATH-TO>\fort\src\scripts\i18n\release_ts.bat` to create `src\ui\i18n\*.qm` translation files
+- Run the `<PATH-TO>\fort\scripts\i18n\release_ts.bat` to create `src\ui\i18n\*.qm` translation files
 - Open the `<PATH-TO>\fort\src\FortFirewall.pro` in QtCreator
 - Select "MSVC 64-bit Kit" and its "Release" configuration
 - Turn on the "Shadow build"
@@ -45,8 +45,8 @@ EWDK Command Prompt for targeting x64 (instead of Visual Studio 2022 Tools Comma
 - run `<EWDK_MOUNTED_DRIVE>:\LaunchBuildEnv.cmd amd64`
 
 ### All targets by scripts
-The scripts in `<PATH-TO>\fort\src\scripts\make` build all the targets from a plain Command Prompt, they set up the compilers' environments themselves:
-- Edit `src\scripts\make\config.bat` to correct the paths: the EWDKs (`EWDK_OLD` for Windows 7: the EWDK with WDK 10.0.20348, `EWDK_NEW` for Windows 10: the latest EWDK), the folder of Visual Studio's `vcvars*.bat`, the static Qt builds, `jom.exe`, the driver payloads' key
+The scripts in `<PATH-TO>\fort\scripts\make` build all the targets from a plain Command Prompt, they set up the compilers' environments themselves:
+- Edit `scripts\make\config.bat` to correct the paths: the EWDKs (`EWDK_OLD` for Windows 7: the EWDK with WDK 10.0.20348, `EWDK_NEW` for Windows 10: the latest EWDK), the folder of Visual Studio's `vcvars*.bat`, the static Qt builds, `jom.exe`, the driver payloads' key
 - Run `ui\make-all.bat` to build the `build-win7`, `build-win10` and `build-win10-arm64` (or one of them by `ui\build-win10.bat` etc.; the arguments are passed to make, e.g. `clean`)
 - Run `driver\make-all.bat` to build the drivers in `build-driver-win7` (`Win32`, `x64`) and `build-driver-win10` (`x64`, `ARM64`)
 - Run `driver-loader\make-all.bat` to wrap the built drivers into the loaders of `build-driver-loader-*` by `build-win10\driver_payload\DriverPayload.exe`
