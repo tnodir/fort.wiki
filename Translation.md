@@ -9,6 +9,6 @@
 - Release to create a `.qm` file
 
 ### Update & Release scripts
-- `<PATH-TO>\fort\scripts\i18n\`: Edit `update_ts.bat` & `release_ts.bat` to correct the `QT_BIN_PATH`
+- `<PATH-TO>\fort\scripts\i18n\`: Set the `QT_HOME` environment variable to the Qt folder with `bin\lupdate.exe` & `bin\lrelease.exe` for `update_ts.bat` & `release_ts.bat`, e.g. `set QT_HOME=C:\Qt\6.9.1\msvc2022_64`
 - `update_ts.bat` to update strings from sources
 - `release_ts.bat` to compile `.ts` files into `.qm` files
