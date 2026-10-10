@@ -46,10 +46,11 @@ EWDK Command Prompt for targeting x64 (instead of Visual Studio 2022 Tools Comma
 
 ### All targets by scripts
 The scripts in `<PATH-TO>\fort\scripts\make` build all the targets from a plain Command Prompt, they set up the compilers' environments themselves:
-- Edit `scripts\make\config.bat` to correct the paths: the EWDKs (`EWDK_OLD` for Windows 7: the EWDK with WDK 10.0.20348, `EWDK_NEW` for Windows 10: the latest EWDK), the folder of Visual Studio's `vcvars*.bat`, the static Qt builds, `jom.exe`, the driver payloads' key
+- Edit `scripts\make\config.bat` to correct the paths: the EWDKs (`EWDK_OLD` for Windows 7: the EWDK with WDK 10.0.20348, `EWDK_NEW` for Windows 10: the latest EWDK), the folder of Visual Studio's `vcvars*.bat`, the static Qt builds, `jom.exe`, the driver payloads' key, the Inno Setup's folder (`INNO_HOME`), GnuPG's `gpg.exe`, the installers' signing key and the file of its passphrase
 - Run `ui\make-all.bat` to build the `build-win7`, `build-win10` and `build-win10-arm64` (or one of them by `ui\build-win10.bat` etc.; the arguments are passed to make, e.g. `clean`)
 - Run `driver\make-all.bat` to build the drivers in `build-driver-win7` (`Win32`, `x64`) and `build-driver-win10` (`x64`, `ARM64`)
 - Run `driver-loader\make-all.bat` to wrap the built drivers into the loaders of `build-driver-loader-*` by `build-win10\driver_payload\DriverPayload.exe`
+- Run `deploy\make-all.bat` to make the installers in `deploy\out` (or one of them by `deploy\build-win10.bat` etc.) by `deploy\setup-deployment.bat` and `deploy\create-installer.bat`, and their GnuPG signatures (`*.exe.sig`)
 
 Each `make-all.bat` stops at the first error.
 
