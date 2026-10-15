@@ -377,7 +377,7 @@ A program entry holds:
 | **Edit** / **Remove** | Enter / Del | Edit or remove the selected programs. |
 | **Copy Path** / **Open Folder** | Ctrl+Shift+C / Ctrl+Shift+O | Copy the path, or open the folder. |
 | **Connections** | — | Opens a [Program Connections](#program-connections-window) window for the selected program. |
-| **Review Alerts**, **Clear Alerts**, **Remove Alerted Programs** | — | Work through the alert marks. |
+| **Review Alerts**, **Clear Alerts**, **Remove Alerted Programs** | — | Work through the alert marks. See [Alerts](#alerts) for how they differ. |
 | **Purge Obsolete** | Ctrl+Alt+P | Removes programs whose file is gone. Keeps **Parked** programs, wildcard entries and service entries. |
 
 The columns are:
@@ -477,10 +477,30 @@ The **Connections** button in the corner of the dialog's tab bar opens and close
 
 ### Alerts
 
+An *alert* marks a program that still waits for your decision:
+
+- a new program that Fort added to the list by itself (see [Filter modes](#filter-modes));
+- a program whose connection matched a filter with the **Alert** option.
+
+Alerted programs have a yellow triangle in the **Action** column of the Programs window. **Filters ▸ Alerts** or the alerted counter lists them.
+
 The **Alert Program** window is the Edit Program dialog for the newest alerted program.
 
 - Choose an action and click **OK**, or use a quick button. The window then moves on to the next alert.
 - Programs you skip stay alerted; find them with **Review Alerts**.
+
+The commands that remove alert marks differ:
+
+| Command | Effect |
+|---|---|
+| **Allow**, **Block** or **Kill Process** in the Programs window; **OK** in the Alert Program window or the Edit Program dialog | *Reviews* the program: clears its mark and tells the driver. The program is not alerted again, even if its action did not change. |
+| **Clear Alerts**, also **Auto-Clear alerts on window close** | Clears only the marks in the list. The driver still treats the programs as not reviewed until Fort reloads its configuration, e.g. on restart. So the next connection of such a program alerts it again. |
+| **Remove Alerted Programs** | Removes the alerted programs from the list. The next connection of such a program adds and alerts it again, as a new program. |
+
+> [!TIP]
+> To stop alerts for a program, review it instead of clearing the alert: in **Programs** use **Filters ▸ Alerts**, select the programs (Ctrl+A for all) and click **Allow** or **Block**, even if they are already blocked.
+>
+> To only stop the Alert Program window from popping up, use **Snooze Alerts**, or turn off **Auto-Show Alert Window for New Programs** in **Options ▸ Interface ▸ Programs**.
 
 <img width="554" alt="2026-10-05_153211" src="https://github.com/user-attachments/assets/4e3290d1-b995-473b-8c2c-6d23b1e9fde5" />
 
