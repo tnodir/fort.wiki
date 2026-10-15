@@ -509,7 +509,7 @@ Every new alert, also of a program alerted again after **Clear Alerts**, shows t
 | Setting | Where | Effect |
 |---|---|---|
 | **Collect New Programs** | **Options ▸ Options** | When off, **Block, if not allowed** and **Allow, if not blocked** modes don't add unknown programs to the list: they are just blocked or allowed by the mode, without alerts. **Auto-Learn** adds them anyway. |
-| **Auto-Show Alert Window for New Programs** | **Options ▸ Interface ▸ Programs** | When off, the Alert Program window doesn't open by itself; the alert marks, the notification and the sound remain. The button next to it picks the filter modes that alert at all: notification, sound and window (see [Interface tab](#interface-tab)). |
+| **Auto-Show Alert Window for New Programs** | **Options ▸ Interface ▸ Programs** | When off, the Alert Program window doesn't open by itself; the alert marks, the notification and the sound remain. The button next to it picks the filter modes that show the notification, the sound and the window (see [Interface tab](#interface-tab)); the alert marks are set in any mode. |
 | **Snooze Alerts** | tray menu, **Options ▸ Interface ▸ Programs** | Like turning off **Auto-Show Alert Window for New Programs**, but quick to switch back. |
 | **Use System Notifications for New Programs**, **Sound Alert** | **Options ▸ Interface ▸ Programs** | Turn off the notification or the sound. |
 
@@ -992,7 +992,7 @@ The buttons at the bottom:
 | **Action Confirmations** | **Operations from Tray Menu** | Off |
 | | **Quit** | On |
 
-The button next to **Auto-Show Alert Window for New Programs** picks the filter modes that alert:
+The button next to **Auto-Show Alert Window for New Programs** picks the filter modes that show the alert notification, sound and window:
 
 | Mode | Default |
 |---|---|
