@@ -489,6 +489,10 @@ The **Alert Program** window is the Edit Program dialog for the newest alerted p
 - Choose an action and click **OK**, or use a quick button. The window then moves on to the next alert.
 - Programs you skip stay alerted; find them with **Review Alerts**.
 
+<img width="554" alt="2026-10-05_153211" src="https://github.com/user-attachments/assets/4e3290d1-b995-473b-8c2c-6d23b1e9fde5" />
+
+*TODO: The screenshot may be outdated.*
+
 The commands that remove alert marks differ:
 
 | Command | Effect |
@@ -499,12 +503,15 @@ The commands that remove alert marks differ:
 
 > [!TIP]
 > To stop alerts for a program, review it instead of clearing the alert: in **Programs** use **Filters ▸ Alerts**, select the programs (Ctrl+A for all) and click **Allow** or **Block**, even if they are already blocked.
->
-> To only stop the Alert Program window from popping up, use **Snooze Alerts**, or turn off **Auto-Show Alert Window for New Programs** in **Options ▸ Interface ▸ Programs**.
 
-<img width="554" alt="2026-10-05_153211" src="https://github.com/user-attachments/assets/4e3290d1-b995-473b-8c2c-6d23b1e9fde5" />
+Every new alert, also of a program alerted again after **Clear Alerts**, shows the *"New program detected!"* notification, plays the sound and opens the Alert Program window. These settings control it:
 
-*TODO: The screenshot may be outdated.*
+| Setting | Where | Effect |
+|---|---|---|
+| **Collect New Programs** | **Options ▸ Options** | When off, **Block, if not allowed** and **Allow, if not blocked** modes don't add unknown programs to the list: they are just blocked or allowed by the mode, without alerts. **Auto-Learn** adds them anyway. |
+| **Auto-Show Alert Window for New Programs** | **Options ▸ Interface ▸ Programs** | When off, the Alert Program window doesn't open by itself; the alert marks, the notification and the sound remain. The button next to it picks the filter modes that alert at all: notification, sound and window (see [Interface tab](#interface-tab)). |
+| **Snooze Alerts** | tray menu, **Options ▸ Interface ▸ Programs** | Like turning off **Auto-Show Alert Window for New Programs**, but quick to switch back. |
+| **Use System Notifications for New Programs**, **Sound Alert** | **Options ▸ Interface ▸ Programs** | Turn off the notification or the sound. |
 
 ### Wildcard paths
 
