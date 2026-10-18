@@ -18,6 +18,7 @@ Fort uses its own Windows Filtering Platform (WFP) driver; it does not configure
 *How it works*
 - [How Fort decides](#how-fort-decides)
 - [Filter modes](#filter-modes)
+- [Ask to Connect](#ask-to-connect)
 
 *Features*
 - [Programs](#programs)
@@ -55,7 +56,8 @@ Fort identifies the program behind every connection by its executable path. It t
 
 ### Main features
 
-- Per-program **Allow** / **Block** / **Kill Process**.
+- Per-program **Allow** / **Block** / **Ask** / **Kill Process**.
+- **Ask to Connect**: a connection is paused till you allow or block it.
 - Wildcard paths and rules inheritance from parent processes.
 - Per-service filtering for `svchost.exe`.
 - **Groups**, **Speed Limits** and **Time Periods** (schedules).
@@ -286,7 +288,7 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 | 2 | **Filter Enabled** off: allow everything | Tray, **Options** | *not logged* |
 | 3 | **Block Traffic** modes (see note 2) | Tray, **Options** | *not logged* |
 | 4 | LAN addresses are allowed unless **Filter Local Network** is on | **Options ▸ IP Addresses** | *not logged* |
-| 5 | Addresses in **Block Addresses:** are blocked for every program | **Options ▸ IP Addresses** | **Internet address** |
+| 5 | Addresses in **Block Addresses** are blocked, then those in **Allow Addresses** are allowed, for every program (see note 8) | **Options ▸ IP Addresses** | **Blocked Internet address**, **Allowed Internet address** |
 | 6 | **Global Rules, applied before App Rules** (see note 3) | **Rules** | **Global Rule before App Rules** |
 | 7 | *Unknown program:* the Filter Mode decides (see note 4) | [Filter modes](#filter-modes) | **Filter Mode** |
 | 8 | The program's action is **Block** or **Kill Process** | **Programs** | **Program's action** |
@@ -297,16 +299,16 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 | 13 | The program's Zones (see note 6) | [Zones](#zones) | **Zone** |
 | 14 | The Rules of the program's active Groups, then its own Rule, then its Network Filters (see note 7) | [Rules](#rules), [Network Filters](#network-filters-tab) | **Rule**, **Program's Network Filter** |
 | 15 | **Global Rules, applied after App Rules** | **Rules** | **Global Rule after App Rules** |
-| 16 | Nothing decided: the program is allowed | — | **Program's action** |
+| 16 | Nothing decided: the program is allowed, or asked if its action is **Ask** (see note 9) | — | **Program's action** |
 
 *Notes*
 
 1. *Loopback and broadcast:* they are allowed unless **Filter Local Addresses** is on.
    - **Block All Traffic** blocks loopback, but *not* broadcast. To block broadcast too, turn on **Filter Local Addresses**.
    - The LAN block modes block broadcast.
-2. *Internet:* in the **Block Traffic** modes, "Internet" means any address not in **Local Network Addresses:**.
+2. *Internet:* in the **Block Traffic** modes, "Internet" means any address not in **Local Network Addresses**.
 3. *Ignore mode:* unknown programs in Ignore mode skip step 6 and every later step.
-4. *Unknown programs:* the Filter Mode either blocks them here, or allows them; in that case only step 15 still applies.
+4. *Unknown programs:* the Filter Mode either blocks them here, or allows them; in that case only step 15 still applies. **Ask to Connect** asks them, and also the alerted programs.
 5. *Groups:* if the program has exclusive Groups, only those count. This step requires **Block traffic for disabled Groups**.
 6. *Zones:*
    - An address in a rejected zone is blocked.
@@ -315,6 +317,8 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 7. *Rules and Network Filters:*
    - The Group Rules run in ascending Group ID order. The first rule that decides wins.
    - A rule or the Network Filters with a **Terminating Rule** always decide: if nothing else matched, the terminating action applies, and the later checks of steps 14–15 are skipped. E.g. the program's Rule with a Terminating Rule leaves its Network Filters unused.
+8. *Allow Addresses:* an allowed address skips the later steps, but an unknown program is still added to the list. Both lists apply to LAN addresses only while **Filter Local Network** is on.
+9. *Ask:* a connection decided by the **Ask** action of the program, a Rule or a filter, or by the **Ask to Connect** mode, is paused till your decision. See [Ask to Connect](#ask-to-connect).
 
 > [!IMPORTANT]
 > - *LAN traffic is not filtered by default.* Step 4 allows it before programs, Groups and Rules are checked, and it is not speed-limited. `127.0.0.0/8` and `255.255.255.255` are in the default LAN list too.
@@ -325,12 +329,12 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 
 ## Filter modes
 
-The Filter Mode decides only about programs that are *not yet* in the Programs list.
+The Filter Mode decides only about programs that are *not yet* in the Programs list. **Ask to Connect** also asks about the alerted programs.
 
 | Mode | Unknown programs are… | Added to the list as |
 |---|---|---|
 | **Auto-Learn** (default) | allowed | allowed, with an alert mark |
-| **Ask to Connect** | *listed, but not available in this version* | — |
+| **Ask to Connect** | paused till your decision, see [Ask to Connect](#ask-to-connect) | blocked, with an alert mark |
 | **Block, if not allowed** | blocked | blocked, with an alert mark |
 | **Allow, if not blocked** | allowed | allowed, with an alert mark |
 | **Ignore, if not blocked or allowed** | left to other WFP filters, e.g. Windows Defender Firewall | not added, not logged |
@@ -344,9 +348,48 @@ How the mode behaves:
   - The timer starts when Auto-Learn is turned on, and again at every service start while Auto-Learn is still active.
   - **Disabled** keeps Auto-Learn on indefinitely.
 - *Adding programs:*
-  - In **Block** and **Allow** modes, programs are added only when **Collect New Programs** is on.
-  - Connections decided before step 6 of [How Fort decides](#how-fort-decides), e.g. LAN traffic, never add a program.
-- **Alerts:** by default, Fort shows the alert window, a *"New program detected!"* notification and a sound in Block and Allow modes, but not in Auto-Learn. You can change this in **Options ▸ Interface ▸ Programs**.
+  - In **Ask to Connect**, **Block** and **Allow** modes, programs are added only when **Collect New Programs** is on. Without it, **Ask to Connect** blocks unknown programs without asking.
+  - Connections decided before step 6 of [How Fort decides](#how-fort-decides), e.g. LAN traffic, never add a program. Addresses in **Allow Addresses** are the exception.
+- **Alerts:** by default, Fort shows the alert window, a *"New program detected!"* notification and a sound in Ask to Connect, Block and Allow modes, but not in Auto-Learn. You can change this in **Options ▸ Interface ▸ Programs**, except for Ask to Connect.
+
+---
+
+## Ask to Connect
+
+Ask to Connect pauses a connection until you allow or block it. A connection is asked:
+
+- in the **Ask to Connect** Filter Mode: when the program is unknown or alerted;
+- in any Filter Mode, when it is decided by an **Ask** action:
+  - of the program (**Edit Program ▸ General**, or **Ask** in the Programs window);
+  - of a Rule (**Edit Rule ▸ General**);
+  - of a filter (**Action:** **Ask** in the [filter dialog](#filter-dialog), `act(ask)` in rule text);
+  - of a **Terminating Rule:**.
+
+A program with the **Ask** action is checked like an allowed one: see [How Fort decides](#how-fort-decides). Only the connections that would be allowed at step 16 are asked.
+
+When a connection is paused:
+
+- The **Alert Program** window opens for the program with the oldest paused connection, unless **Snooze Alerts** is on. Its **OK** moves on to the next program with paused connections.
+- In the program's Edit Program dialog, the **Paused Connections** button (a pause icon with their count) appears next to the **Connections** button. It opens the **Paused Connections** window.
+- If you don't decide within **Ask to Connect seconds:** (**Options ▸ Options**, 30 seconds by default), the connection is blocked.
+
+The **Paused Connections** window lists the program's paused connections. A decided connection stays in the list, but no longer pending. Its buttons act on the selected connections:
+
+| Button | Effect |
+|---|---|
+| **Allow once** | Allows this connection only. The program's next connections are asked again. |
+| **Allow Process** | Allows the connection's process, not the program, till the process exits. Its arrow picks a time instead: from **10 seconds** to **6 hours**. The process's other paused connections are allowed too, and its next ones are not asked. |
+| **Block once** | Blocks this connection only. |
+| **Continue** | Decides the connection by the current settings, e.g. after you changed the program's Rule. A connection that would still be asked is blocked. |
+| **Add Filter** | Opens the [filter dialog](#filter-dialog) filled from the selected connection, to add it to the program's **Network Filters**. Double-clicking a row does the same. |
+
+Notes:
+
+- Saving the program, e.g. by **OK** in the Alert Program window, decides its paused connections by its new settings, unless its action is still **Ask**. Connections asked by a Rule or a filter wait for your decision.
+- An inbound connection can't be allowed or blocked once: use **Continue** or **Allow Process**.
+- A program can have up to 9 outbound and 1 inbound paused connections. Its further connections are dropped silently, so the programs retry them later.
+- Without a running Fort UI to decide them, paused connections are blocked after the timeout.
+- Paused connections are not shown in **Connections**. A decided connection is logged there by the logging switches, with the reason **Allowed once by "Ask to Connect"**, **Blocked by "Ask to Connect"** (also after the timeout) or **Process allowed by "Ask to Connect"**. **Limit of "Ask to Connect"** means it could not be paused.
 
 ---
 
@@ -354,7 +397,7 @@ How the mode behaves:
 
 A program entry holds:
 
-- an action: **Allow**, **Block** or **Kill Process**;
+- an action: **Allow**, **Block**, **Ask** (see [Ask to Connect](#ask-to-connect)) or **Kill Process**;
 - optional network filters, Groups, a schedule, logging flags, notes and an icon.
 
 **Kill Process** stops the program from starting, even while **Filter Enabled** is off. It normally also terminates running instances.
@@ -363,16 +406,16 @@ A program entry holds:
 
 | Control | Description |
 |---|---|
-| **Allow** / **Block** / **Remove** | Act on the selected programs. |
+| **Allow** / **Block** / **Ask** / **Remove** | Act on the selected programs. |
 | **Search /** | Searches name, path and notes. A leading `/` searches by regular expression. |
-| Filters button | Shows only **Alerts**, **Wildcard Paths**, **Parked**, **Kill Process** or **Obsolete** programs, or those in selected **Groups**. |
-| Counters | Click the allowed, blocked or alerted counter to sort those programs to the top. |
+| Filters button | Shows only **Alerts**, **Wildcard Paths**, **Parked**, **Ask**, **Kill Process** or **Obsolete** programs, or those in selected **Groups**. |
+| Counters | Click the allowed, blocked, asked or alerted counter to sort those programs to the top. |
 | **Edit** menu | The commands below. Also available on right-click. |
 
 | Edit menu command | Shortcut | Effect |
 |---|---|---|
 | **Timer** ▸ | — | Allow now and block after the chosen time. **Disable** blocks now. |
-| **Allow** / **Block** / **Kill Process** | Alt+A / Alt+B / Ctrl+Alt+K | Set the action. |
+| **Allow** / **Block** / **Ask** / **Kill Process** | Alt+A / Alt+B / Alt+S / Ctrl+Alt+K | Set the action. |
 | **Add** / **Add Wildcard** | Ctrl+N / Ctrl+Shift+N | Add a program entry or a [wildcard](#wildcard-paths) entry. |
 | **Edit** / **Remove** | Enter / Del | Edit or remove the selected programs. |
 | **Copy Path** / **Open Folder** | Ctrl+Shift+C / Ctrl+Shift+O | Copy the path, or open the folder. |
@@ -407,8 +450,8 @@ The title is **Edit Program**, or **Edit Wildcard** for wildcard entries.
 | **Name:**, **Notes**, icon | Display information. |
 | **Rules inheritance:** | How settings pass between parent and child processes. See [Rules inheritance](#rules-inheritance). |
 | **Groups** | The Groups this program belongs to. |
-| **Allow** / **Block** / **Kill Process** | The action. |
-| **Schedule** | Run **Block**, **Allow**, **Remove** or **Kill Process** **In:** N minutes or **At:** a date and time. |
+| **Allow** / **Block** / **Ask** / **Kill Process** | The action. |
+| **Schedule** | Run **Block**, **Allow**, **Remove**, **Kill Process** or **Ask** **In:** N minutes or **At:** a date and time. |
 | Quick buttons | Shown while **Schedule** is off (see below). |
 
 Editing rules for the path fields:
@@ -421,7 +464,7 @@ The quick buttons switch the action now, switch it for N minutes, or remove the 
 
 #### Network Filters tab
 
-Available only when the action is **Allow**.
+Available only when the action is **Allow** or **Ask**.
 
 | Control | Description |
 |---|---|
@@ -431,7 +474,7 @@ Available only when the action is **Allow**.
 | **Zones** | See [Zones](#zones). |
 | **Rule** | See [Rules](#rules). |
 | Filters list | The program's own filters, checked one by one *after* its Rule. **Add Filter** / **Edit** open the [filter dialog](#filter-dialog); **Move Up** / **Move Down** set the order. The first matching filter decides. **Add Filter** in the [Program Connections](#program-connections-window) window fills the dialog from a connection. |
-| **Terminating Rule:** | If no filter matched, apply **Allow**, **Block** or **Drop** (optionally with **Alert**) anyway. Without it, the connection goes on to the Global Rules after App Rules. |
+| **Terminating Rule:** | If no filter matched, apply **Allow**, **Block**, **Ask** or **Drop** (optionally with **Alert**) anyway. Without it, the connection goes on to the Global Rules after App Rules. |
 
 > [!NOTE]
 > The **Rule** and the filters list are checked in this order: the Rule first, then the filters. *A Rule that decides, including by its own Terminating Rule, leaves the filters unused.* See step 14 of [How Fort decides](#how-fort-decides).
@@ -455,20 +498,25 @@ The **Add Filter** / **Edit Filter** dialog builds one filter line; the **Text**
 
 | Field | Description |
 |---|---|
-| **Action:** | **By Rule** (the action of the Rule), **Allow**, **Block** or **Drop** (block silently, without a response). |
-| **Direction:**, **Protocol:**, **Area:** | **Area:** is **Localhost**, **LAN** (by **Local Network Addresses:** in Options) or **Internet**. |
+| **Action:** | **By Rule** (the action of the Rule), **Allow**, **Block**, **Ask** (see [Ask to Connect](#ask-to-connect)) or **Drop** (block silently, without a response). |
+| **Direction:** | **Inbound**, **Outbound**. |
+| **Protocol:** | **TCP**, **UDP**, and others in the text field, comma-separated: names or numbers, e.g. `ICMP, ICMPv6, 47, 50-51`. |
+| **Area:** | **Localhost**, **LAN** (by **Local Network Addresses** in Options), **Internet**. |
 | **Remote IP:**, **Remote Port:**, **Local IP:**, **Local Port:** | Empty means any. **Remote IP:** takes an address, a range or a subnet per line, the others comma-separated values, e.g. ports `53, 80-8080`. |
 | **Options:** | **Log**, **No Log**, **Alert**. |
 
+- Nothing ticked in **Direction:**, **Protocol:** or **Area:** means any.
 - The `=` / `≠` button before a field inverts it: *all, except these*.
-- The clear button after a non-empty field clears it.
+- The button after **Local IP:** / **Local Port:** makes the local value equal to the remote one: `=Local_Port` in the **Text**. See `=` in [Rule syntax](#rule-syntax).
+- The clear button clears a non-empty field.
 
 #### Program Connections window
 
 The **Connections** button in the corner of the dialog's tab bar opens and closes the **Program Connections** window: this program's logged connections, also those inherited from it (see [Rules inheritance](#rules-inheritance)). A new program's connections are shown by its path.
 
 - The window opens next to the dialog and closes with it.
-- On the **Network Filters** tab, its **Add Filter** fills the [filter dialog](#filter-dialog) from the selected connection.
+- On the **Network Filters** tab, its **Add Filter** fills the [filter dialog](#filter-dialog) from the selected connection. Double-clicking a row does the same.
+- The **Paused Connections** button before the **Connections** button opens and closes the program's [Paused Connections](#ask-to-connect) window. It is shown while the program has paused connections or the window is open.
 - **Edit ▸ Connections** in the Programs window opens it for the selected program, too.
 
 <img width="1021" alt="2026-10-05_152846" src="https://github.com/user-attachments/assets/014d924f-a14e-4c24-ab20-c9d5fa3fa076" />
@@ -484,7 +532,7 @@ An *alert* marks a program that still waits for your decision:
 
 Alerted programs have a yellow triangle in the **Action** column of the Programs window. **Filters ▸ Alerts** or the alerted counter lists them.
 
-The **Alert Program** window is the Edit Program dialog for the newest alerted program.
+The **Alert Program** window is the Edit Program dialog for the newest alerted program. A program with paused connections comes first: see [Ask to Connect](#ask-to-connect).
 
 - Choose an action and click **OK**, or use a quick button. The window then moves on to the next alert.
 - Programs you skip stay alerted; find them with **Review Alerts**.
@@ -497,19 +545,19 @@ The commands that remove alert marks differ:
 
 | Command | Effect |
 |---|---|
-| **Allow**, **Block** or **Kill Process** in the Programs window; **OK** in the Alert Program window or the Edit Program dialog | *Reviews* the program: clears its mark and tells the driver. The program is not alerted again, even if its action did not change. |
-| **Clear Alerts**, also **Auto-Clear alerts on window close** | Clears only the marks in the list. The driver still treats the programs as not reviewed until Fort reloads its configuration, e.g. on restart. So the next connection of such a program alerts it again. |
+| **Allow**, **Block**, **Ask** or **Kill Process** in the Programs window; **OK** in the Alert Program window or the Edit Program dialog | *Reviews* the program: sets its action and clears its mark. The program is not alerted again, even if its action did not change. |
+| **Clear Alerts**, also **Auto-Clear alerts on window close** | Clears the marks and keeps the programs' actions, e.g. as the Filter Mode set them. The programs are not alerted again. |
 | **Remove Alerted Programs** | Removes the alerted programs from the list. The next connection of such a program adds and alerts it again, as a new program. |
 
 > [!TIP]
-> To stop alerts for a program, review it instead of clearing the alert: in **Programs** use **Filters ▸ Alerts**, select the programs (Ctrl+A for all) and click **Allow** or **Block**, even if they are already blocked.
+> To decide on all alerted programs at once: in **Programs** use **Filters ▸ Alerts**, select the programs (Ctrl+A for all) and click **Allow** or **Block**.
 
-Every new alert, also of a program alerted again after **Clear Alerts**, shows the *"New program detected!"* notification, plays the sound and opens the Alert Program window. These settings control it:
+Every new alert shows the *"New program detected!"* notification, plays the sound and opens the Alert Program window. These settings control it:
 
 | Setting | Where | Effect |
 |---|---|---|
-| **Collect New Programs** | **Options ▸ Options** | When off, **Block, if not allowed** and **Allow, if not blocked** modes don't add unknown programs to the list: they are just blocked or allowed by the mode, without alerts. **Auto-Learn** adds them anyway. |
-| **Auto-Show Alert Window for New Programs** | **Options ▸ Interface ▸ Programs** | When off, the Alert Program window doesn't open by itself; the alert marks, the notification and the sound remain. The button next to it picks the filter modes that show the notification, the sound and the window (see [Interface tab](#interface-tab)); the alert marks are set in any mode. |
+| **Collect New Programs** | **Options ▸ Options** | When off, **Ask to Connect**, **Block, if not allowed** and **Allow, if not blocked** modes don't add unknown programs to the list: they are just blocked or allowed by the mode, without alerts. **Auto-Learn** adds them anyway. |
+| **Auto-Show Alert Window for New Programs** | **Options ▸ Interface ▸ Programs** | When off, the Alert Program window doesn't open by itself; the alert marks, the notification and the sound remain. The button next to it picks the filter modes that show the notification, the sound and the window (see [Interface tab](#interface-tab)); the alert marks are set in any mode. A paused connection opens the window anyway. |
 | **Snooze Alerts** | tray menu, **Options ▸ Interface ▸ Programs** | Like turning off **Auto-Show Alert Window for New Programs**, but quick to switch back. |
 | **Use System Notifications for New Programs**, **Sound Alert** | **Options ▸ Interface ▸ Programs** | Turn off the notification or the sound. |
 
@@ -721,12 +769,12 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 | | **Notes** | Your notes. |
 | | **Type:** | The rule's type, see above. |
 | | **Enabled** / **Tray Menu** | Turn the rule on or off; show it as a tray toggle. |
-| | **Allow** / **Block** | The action when the rule matches. |
+| | **Allow** / **Block** / **Ask** | The action when the rule matches. **Ask** pauses the connection till your decision: see [Ask to Connect](#ask-to-connect). |
 | | **Exclusive** | Allow rules only. The rule's own condition must match before its presets are checked. |
 | | **Zones** / **Inline Zones** | See [Zones](#where-zones-are-used). |
 | | **Add Filter** | Appends a line built by the [filter dialog](#filter-dialog) to the rule text. |
 | | Rule text | The condition. See [Rule syntax](#rule-syntax). Right-click ▸ **Help** opens the wiki. |
-| | **Terminating Rule:** | If nothing matched, apply **Allow**, **Block** or **Drop** (optionally with **Alert**) anyway. The rule then always decides, so the later rules and the program's Network Filters are not checked. |
+| | **Terminating Rule:** | If nothing matched, apply **Allow**, **Block**, **Ask** or **Drop** (optionally with **Alert**) anyway. The rule then always decides, so the later rules and the program's Network Filters are not checked. |
 | | **Time Period:** | The rule is active only during this [Time Period](#time-periods); otherwise it is skipped. In the Rules window, a clock icon marks it; hover it for the period's name. |
 | **Presets** | Preset rules | Sub-rules, tried in the listed order. Use **Add Preset Rule**, **Move Up** and **Move Down**. |
 | **More** | **Collect allowed connections** / **Collect blocked connections** | On by default. Untick to stop logging what this rule decides (see the note below). |
@@ -774,7 +822,7 @@ Unnamed values:
 | `profile` | `public`, `private`, `domain`. One value per filter. |
 | `zones` | The rule's zones: no value or `result`, `accepted`, `rejected`. Needs **Inline Zones**. |
 | `icmp_type`, `icmp_code` | ICMP type and code. |
-| `act` (`action`) | `allow`, `block`, `drop` for this line. One value. |
+| `act` (`action`) | `allow`, `block`, `ask`, `drop` for this line. One value. |
 | `opt` (`option`) | `log`, `nolog`, `alert`. `log` overrides the rule's unticked logging checkbox. |
 
 Examples:
@@ -942,13 +990,14 @@ The buttons at the bottom:
 | **Speed Limiter Enabled** | On | See [Speed Limits](#speed-limits). |
 | **Filter Off seconds:** | **Disabled** | Turns filtering back on this long after you turn it off. |
 | **Auto-learn seconds:** | 1 minute | The length of Auto-Learn. |
+| **Ask to Connect seconds:** | 30 seconds | How long a paused connection waits for your decision before it is blocked. See [Ask to Connect](#ask-to-connect). |
 | **Block traffic when Fort Firewall is not running** | Off | See [Security](#security). |
 | **Stealth mode (Prevent port scanning)** | Off | See [Security](#security). |
 | **Disable Service controls** | Off | See [Security](#security). |
 | **Disable command line management** | Off | See [Security](#security). |
 | **Check password on Uninstall** | Off | See [Security](#security). |
 | **Password:** | none | See [Security](#security). |
-| **Collect New Programs** | On | Adds unknown programs in Block and Allow modes. |
+| **Collect New Programs** | On | Adds unknown programs in Ask to Connect, Block and Allow modes. |
 | **Remove alerted programs on Auto-Learn Off** | Off | Deletes still-alerted programs when Auto-Learn ends. |
 | **Purge Obsolete only on mounted drives** | Off | Skips unmounted drives when purging. |
 | **Keep current version** | Off | See [Updating](#updating). |
@@ -967,6 +1016,7 @@ The buttons at the bottom:
 | **Global** | **Language:** | system |
 | | **Theme:** | System |
 | | **Style:** | Fusion |
+| | **Style Sheet:** | none (see below) |
 | | **Use System Regional Settings** | On |
 | | **Exclude from screen capture** | Off |
 | **Hot Keys** | **Enabled** | Off |
@@ -992,6 +1042,8 @@ The buttons at the bottom:
 | **Action Confirmations** | **Operations from Tray Menu** | Off |
 | | **Quit** | On |
 
+**Style Sheet:** is a Qt style sheet file (`.qss`) applied to all windows at once. A relative path is from the program's folder. The `-stylesheet <file>` command line argument takes priority over it.
+
 The button next to **Auto-Show Alert Window for New Programs** picks the filter modes that show the alert notification, sound and window:
 
 | Mode | Default |
@@ -1002,21 +1054,26 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 
 ### IP Addresses tab
 
-| Option | Default | Notes |
-|---|---|---|
-| **Filter Local Addresses (127.0.0.0/8, 255.255.255.255)** | Off | Filters loopback and broadcast (see the note below). |
-| **Filter Local Network** | Off | While off, LAN traffic is allowed, unlogged and not speed-limited. |
-| **Local Network Addresses:** | built-in list | Addresses treated as LAN. Zones can be added. |
-| **Block Addresses:** | empty | Blocked for all programs. Zones can be added. |
+| Section | Option | Default | Notes |
+|---|---|---|---|
+| **Local Area Network** | **Filter Local Addresses (127.0.0.0/8, 255.255.255.255)** | Off | Filters loopback and broadcast (see the note below). |
+| | **Filter Local Network** | Off | While off, LAN traffic is allowed, unlogged and not speed-limited. |
+| | **Local Network Addresses** | built-in list | Addresses treated as LAN. |
+| **Internet** | **Allow Addresses** | empty | Allowed for all programs, unless in **Block Addresses**. |
+| | **Block Addresses** | empty | Blocked for all programs. |
 
 > [!NOTE]
+> - Each list takes an address, a range or a subnet per line. The button at its top right adds [Zones](#zones) to it.
 > - With the default LAN list, per-program filtering of loopback and broadcast also requires **Filter Local Network**. The **Block Traffic** modes have specific exceptions for these addresses; see note 1 in [How Fort decides](#how-fort-decides).
-> - **Local Network Addresses:** contains private, loopback, link-local, CGNAT, multicast/broadcast and IPv6 special-purpose ranges. Right-click ▸ **Add Local Networks** appends the list.
-> - **Block Addresses:** are not applied to LAN addresses while **Filter Local Network** is off.
+> - **Local Network Addresses** contains private, loopback, link-local, CGNAT, multicast/broadcast and IPv6 special-purpose ranges. Right-click ▸ **Add Local Networks** appends the list.
+> - **Allow Addresses** and **Block Addresses** are not applied to LAN addresses while **Filter Local Network** is off.
+> - An address in **Allow Addresses** skips the programs' checks, but its traffic is counted and an unknown program is added to the list. See step 5 of [How Fort decides](#how-fort-decides).
 > - The built-in LAN list includes Teredo (`2001::/32`), 6to4 (`2002::/16`) and NAT64 (`64:ff9b::/96`), which can reach the Internet. Remove them if you filter IPv6.
 > - The 3.15.0 ChangeLog announced that these fields will move to Global Rules. Prefer a Global Rule for blocking addresses.
 
 <img width="1030" alt="2026-10-05_155512" src="https://github.com/user-attachments/assets/f421dbc5-22ac-489d-9df6-51f42514585c" />
+
+*TODO: The screenshot is outdated: it lacks **Allow Addresses**.*
 
 ### Statistics tab
 
@@ -1138,9 +1195,9 @@ To force a new password prompt, close the protected windows and click **Lock** i
 |---|---|
 | `home show` | Shows My Fort. |
 | `filter on\|off\|report` | Filtering on/off. |
-| `filter-mode learn\|ask\|block\|allow\|ignore\|report` | The Filter Mode (`ask` has no effect). |
+| `filter-mode learn\|ask\|block\|allow\|ignore\|report` | The Filter Mode. |
 | `block no\|inet\|lan\|inet-lan\|all\|report` | Block Traffic. |
-| `prog allow\|block\|kill\|add\|del\|report <path>` | A program. `add` opens Edit Program, without the Programs window. |
+| `prog allow\|block\|kill\|ask\|add\|del\|report <path>` | A program. `add` opens Edit Program, without the Programs window. |
 | `group on\|off\|report <group-id>` | A Group, by the number shown in the Groups window. |
 | `rule on\|off\|report <rule-name>` | Enables or disables a Rule, by its exact name (case-sensitive). |
 | `rule get-text\|set-text <rule-name> <file>` | Saves the Rule's text to a file, or replaces it by the file's text. The text is checked first. |
@@ -1156,7 +1213,7 @@ A relative `<file>` of `rule get-text|set-text` is resolved against the command'
 | Code | Meaning |
 |:-:|---|
 | 0 | Success. |
-| 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72; for `rule report`, on = 70, off = 71. |
+| 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71. |
 | 99 | `prog report`: the program is not in the list. `group`: no Group with that ID. `rule`: no Rule with that name, or several. |
 | 2 | Any other failure, e.g. `prog del` for a program that is not in the list, or an invalid rule text for `rule set-text`. |
 
@@ -1205,8 +1262,13 @@ Each task ends with a check.
 
 ### Block one Internet address for everyone
 
-1. Add the address to **Options ▸ IP Addresses ▸ Block Addresses:** and click **Apply** or **OK**.
-2. *Check:* connect to the address again; the reason shown is **Internet address**.
+1. Add the address to **Options ▸ IP Addresses ▸ Block Addresses** and click **Apply** or **OK**.
+2. *Check:* connect to the address again; the reason shown is **Blocked Internet address**.
+
+### Ask before a program connects
+
+1. In **Programs**, select the program and click **Ask**.
+2. *Check:* start a connection of the program; the **Alert Program** window opens. Decide in its **Paused Connections** window, or choose an action and click **OK**. See [Ask to Connect](#ask-to-connect).
 
 ### Limit download speed
 
@@ -1426,6 +1488,7 @@ The zip contains:
 | `{ }` nesting in rule text | 7 |
 | Groups in the tray menu | 16 |
 | Rules in the tray menu | 8 |
+| Paused connections per program | 9 outbound, 1 inbound |
 
 ---
 

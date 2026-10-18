@@ -36,11 +36,11 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
     - If "Filter Local Network" is off, then _**PERMIT**_
 6) Else if "Block Internet Traffic" or "Block Internet and LAN Traffic" is on, then _**BLOCK**_
 
-7) If **address** is from "Block Addresses", then _**BLOCK**_
+7) If **address** is from "Block Addresses", then _**BLOCK**_; else if it is from "Allow Addresses", then _**PERMIT**_ (an unknown **app** is still added to the Programs list)
 
 8) If Global Rule, applied **before** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_ (skipped for unknown apps in "Ignore" mode)
 
-9) If **app** is unknown (not in the Programs list), then _**PERMIT**_/_**BLOCK**_ due to "Filter Mode" option; only the step 17 can still block an allowed one
+9) If **app** is unknown (not in the Programs list), then _**PERMIT**_/_**BLOCK**_ due to "Filter Mode" option; only the step 17 can still block an allowed one. The "Ask to Connect" mode _**ASKS**_ an unknown or alerted **app**
 
 10) If **app's** action is Block (or Kill Process), then _**BLOCK**_
 11) If **app** has "Block: In" and the connection is inbound, then _**BLOCK**_
@@ -52,7 +52,9 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 17) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
 
-18) _**PERMIT**_ the **app**
+18) _**PERMIT**_ the **app**, or _**ASK**_, if its action is Ask
+
+To _**ASK**_ is to pause the connection till the user's decision (also by a Rule's or filter's Ask action): see the [User Guide: Ask to Connect](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#ask-to-connect).
 
 See also the [User Guide: How Fort decides](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#how-fort-decides). To check a connection without making it, use the Filter Simulator (tray menu: Statistics ▸ Filter Simulator).
 
@@ -76,7 +78,7 @@ home show
 filter on|off|report
 filter-mode learn|ask|block|allow|ignore|report
 block no|inet|lan|inet-lan|all|report
-prog allow|block|kill|add|del|report [app-path]
+prog allow|block|kill|ask|add|del|report [app-path]
 group on|off|report [group-index]
 rule on|off|report <rule-name>
 rule set-text|get-text <rule-name> <file-path>
@@ -169,7 +171,7 @@ Password protection of settings enhances security by requiring a password to acc
  Has own driver (based on WFP)                               |  +  |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  +  |
  Network rules per program                                   |  +  |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
  Domain names in network rules                               |  -  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
- Pause connection on notification                            |  -  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
+ Pause connection on notification                            |  +  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
  Wildcards in program paths                                  |  +  |  +  |  +  |  ~  |  -  |  -  |  -  |  -  |  -  |
  Parent process based rules                                  |  +  |  +  |  -  |  -  |  ~  |  -  |  -  |  -  |  -  |
  Speed limiting                                              |  +  |  -  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |

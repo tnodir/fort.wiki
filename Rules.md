@@ -10,9 +10,9 @@ You can set a rule per app, and add different preset rules to the app rule.
 
 If app's action is "Block", then it will be blocked immediately.
 
-If app's action is "Allow", then you can set various restrictions before allowing it.
+If app's action is "Allow" (or "Ask"), then you can set various restrictions before allowing it.
 
-So because of some restrictions the app's connection will be blocked. If no restriction applied, then the app's connection will be allowed.
+So because of some restrictions the app's connection will be blocked. If no restriction applied, then the app's connection will be allowed (or asked: paused till the user's decision, see the [User Guide: Ask to Connect](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#ask-to-connect)).
 
 ### Global Rules
 
@@ -82,8 +82,8 @@ It's more effective to use values list in one filter function, than several filt
 - "area": predefined network areas `area(LOCALHOST, LAN, INET, INTERNET)`
 - "profile": network interface's profile `profile(PUBLIC)`, `profile(PRIVATE)`, `profile(DOMAIN)`
   One value per function: use several filters (lines) for several profiles.
-- "act" or "action": `action(ALLOW)`, `action(BLOCK)`, `action(DROP)`
-  The filter's own action, instead of the rule's one. `DROP` blocks silently (the packet is absorbed).
+- "act" or "action": `action(ALLOW)`, `action(BLOCK)`, `action(ASK)`, `action(DROP)`
+  The filter's own action, instead of the rule's one. `ASK` pauses the connection till the user's decision. `DROP` blocks silently (the packet is absorbed).
 - "opt" or "option": `option(LOG, NOLOG, ALERT)`
 - "tcp": `tcp(...)` is optimized sugar for `{ proto(TCP):port(...) }`
 - "udp": `udp(...)` is optimized sugar for `{ proto(UDP):port(...) }`
@@ -98,7 +98,7 @@ Example: Allowed Exclusive Rule with text "profile(PUBLIC)" and its presets. Whe
 
 ## "Terminating Rule"
 
-You can turn on the Rule's "Terminating Rule" flag to set mandatory action (Allow, Block or Drop, optionally with Alert), when no other filters or preset rules triggered.
+You can turn on the Rule's "Terminating Rule" flag to set mandatory action (Allow, Block, Ask or Drop, optionally with Alert), when no other filters or preset rules triggered.
 
 So a Terminating Rule always decides a connection: nothing after it is checked.
 
@@ -110,7 +110,7 @@ The Edit Program dialog's "Network Filters" tab has its own filters list and "Te
 2) The program's Network Filters: the first matching filter decides
 3) The Network Filters' Terminating Rule, if set
 4) Global Rules, applied after App Rules
-5) The program's action (Allow)
+5) The program's action (Allow or Ask)
 
 The first step that decides wins. So:
 - If the program's Rule has the Terminating Rule, then the program's Network Filters are never checked: use the Terminating Rule in one of them only.
