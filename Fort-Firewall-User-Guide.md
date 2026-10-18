@@ -1,8 +1,8 @@
 # Fort Firewall User Guide
 
-<!-- guide-version: 3.20.3 -->
+<!-- guide-version: 3.20.6 -->
 
-*Applies to Fort Firewall 3.20.3.*
+*Applies to Fort Firewall 3.20.6.*
 
 Fort Firewall is a firewall for Windows 7 and later. It allows or blocks network access *per program*. It can also filter by address, port, protocol, direction, network area and network profile, and limit bandwidth.
 
