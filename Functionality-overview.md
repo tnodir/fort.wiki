@@ -171,7 +171,7 @@ Password protection of settings enhances security by requiring a password to acc
  Has own driver (based on WFP)                               |  +  |  +  |  +  |  -  |  -  |  -  |  +  |  +  |  +  |
  Network rules per program                                   |  +  |  +  |  +  |  +  |  +  |  +  |  -  |  +  |  -  |
  Domain names in network rules                               |  -  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
- Pause connection on notification                            |  +  |  +  |  +  |  -  |  -  |  -  |  -  |  +  |  -  |
+ Pause connection on notification                            |  +  |  +  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
  Wildcards in program paths                                  |  +  |  +  |  +  |  ~  |  -  |  -  |  -  |  -  |  -  |
  Parent process based rules                                  |  +  |  +  |  -  |  -  |  ~  |  -  |  -  |  -  |  -  |
  Speed limiting                                              |  +  |  -  |  +  |  -  |  -  |  -  |  -  |  -  |  -  |
