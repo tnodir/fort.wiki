@@ -1122,6 +1122,8 @@ How these interact:
 
 The tab also sets **Colors (Light | Dark)**, incl. the **Total:** color of the download and upload sum.
 
+Each color has an **Alpha channel** in its color dialog. For a transparent graph window, set the **Background:** color's alpha: 0 makes the background fully transparent, a value up to 255 makes it semi-transparent. The bars, lines and labels stay as they are. **Opacity:** applies to the whole window, the graph included. The Light and Dark themes have separate colors: set the alpha of both if you switch themes.
+
 ### Schedule tab
 
 | Task | Default |
