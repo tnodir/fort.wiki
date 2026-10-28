@@ -72,21 +72,43 @@ See also the [User Guide: How Fort decides](https://github.com/tnodir/fort/wiki/
 
 ### Command-line parameters
 
-`FortFirewall.exe -c ` ...
+`FortFirewall.exe -c ` ... `[-o <output-file>]`
 ```
 home show
+window show <name> [<tab>]
 filter on|off|report
 filter-mode learn|ask|block|allow|ignore|report
 block no|inet|lan|inet-lan|all|report
-prog allow|block|kill|ask|add|del|report [app-path]
-group on|off|report [group-index]
-rule on|off|report <rule-name>
+prog allow|block|kill|ask|add|del|report|get <app-path>
+prog set <app-path> <key>=<value>...
+prog set-filters|get-filters <app-path> <file-path>
+group on|off|report|del <group-id>
+group add <group-name> [<key>=<value>...]
+group set <group-id> <key>=<value>...
+rule on|off|report|get|del <rule-name>
+rule add <rule-name> <file-path> [<key>=<value>...]
+rule set <rule-name> <key>=<value>...
 rule set-text|get-text <rule-name> <file-path>
+period add <period-name> <intervals> [<key>=<value>...]
+period del <period-id>
+addr set-text|get-text <list> <file-path>
+addr set-zones <list> [<zone-id>,...]
+addr get-zones <list>
+simulate <app-path> <remote-ip> [<key>=<value>...]
+conn list [<app-path>] [after=<conn-id>] [limit=<count>]
+traffic get <app-path>
+pending list [<app-path>]
+pending allow|block|continue <conn-id>
+pending allow-proc <conn-id> [<seconds>]
 graph show|hide|switch
 conf update-driver
+conf set <key>=<value>...
+conf get
 backup export|import [dir-path]
 zone update
 ```
+
+The keys and the output's format are described in the User Guide's [Command line](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#command-line).
 
 For example, the `FortFirewall.exe -c home show` command will open the "My Fort" window of running Fort instance.
 

@@ -151,11 +151,16 @@ You can name the global rules like "01 Allow Some", "02 Block Some", ...
 
 - Use the Filter Simulator (tray menu: Statistics ▸ Filter Simulator) to check, which Rule decides on a connection. A connection's context menu in the Connections window opens it with the connection's data.
 - Use the "Copy as Filter" in the Connections window's context menu to get a filter's text for a connection.
-- Use the command line to switch a Rule or to edit its text in a file (the Rule is found by its exact name):
+- Use the command line to manage a Rule or to edit its text in a file (the Rule is found by its exact name; see the User Guide's [Command line](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#command-line) for the keys):
 ```
 FortFirewall.exe -c rule on|off|report <rule-name>
+FortFirewall.exe -c rule add <rule-name> <file-path> [<key>=<value>...]
+FortFirewall.exe -c rule get <rule-name>
+FortFirewall.exe -c rule set <rule-name> <key>=<value>...
+FortFirewall.exe -c rule del <rule-name>
 FortFirewall.exe -c rule get-text <rule-name> <file-path>
 FortFirewall.exe -c rule set-text <rule-name> <file-path>
+FortFirewall.exe -c simulate <app-path> <remote-ip> [<key>=<value>...]
 ```
 
 # Examples
