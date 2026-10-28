@@ -1174,7 +1174,7 @@ To force a new password prompt, close the protected windows and click **Lock** i
 | **Block traffic when Fort Firewall is not running** | Adds boot-time and persistent block filters. |
 | **Stealth mode (Prevent port scanning)** | Silently drops inbound packets that Windows would reject. |
 | **Disable Service controls** | The service refuses Stop and Pause. |
-| **Disable command line management** | `-c` commands fail with *"Command line disabled"*, except `home show` and `conf update-driver`. This also disables Explorer integration. |
+| **Disable command line management** | `-c` commands fail with *"Command line disabled"*, except `home show`, `graph` and `conf update-driver`. This also disables Explorer integration. |
 | **Check password on Uninstall** | The installer and uninstaller ask for the password. Silent auto-updates skip this. |
 
 > [!WARNING]
@@ -1191,24 +1191,85 @@ To force a new password prompt, close the protected windows and click **Lock** i
 
 ## Command line
 
-`FortFirewall.exe -c <command>` controls the running Fort instance.
+`FortFirewall.exe -c <command> [<arguments>]` controls the running Fort instance. `-o <file>` writes the command's output to a file instead of the console.
+
+When a password is set, the commands except `home show`, `graph` and `conf update-driver` ask for it. Only Fort's tray process can show the password prompt: with the service alone, they fail with *"Password required"*.
+
+The windows' commands (`home`, `window`, `graph`) need the tray process too: the service alone fails them with *"The service has no windows: run the tray process"*.
+
+### General
 
 | Command | Description |
 |---|---|
 | `home show` | Shows My Fort. |
+| `window show <name> [<tab>]` | Opens a window: `home`, `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `time-periods`, `connections`, `statistics`, `services`, `filter-sim` or `graph`. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `statistics`, `graph` or `schedule`, or its index from 0. |
+| `graph show\|hide\|switch` | Shows, hides or toggles the Traffic Graph. |
 | `filter on\|off\|report` | Filtering on/off. |
 | `filter-mode learn\|ask\|block\|allow\|ignore\|report` | The Filter Mode. |
 | `block no\|inet\|lan\|inet-lan\|all\|report` | Block Traffic. |
-| `prog allow\|block\|kill\|ask\|add\|del\|report <path>` | A program. `add` opens Edit Program, without the Programs window. |
-| `group on\|off\|report <group-id>` | A Group, by the number shown in the Groups window. |
-| `rule on\|off\|report <rule-name>` | Enables or disables a Rule, by its exact name (case-sensitive). |
-| `rule get-text\|set-text <rule-name> <file>` | Saves the Rule's text to a file, or replaces it by the file's text. The text is checked first. |
-| `zone update` | Runs the Zones Downloader. |
-| `graph show\|hide\|switch` | Shows, hides or toggles the Traffic Graph. |
-| `backup export\|import <folder>` | Configuration, settings and statistics. |
+| `conf get` | Prints the [options' keys](#keys) and values. |
+| `conf set <key>=<value>...` | Changes the options. |
 | `conf update-driver` | Resends the configuration to the driver. |
+| `backup export\|import <folder>` | Configuration, settings and statistics. |
+| `zone update` | Runs the Zones Downloader. |
 
-A relative `<file>` of `rule get-text|set-text` is resolved against the command's current folder. Give `backup` a full `<folder>` path.
+### Programs, Rules, Groups and addresses
+
+| Command | Description |
+|---|---|
+| `prog allow\|block\|kill\|ask\|add\|del\|report <path>` | A program. `add` opens Edit Program, without the Programs window. |
+| `prog get <path>` | Prints the program's fields and its `id`. |
+| `prog set <path> <key>=<value>...` | Changes the program's fields. The program must be in the list: `prog allow`, `block` or `ask` adds it. |
+| `prog get-filters\|set-filters <path> <file>` | Saves the program's Network Filters to a file, or replaces them by the file's text. An empty file clears them. |
+| `rule on\|off\|report <rule-name>` | Enables or disables a Rule, by its exact name (case-sensitive). |
+| `rule get <rule-name>` | Prints the Rule's fields, without its text, and its `id`. |
+| `rule add <rule-name> <file> [<key>=<value>...]` | Adds a Rule with the file's text. The file may be empty. |
+| `rule set <rule-name> <key>=<value>...` | Changes the Rule's fields. |
+| `rule del <rule-name>` | Removes the Rule. |
+| `rule get-text\|set-text <rule-name> <file>` | Saves the Rule's text to a file, or replaces it by the file's text. The text is checked first. |
+| `group on\|off\|report <group-id>` | A Group, by the number shown in the Groups window. |
+| `group add <group-name> [<key>=<value>...]` | Adds a Group and prints its number. |
+| `group set <group-id> <key>=<value>...` | Changes the Group's fields. |
+| `group del <group-id>` | Removes the Group. |
+| `period add <period-name> <intervals> [enabled=0\|1] [notes=<text>]` | Adds a Time Period and prints its number. |
+| `period del <period-id>` | Removes the Time Period. |
+| `addr get-text\|set-text <list> <file>` | Saves a list of **Options ▸ IP Addresses** to a file, or replaces it by the file's text. `<list>`: `local-net` (**Local Network Addresses**), `allow-inet` (**Allow Addresses**) or `block-inet` (**Block Addresses**). An empty file clears the list. |
+| `addr get-zones <list>` | Prints the numbers of the list's Zones, e.g. `1,3`. |
+| `addr set-zones <list> [<zone-id>,...]` | Sets the list's Zones; without the numbers, clears them. |
+
+`<intervals>` of a Time Period: the days, 1 (Monday) to 7, as single days or ranges separated by commas, each list followed by its `/<hh:mm>-<hh:mm>` time, e.g. `1-5/09:00-18:00,6,7/10:00-12:00`. The last list may have no time: whole days, e.g. `6,7`.
+
+### Connections and statistics
+
+| Command | Description |
+|---|---|
+| `simulate <path> <remote-ip> [<key>=<value>...]` | Asks the [Filter Simulator](#filter-simulator) how Fort would decide on a connection. |
+| `conn list [<path>] [after=<conn-id>] [limit=<count>]` | Prints the [Connections](#connections) log: the last 100 (`limit`), or the ones after the connection's `id`. With `<path>`, the program's ones only, inherited too. |
+| `traffic get <path>` | Prints the program's total traffic, in bytes: `in=<download> out=<upload>`. |
+| `pending list [<path>]` | Prints the paused connections of [Ask to Connect](#ask-to-connect), as `conn list`. |
+| `pending allow\|block\|continue <conn-id>` | Decides on a paused connection, as its **Paused Connections** window: **Allow** (once), **Block** or **Continue**. An inbound connection can't be allowed once. |
+| `pending allow-proc <conn-id> [<seconds>]` | Allows the connection's process for the time, or till its exit, as **Allow Process**. |
+
+A relative `<file>` is resolved against the command's current folder. Give `backup` a full `<folder>` path.
+
+### Keys
+
+`<key>=<value>` sets a field. A Boolean is `0` or `1` (`false`, `true`), a list of Zones or Groups is their numbers separated by commas (empty clears it). Quote an argument with spaces, e.g. `"notes=My notes"`. An unknown key or invalid value is an error, and nothing is changed.
+
+| Command | Keys |
+|---|---|
+| `conf` | `filterEnabled`, `filterLocals`, `filterLocalNet`, `blockTraffic`, `blockLanTraffic`, `blockInetTraffic`, `allowAllNew`, `askToConnect`, `askToConnectSeconds`, `appBlockAll`, `appAllowAll`, `groupBlocked`, `speedLimiterEnabled`, `logStat`, `logStatNoFilter`, `logStatReinjected`, `logApp`, `logAllowedConn`, `logBlockedConn`, `logAlertedConn`, `bootFilter`, `stealthMode`, `traceEvents`, `activePeriodEnabled`, `activePeriodId` |
+| `prog` | `action=allow\|block\|kill\|ask`, `rule=<rule-name>` (empty removes it), `groups`, `inLimit=<id>`, `outLimit=<id>`, `inLimitEnabled`, `outLimitEnabled`, `applyParent`, `applyChild`, `applySpecChild`, `killChild`, `blockInbound`, `blockOutbound`, `lanOnly`, `parked`, `logStat`, `logAllowedConn`, `logBlockedConn`, `acceptZones`, `rejectZones` |
+| `rule` | `name`, `notes`, `type=app\|global-before\|global-after\|preset`, `enabled`, `trayMenu`, `action=allow\|block\|ask`, `exclusive`, `inlineZones`, `terminate`, `terminateAction=allow\|block\|ask\|drop`, `terminateAlert`, `logAllowedConn`, `logBlockedConn`, `period=<id>`, `periodEnabled`, `acceptZones`, `rejectZones` |
+| `group` | `name`, `notes`, `enabled`, `exclusive`, `period=<id>`, `periodEnabled`, `rule=<rule-name>` (empty removes it) |
+| `simulate` | `port` (443), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `profile=public\|private\|domain` (public) |
+
+### Output
+
+The `get` and `list` commands print an object per line, as `<key>=<value>` pairs separated by spaces, in alphabetical order. A Boolean is `0` or `1`; a text with spaces or quotes is quoted, its quotes doubled.
+
+- `simulate`: `app` (the program's number, 0 if not in the list), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `terminated` (decided by a Terminating Rule).
+- `conn list` and `pending list`: `alerted`, `blocked`, `dir` (`out` or `in`), `dropped`, `id`, `inherited`, `local` and `remote` (`<ip>:<port>`), `loopback`, `path`, `pid`, `proto` (the protocol's number), `reason`, `rule`, `terminated`, `time` (Unix time), `zone`.
 
 ### Exit codes
 
@@ -1216,8 +1277,8 @@ A relative `<file>` of `rule get-text|set-text` is resolved against the command'
 |:-:|---|
 | 0 | Success. |
 | 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71. |
-| 99 | `prog report`: the program is not in the list. `group`: no Group with that ID. `rule`: no Rule with that name, or several. |
-| 2 | Any other failure, e.g. `prog del` for a program that is not in the list, or an invalid rule text for `rule set-text`. |
+| 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `pending`: no paused connection with that ID. |
+| 2 | Any other failure, e.g. `prog del` for a program that is not in the list, an invalid rule text for `rule set-text`, or `rule add` of an existing name. |
 
 ### Other switches
 
