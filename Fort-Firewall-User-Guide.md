@@ -144,7 +144,7 @@ You can change the service, Explorer integration and auto-run later in **My Fort
 
 1. Turn off Memory integrity (Windows 10+). Install with **Windows Service** on.
 2. Fort starts in **Auto-Learn** mode: every new program is allowed and added to the list.
-   - Auto-Learn lasts for **Auto-learn seconds:** (1 minute by default) after the service starts.
+   - Auto-Learn lasts for **Auto-learn duration:** (1 minute by default) after the service starts.
    - Start your usual Internet programs now.
 3. Then Fort switches to **Block, if not allowed**. Programs not in the list are blocked and marked as alerts.
 4. Open **Programs**. Allow the programs you trust and block the rest.
@@ -344,7 +344,7 @@ You can set the mode in the tray **Filter Mode** menu, in **Options ▸ Options*
 How the mode behaves:
 
 - *Auto-Learn timer:*
-  - **Auto-Learn** ends after **Auto-learn seconds:** and switches to **Block, if not allowed**.
+  - **Auto-Learn** ends after **Auto-learn duration:** and switches to **Block, if not allowed**.
   - The timer starts when Auto-Learn is turned on, and again at every service start while Auto-Learn is still active.
   - **Disabled** keeps Auto-Learn on indefinitely.
 - *Adding programs:*
@@ -371,7 +371,7 @@ When a connection is paused:
 
 - The **Alert Program** window opens for the program with the oldest paused connection, unless **Snooze Alerts** is on. Its **OK** moves on to the next program with paused connections.
 - In the program's Edit Program dialog, the **Paused Connections** button (a pause icon with their count) appears next to the **Connections** button. It opens the **Paused Connections** window.
-- If you don't decide within **Ask to Connect seconds:** (**Options ▸ Options**, 30 seconds by default), the connection is blocked.
+- If you don't decide within **Ask to Connect timeout:** (**Options ▸ Options**, 30 seconds by default), the connection is blocked.
 
 The **Paused Connections** window lists the program's paused connections. A decided connection stays in the list, but no longer pending. Its buttons act on the selected connections:
 
@@ -867,7 +867,7 @@ The **Traffic** window shows per-program **Download** and **Upload** in **Hourly
 - The **All** row is the sum of all programs.
 - **Search /** filters the programs. A leading `/` searches by regular expression.
 - **Units:** sets the units of the values: **Adaptive**, **Bytes**, KB … PB.
-- The **Edit** menu has **Add Program**, **Remove Application**, **Reset Total** and **Clear All**.
+- The **Edit** menu has **Add Program**, **Remove Program**, **Reset Total** and **Clear All**.
 - *Ctrl + double-click* a view's tab to make it the active one when the window opens.
 
 <img width="1027" alt="2026-10-05_155002" src="https://github.com/user-attachments/assets/a1a147df-491b-4217-bdcf-f805ec434c48" />
@@ -988,9 +988,9 @@ The buttons at the bottom:
 | **Filter Mode:** | **Auto-Learn** | See [Filter modes](#filter-modes). |
 | **Block traffic for disabled Groups** | On | See [Groups](#groups). |
 | **Speed Limiter Enabled** | On | See [Speed Limits](#speed-limits). |
-| **Filter Off seconds:** | **Disabled** | Turns filtering back on this long after you turn it off. |
-| **Auto-learn seconds:** | 1 minute | The length of Auto-Learn. |
-| **Ask to Connect seconds:** | 30 seconds | How long a paused connection waits for your decision before it is blocked. See [Ask to Connect](#ask-to-connect). |
+| **Filter Off duration:** | **Disabled** | Turns filtering back on this long after you turn it off. |
+| **Auto-learn duration:** | 1 minute | The length of Auto-Learn. |
+| **Ask to Connect timeout:** | 30 seconds | How long a paused connection waits for your decision before it is blocked. See [Ask to Connect](#ask-to-connect). |
 | **Block traffic when Fort Firewall is not running** | Off | See [Security](#security). |
 | **Stealth mode (Prevent port scanning)** | Off | See [Security](#security). |
 | **Disable Service controls** | Off | See [Security](#security). |
@@ -998,7 +998,7 @@ The buttons at the bottom:
 | **Check password on Uninstall** | Off | See [Security](#security). |
 | **Password:** | none | See [Security](#security). |
 | **Collect New Programs** | On | Adds unknown programs in Ask to Connect, Block and Allow modes. |
-| **Remove alerted programs on Auto-Learn Off** | Off | Deletes still-alerted programs when Auto-Learn ends. |
+| **Remove learnt programs on Auto-Learn Off** | Off | Deletes still-alerted programs when Auto-Learn ends. |
 | **Purge Obsolete only on mounted drives** | Off | Skips unmounted drives when purging. |
 | **Keep current version** | Off | See [Updating](#updating). |
 | **Auto-download new version** | Off | See [Updating](#updating). |
@@ -1031,7 +1031,7 @@ The buttons at the bottom:
 | **Programs** | **Use System Notifications for New Programs** | On |
 | | **Auto-Show Alert Window for New Programs** | On (see below) |
 | | **Alert Window is Always on top** | On |
-| | **Alert Window is auto-active** | Off |
+| | **Auto-focus Alert Window** | Off |
 | | **Auto-Clear alerts on window close** | Off |
 | | **Sound Alert** | On |
 | | **Snooze Alerts** | Off |
@@ -1115,7 +1115,7 @@ How these interact:
 | **Opacity:** / **Hover opacity:** | 90 / 95 |
 | **Tick label size:** | 9 |
 | **Bar width:** (pixels of a second) | 5 |
-| **Max seconds:** | 500 |
+| **History length:** | 500 |
 | **Fixed speed:** | **Auto-scale** |
 | **Graph type:** | **Column** (or **Line**) |
 | **Units:** | b/s |
