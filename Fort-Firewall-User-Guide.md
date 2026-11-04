@@ -899,7 +899,7 @@ The right-click menu has:
 - **Add Program**;
 - **Filter Simulator**, which opens the [Filter Simulator](#filter-simulator) for this connection;
 - **Remove**, which removes the row and all older rows;
-- **Clear All**.
+- **Clear All**, which removes only the found connections while searching. Only the last 5000 connections are searched, so older ones may be found after that.
 
 The **Options** button has **Auto scroll** and **Show host names**.
 
@@ -1244,7 +1244,7 @@ The windows' commands (`home`, `window`, `graph`) need the tray process too: the
 | Command | Description |
 |---|---|
 | `simulate <path> <remote-ip> [<key>=<value>...]` | Asks the [Filter Simulator](#filter-simulator) how Fort would decide on a connection. |
-| `conn list [<path>] [after=<conn-id>] [limit=<count>]` | Prints the [Connections](#connections) log: the last 100 (`limit`), or the ones after the connection's `id`. With `<path>`, the program's ones only, inherited too. |
+| `conn list [<path>] [after=<conn-id>] [limit=<count>]` | Prints the [Connections](#connections) log: the last 100 (`limit`), or the ones after the connection's `id`. With `<path>`, the program's ones only, inherited too. The ids start anew after **Clear All**, and the later connections' ids are shifted down after removing the found ones. |
 | `traffic get <path>` | Prints the program's total traffic, in bytes: `in=<download> out=<upload>`. |
 | `pending list [<path>]` | Prints the paused connections of [Ask to Connect](#ask-to-connect), as `conn list`. |
 | `pending allow\|block\|continue <conn-id>` | Decides on a paused connection, as its **Paused Connections** window: **Allow** (once), **Block** or **Continue**. An inbound connection can't be allowed once. |
