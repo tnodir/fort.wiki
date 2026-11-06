@@ -45,6 +45,8 @@ Fort uses its own Windows Filtering Platform (WFP) driver; it does not configure
 > - a cog button, which opens **Options**;
 > - a chart button, which opens **Traffic**; its arrow opens the **Statistics** menu (**Traffic**, **Connections**, **Filter Simulator**);
 > - a menu button, which opens the tray menu.
+>
+> **F1** opens the window's section of this guide; in **Options** and the Edit Program dialog, the section of the current tab.
 
 ---
 
@@ -773,7 +775,7 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 | | **Exclusive** | Allow rules only. The rule's own condition must match before its presets are checked. |
 | | **Zones** / **Inline Zones** | See [Zones](#where-zones-are-used). |
 | | **Add Filter** | Appends a line built by the [filter dialog](#filter-dialog) to the rule text. |
-| | Rule text | The condition. See [Rule syntax](#rule-syntax). Right-click ▸ **Help** opens the wiki. |
+| | Rule text | The condition. See [Rule syntax](#rule-syntax). |
 | | **Terminating Rule:** | If nothing matched, apply **Allow**, **Block**, **Ask** or **Drop** (optionally with **Alert**) anyway. The rule then always decides, so the later rules and the program's Network Filters are not checked. |
 | | **Time Period:** | The rule is active only during this [Time Period](#time-periods); otherwise it is skipped. In the Rules window, a clock icon marks it; hover it for the period's name. |
 | **Presets** | Preset rules | Sub-rules, tried in the listed order. Use **Add Preset Rule**, **Move Up** and **Move Down**. |
