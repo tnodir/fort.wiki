@@ -299,7 +299,7 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 | 11 | **Block:** **Internet**, for non-LAN addresses | **Edit Program** | **LAN only** |
 | 12 | None of the program's Groups is active (see note 5) | [Groups](#groups) | **App. Group** |
 | 13 | The program's Zones (see note 6) | [Zones](#zones) | **Zone** |
-| 14 | The Rules of the program's active Groups, then its own Rule, then its Network Filters (see note 7) | [Rules](#rules), [Network Filters](#network-filters-tab) | **Rule**, **Program's Network Filter** |
+| 14 | The Rules of the program's active Groups, then its Network Filters, then its own Rules (see note 7) | [Rules](#rules), [Network Filters](#network-filters-tab), [Rules tab](#rules-tab) | **Rule**, **Program's Network Filter** |
 | 15 | **Global Rules, applied after App Rules** | **Rules** | **Global Rule after App Rules** |
 | 16 | Nothing decided: the program is allowed, or asked if its action is **Ask** (see note 9) | — | **Program's action** |
 
@@ -318,7 +318,9 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
    - Once accepted zones are set, any other address is blocked.
 7. *Rules and Network Filters:*
    - The Group Rules run in ascending Group ID order. The first rule that decides wins.
-   - A rule or the Network Filters with a **Terminating Rule** always decide: if nothing else matched, the terminating action applies, and the later checks of steps 14–15 are skipped. E.g. the program's Rule with a Terminating Rule leaves its Network Filters unused.
+   - The program's own Rules run in their listed order, after its Network Filters. The first rule that decides wins.
+   - A rule with a **Terminating Rule** always decides: if nothing else matched, the terminating action applies, and the later checks of steps 14–15 are skipped. E.g. a Group's Rule with a Terminating Rule leaves the program's Network Filters and Rules unused.
+   - The program's own **Terminating Rule** is checked last, after its Network Filters and Rules.
 8. *Allow Addresses:* an allowed address skips the later steps, but an unknown program is still added to the list. Both lists apply to LAN addresses only while **Filter Local Network** is on.
 9. *Ask:* a connection decided by the **Ask** action of the program, a Rule or a filter, or by the **Ask to Connect** mode, is paused till your decision. See [Ask to Connect](#ask-to-connect).
 
@@ -382,7 +384,7 @@ The **Paused Connections** window lists the program's paused connections. A deci
 | **Allow once** | Allows this connection only. The program's next connections are asked again. |
 | **Allow Process** | Allows the connection's process, not the program, till the process exits. Its arrow picks a time instead: from **10 seconds** to **6 hours**. The process's other paused connections are allowed too, and its next ones are not asked. |
 | **Block once** | Blocks this connection only. |
-| **Continue** | Decides the connection by the current settings, e.g. after you changed the program's Rule. A connection that would still be asked is blocked. |
+| **Continue** | Decides the connection by the current settings, e.g. after you changed the program's Rules. A connection that would still be asked is blocked. |
 | **Add Filter** | Opens the [filter dialog](#filter-dialog) filled from the selected connection, to add it to the program's **Network Filters**. Double-clicking a row does the same. |
 
 Notes:
@@ -428,7 +430,7 @@ A program entry holds:
 The columns are:
 
 - **Name**: struck through if the file is missing.
-- **Zones**, **Rule**, **Groups**, **Speed Limits**, **Scheduled**: icons showing what is set.
+- **Zones**, **Rule**, **Groups**, **Speed Limits**, **Scheduled**: icons showing what is set. Hover the **Rule** icon for the names of the program's Rules.
 - **Action**: a yellow triangle marks alerted programs.
 - **File Path**, **Creation Time**.
 - **Notes**: hidden by default.
@@ -436,7 +438,7 @@ The columns are:
 You can also drag an `.exe` onto the window to add it.
 
 > [!WARNING]
-> **Edit** with several programs selected writes *all* of the current program's settings to every selected program, including Notes, icon and Rule. Only each program's path and name are kept.
+> **Edit** with several programs selected writes *all* of the current program's settings to every selected program, including Notes, icon and Rules. Only each program's path and name are kept.
 
 <img width="1030" alt="2026-10-05_1507581" src="https://github.com/user-attachments/assets/96735eac-c257-4f74-a34f-ee09bc53ebe3" />
 
@@ -474,12 +476,19 @@ Available only when the action is **Allow** or **Ask**.
 | **Block:** **In** / **Out** | Block incoming / outgoing connections. |
 | **Block:** **Internet** | Allow the LAN only. |
 | **Zones** | See [Zones](#zones). |
-| **Rule** | See [Rules](#rules). |
-| Filters list | The program's own filters, checked one by one *after* its Rule. **Add Filter** / **Edit** open the [filter dialog](#filter-dialog); **Move Up** / **Move Down** set the order. The first matching filter decides. **Add Filter** in the [Program Connections](#program-connections-window) window fills the dialog from a connection. |
-| **Terminating Rule:** | If no filter matched, apply **Allow**, **Block**, **Ask** or **Drop** (optionally with **Alert**) anyway. Without it, the connection goes on to the Global Rules after App Rules. |
+| Filters list | The program's own filters, checked one by one *before* its [Rules](#rules-tab). **Add Filter** / **Edit** open the [filter dialog](#filter-dialog); **Move Up** / **Move Down** set the order. The first matching filter decides. **Add Filter** in the [Program Connections](#program-connections-window) window fills the dialog from a connection. |
 
 > [!NOTE]
-> The **Rule** and the filters list are checked in this order: the Rule first, then the filters. *A Rule that decides, including by its own Terminating Rule, leaves the filters unused.* See step 14 of [How Fort decides](#how-fort-decides).
+> The filters are checked first, then the program's [Rules](#rules-tab), then its **Terminating Rule:**. *A filter that matches leaves the Rules unused.* See step 14 of [How Fort decides](#how-fort-decides).
+
+#### Rules tab
+
+Available only when the action is **Allow** or **Ask**. The tab's title shows the number of the program's Rules.
+
+| Control | Description |
+|---|---|
+| Rules list | The program's [Application and Preset Rules](#rules), checked one by one *after* its Network Filters. **Add Rule** adds one, **Remove** removes it, **Edit** opens the [Edit Rule](#edit-rule-dialog) dialog; **Move Up** / **Move Down** set the order. The first rule that decides wins. |
+| **Terminating Rule:** | If neither a filter nor a rule decided, apply **Allow**, **Block**, **Ask** or **Drop** (optionally with **Alert**) anyway. Without it, the connection goes on to the Global Rules after App Rules. |
 
 #### More tab
 
@@ -653,7 +662,7 @@ Each program joins Groups in **Edit Program ▸ General ▸ Groups**; a program 
 |---|---|
 | **Enabled** | Turns the Group on or off. You can also use the tray menu or a hotkey. |
 | **Exclusive** | Programs with exclusive Groups are enabled only while one of *those* Groups is active. |
-| **Rule:** | Applied to the Group's programs before their own Rule, while the Group is active. |
+| **Rule:** | Applied to the Group's programs before the program's Network Filters and Rules, while the Group is active. |
 | **Time Period:** | The Group is active only during this period. |
 
 How Groups work:
@@ -758,7 +767,7 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 
 | Type | Applied to |
 |---|---|
-| **Application Rules** | Programs and Groups that select the rule; each can select one. |
+| **Application Rules** | Programs and Groups that select the rule: a Group selects one, a Program several. |
 | **Global Rules, applied before App Rules** | All connections, at step 6 of [How Fort decides](#how-fort-decides). |
 | **Global Rules, applied after App Rules** | Connections that are still undecided, at step 15. |
 | **Preset Rules** | Building blocks that you add to other rules. |
@@ -776,7 +785,7 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 | | **Zones** / **Inline Zones** | See [Zones](#where-zones-are-used). |
 | | **Add Filter** | Appends a line built by the [filter dialog](#filter-dialog) to the rule text. |
 | | Rule text | The condition. See [Rule syntax](#rule-syntax). |
-| | **Terminating Rule:** | If nothing matched, apply **Allow**, **Block**, **Ask** or **Drop** (optionally with **Alert**) anyway. The rule then always decides, so the later rules and the program's Network Filters are not checked. |
+| | **Terminating Rule:** | If nothing matched, apply **Allow**, **Block**, **Ask** or **Drop** (optionally with **Alert**) anyway. The rule then always decides, so the later rules are not checked: a Group's Rule leaves the program's Network Filters and Rules unused. |
 | | **Time Period:** | The rule is active only during this [Time Period](#time-periods); otherwise it is skipped. In the Rules window, a clock icon marks it; hover it for the period's name. |
 | **Presets** | Preset rules | Sub-rules, tried in the listed order. Use **Add Preset Rule**, **Move Up** and **Move Down**. |
 | **More** | **Collect allowed connections** / **Collect blocked connections** | On by default. Untick to stop logging what this rule decides (see the note below). |
@@ -1223,6 +1232,7 @@ The windows' commands (`home`, `window`, `graph`) need the tray process too: the
 | `prog get <path>` | Prints the program's fields and its `id`. |
 | `prog set <path> <key>=<value>...` | Changes the program's fields. The program must be in the list: `prog allow`, `block` or `ask` adds it. |
 | `prog get-filters\|set-filters <path> <file>` | Saves the program's Network Filters to a file, or replaces them by the file's text. An empty file clears them. |
+| `prog get-rules\|set-rules <path> <file>` | Saves the names of the program's [Rules](#rules-tab) to a file, one per line, or replaces them by the file's ones: App or Preset Rules, without repeats, at most 32. An empty file clears them. |
 | `rule on\|off\|report <rule-name>` | Enables or disables a Rule, by its exact name (case-sensitive). |
 | `rule get <rule-name>` | Prints the Rule's fields, without its text, and its `id`. |
 | `rule add <rule-name> <file> [<key>=<value>...]` | Adds a Rule with the file's text. The file may be empty. |
@@ -1261,7 +1271,7 @@ A relative `<file>` is resolved against the command's current folder. Give `back
 | Command | Keys |
 |---|---|
 | `conf` | `filterEnabled`, `filterLocals`, `filterLocalNet`, `blockTraffic`, `blockLanTraffic`, `blockInetTraffic`, `allowAllNew`, `askToConnect`, `askToConnectSeconds`, `appBlockAll`, `appAllowAll`, `groupBlocked`, `speedLimiterEnabled`, `logStat`, `logStatNoFilter`, `logStatReinjected`, `logApp`, `logAllowedConn`, `logBlockedConn`, `logAlertedConn`, `bootFilter`, `stealthMode`, `traceEvents`, `activePeriodEnabled`, `activePeriodId` |
-| `prog` | `action=allow\|block\|kill\|ask`, `rule=<rule-name>` (empty removes it), `groups`, `inLimit=<id>`, `outLimit=<id>`, `inLimitEnabled`, `outLimitEnabled`, `applyParent`, `applyChild`, `applySpecChild`, `killChild`, `blockInbound`, `blockOutbound`, `lanOnly`, `parked`, `logStat`, `logAllowedConn`, `logBlockedConn`, `acceptZones`, `rejectZones` |
+| `prog` | `action=allow\|block\|kill\|ask`, `groups`, `inLimit=<id>`, `outLimit=<id>`, `inLimitEnabled`, `outLimitEnabled`, `applyParent`, `applyChild`, `applySpecChild`, `killChild`, `blockInbound`, `blockOutbound`, `lanOnly`, `parked`, `logStat`, `logAllowedConn`, `logBlockedConn`, `acceptZones`, `rejectZones` |
 | `rule` | `name`, `notes`, `type=app\|global-before\|global-after\|preset`, `enabled`, `trayMenu`, `action=allow\|block\|ask`, `exclusive`, `inlineZones`, `terminate`, `terminateAction=allow\|block\|ask\|drop`, `terminateAlert`, `logAllowedConn`, `logBlockedConn`, `period=<id>`, `periodEnabled`, `acceptZones`, `rejectZones` |
 | `group` | `name`, `notes`, `enabled`, `exclusive`, `period=<id>`, `periodEnabled`, `rule=<rule-name>` (empty removes it) |
 | `simulate` | `port` (443), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `profile=public\|private\|domain` (public) |
@@ -1279,7 +1289,7 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 |:-:|---|
 | 0 | Success. |
 | 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71. |
-| 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `pending`: no paused connection with that ID. |
+| 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`, `get-rules`, `set-rules`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `pending`: no paused connection with that ID. |
 | 2 | Any other failure, e.g. `prog del` for a program that is not in the list, an invalid rule text for `rule set-text`, or `rule add` of an existing name. |
 
 ### Other switches
