@@ -1,3 +1,7 @@
+### Glossary
+- Translate the terms as the [Glossary](Glossary) and the language's page give them, e.g. [Glossary-ru](Glossary-ru)
+- To change a term, change it on the language's page and in all its strings of the `.ts` file in the same pull request
+
 ### Pull Request
 - Edit the language's `.ts` file in the `<PATH-TO>\fort\src\ui\i18n\` folder, e.g. in Qt Linguist (below)
 - Send a pull request to the [repository](https://github.com/tnodir/fort)
