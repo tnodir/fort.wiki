@@ -1,0 +1,122 @@
+# Glossary: German
+
+The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_de.ts`: see there the terms' meaning and the rules. A note names the `.ts` strings to be brought in line with the glossary.
+
+## Style
+
+- Commands and buttons: the infinitive at the end, e.g. «Pfad kopieren» (*Copy Path*).
+- Sentence case: only the first word and the nouns are capitalized.
+- Address the user as «Sie».
+- Quotes: "…".
+
+## Filtering
+
+| Term | Translation | Note |
+|---|---|---|
+| Filter Enabled | Filter aktiviert |  |
+| Filter Mode | Filter-Modus |  |
+| Auto-Learn | Automatisches Lernen | The Auto-Learn duration's hint quotes it instead of "Nach Verbindung fragen". |
+| Ask to Connect | Nach Verbindung fragen |  |
+| Block, if not allowed | Blockieren, falls nicht erlaubt |  |
+| Allow, if not blocked | Zulassen, falls nicht blockiert |  |
+| Ignore, if not blocked or allowed | Ignorieren, wenn nicht blockiert oder zugelassen |  |
+| Block Traffic | Datenverkehr blockieren |  |
+| No Block | Keine Blockierung |  |
+| Block All Traffic (incl. Localhost) | Gesamten Datenverkehr blockieren (inkl. Localhost) |  |
+| Block Internet Traffic | Internetdatenverkehr blockieren |  |
+| Block LAN Traffic | LAN-Verkehr blockieren |  |
+
+## Actions and alerts
+
+| Term | Translation | Note |
+|---|---|---|
+| Allow | Zulassen | «zulassen» also in the sentences, not «erlauben». |
+| Block | Blockieren |  |
+| Ask | Fragen |  |
+| Drop | Verwerfen |  |
+| Kill Process | Prozess beenden |  |
+| Alert | Alarm | Not «Warnung». |
+| Alerts | Alarme | As **Alert**; also in *Clear Alerts*. The `.ts` also has: «Warnungen» (ProgramsWindow). |
+| Alert Program | Alarmprogramm |  |
+| Alerted only | Nur gewarnt |  |
+| Snooze Alerts | Alarm schlummern |  |
+| Paused Connections | Angehaltene Verbindungen |  |
+| Allow once | Einmal zulassen |  |
+| Block once | Einmal blockieren |  |
+| Allow Process | Prozess zulassen |  |
+| Allowed | Zugelassen | Not «Erlaubt», used in *Allowed Zones:* and the connections' hints. |
+| Blocked | Blockiert | Not «Gesperrt», used in *Blocked Zones:*. |
+| Inherited | Vererbt | *Inherited from:* is «Geerbt von:». |
+
+## Programs
+
+| Term | Translation | Note |
+|---|---|---|
+| Program | Programm |  |
+| Programs | Programme |  |
+| Wildcard Paths | Platzhalter-Pfade |  |
+| Network Filters | Netzwerkfilter |  |
+| Parked | Geparkt |  |
+| Purge Obsolete | Veraltete löschen |  |
+
+## Groups, Zones, Rules
+
+| Term | Translation | Note |
+|---|---|---|
+| Group | Gruppe |  |
+| Groups | Gruppen |  |
+| Exclusive | Exklusiv |  |
+| Zone | Zone |  |
+| Zones | Zonen |  |
+| Inline Zones | Inline-Zonen |  |
+| Rule | Regel |  |
+| Rules | Regeln |  |
+| Application Rules | Anwendungsregeln |  |
+| Preset Rules | Voreingestellte Regeln |  |
+| Global Rules, applied before App Rules | Globale Regeln, angewendet vor App-Regeln |  |
+| Global Rules, applied after App Rules | Globale Regeln, angewendet nach App-Regeln |  |
+| Terminating Rule | Terminierungsregel |  |
+| Speed Limit | Geschwindigkeitsbegrenzung |  |
+| Speed Limits | Geschwindigkeitsbegrenzungen |  |
+| Time Period | Zeitraum |  |
+| Time Periods | Zeiträume |  |
+| Intervals | Intervalle |  |
+
+## Connections and addresses
+
+| Term | Translation | Note |
+|---|---|---|
+| Connections | Verbindungen |  |
+| Inbound | Eingehend |  |
+| Outbound | Ausgehend |  |
+| Local IP | Lokale IP |  |
+| Remote IP | Entfernte IP |  |
+| LAN | LAN |  |
+| Local Area Network | Lokales Netzwerk |  |
+| Internet | Internet |  |
+| Localhost | Localhost |  |
+| IP Addresses | IP-Adressen |  |
+| Network Profile | Netzwerkprofil |  |
+| Filter Simulator | Filtersimulator |  |
+
+## Traffic
+
+| Term | Translation | Note |
+|---|---|---|
+| Traffic | Datenverkehr |  |
+| Statistics | Statistiken |  |
+| Traffic Graph | Datenverkehrsdiagramm |  |
+| Quota Alert | Kontingentalarm |  |
+
+## Application
+
+| Term | Translation | Note |
+|---|---|---|
+| My Fort | Mein Fort |  |
+| Options | Optionen | Not «Einstellungen». |
+| Services | Dienste |  |
+| Make Trackable | Verfolgbar machen |  |
+| Tray Menu | Tray-Menü |  |
+| Self Protection | Selbstschutz |  |
+| Schedule | Zeitplan |  |
+| Driver | Treiber |  |

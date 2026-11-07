@@ -1,0 +1,122 @@
+# Glossary: French
+
+The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fr.ts`: see there the terms' meaning and the rules. A note names the `.ts` strings to be brought in line with the glossary.
+
+## Style
+
+- Commands and buttons: the infinitive, e.g. «Vérifier les mises à jour» (*Check for update*).
+- Sentence case: only the first word and proper names are capitalized (some strings, e.g. «Éditer Programme», don't follow it yet).
+- Address the user as «vous».
+- Quotes: "…".
+
+## Filtering
+
+| Term | Translation | Note |
+|---|---|---|
+| Filter Enabled | Filtre activé |  |
+| Filter Mode | Mode de filtrage |  |
+| Auto-Learn | Auto-apprentissage |  |
+| Ask to Connect | Demander à se connecter | The connections' reasons quote «demandes de connexion». The `.ts` also has: «Demander à connecter» (FilterSimWindow). |
+| Block, if not allowed | Bloquer, si non autorisé |  |
+| Allow, if not blocked | Autoriser, si non bloqué |  |
+| Ignore, if not blocked or allowed | Ignorer si non bloqué ou autorisé |  |
+| Block Traffic | Bloquer le trafic | Not «Bloquer tout le trafic»: that is **Block All Traffic**. The `.ts` also has: «Bloquer tout le trafic» (IfacePage, OptionsPage, TrayIcon). |
+| No Block | Aucun blocage |  |
+| Block All Traffic (incl. Localhost) | Bloquer tout le trafic (y compris l'hôte local) |  |
+| Block Internet Traffic | Bloquer le trafic Internet |  |
+| Block LAN Traffic | Bloquer le trafic LAN |  |
+
+## Actions and alerts
+
+| Term | Translation | Note |
+|---|---|---|
+| Allow | Autoriser |  |
+| Block | Bloquer |  |
+| Ask | Demander |  |
+| Drop | Abandonner | As in the Speed Limits' hints; not «Lâcher». The `.ts` also has: «Lâcher» (ActionRange). |
+| Kill Process | Tuer le processus |  |
+| Alert | Alerte |  |
+| Alerts | Alertes |  |
+| Alert Program | Programme d'alerte |  |
+| Alerted only | Alerté seulement |  |
+| Snooze Alerts | Alertes de répétition |  |
+| Paused Connections | Connexions en pause |  |
+| Allow once | Autoriser une fois |  |
+| Block once | Bloquer une fois |  |
+| Allow Process | Autoriser le processus |  |
+| Allowed | Autorisé |  |
+| Blocked | Bloqué |  |
+| Inherited | Hérité |  |
+
+## Programs
+
+| Term | Translation | Note |
+|---|---|---|
+| Program | Programme |  |
+| Programs | Programmes |  |
+| Wildcard Paths | Chemins de caractères génériques |  |
+| Network Filters | Filtres de réseau |  |
+| Parked | Parqué |  |
+| Purge Obsolete | Purge obsolète |  |
+
+## Groups, Zones, Rules
+
+| Term | Translation | Note |
+|---|---|---|
+| Group | Groupe |  |
+| Groups | Groupes |  |
+| Exclusive | Exclusif |  |
+| Zone | Zone |  |
+| Zones | Zones |  |
+| Inline Zones | Zones en ligne |  |
+| Rule | Règle |  |
+| Rules | Règles |  |
+| Application Rules | Règles d'application |  |
+| Preset Rules | Règles prédéfinies |  |
+| Global Rules, applied before App Rules | Règles globales, appliquées avant les règles d'application |  |
+| Global Rules, applied after App Rules | Règles globales, appliquées après les règles d'application |  |
+| Terminating Rule | Règle de terminaison |  |
+| Speed Limit | Limite de vitesse |  |
+| Speed Limits | Limites de vitesse | The `.ts` also has: «Limitations de vitesse» (AppListModel). |
+| Time Period | Plage horaire | Not «Période de temps». |
+| Time Periods | Plages horaires | The `.ts` also has: «Périodes de temps» (TimePeriodSelector, TrayIcon); «Plages horaire» (TimePeriodsWindow). |
+| Intervals | Intervalles |  |
+
+## Connections and addresses
+
+| Term | Translation | Note |
+|---|---|---|
+| Connections | Connexions |  |
+| Inbound | Entrant |  |
+| Outbound | Sortant |  |
+| Local IP | IP locale | *Invalid local IP address* says «distante» (remote) by mistake. |
+| Remote IP | IP distante |  |
+| LAN | LAN |  |
+| Local Area Network | Réseau local |  |
+| Internet | Internet |  |
+| Localhost | Hôte local |  |
+| IP Addresses | Adresses IP |  |
+| Network Profile | Profil réseau |  |
+| Filter Simulator | Simulateur de filtre |  |
+
+## Traffic
+
+| Term | Translation | Note |
+|---|---|---|
+| Traffic | Trafic |  |
+| Statistics | Statistiques |  |
+| Traffic Graph | Graphique du trafic |  |
+| Quota Alert | Alerte de quota |  |
+
+## Application
+
+| Term | Translation | Note |
+|---|---|---|
+| My Fort | Mon Fort |  |
+| Options | Options |  |
+| Services | Services |  |
+| Make Trackable | Rendre traçable |  |
+| Tray Menu | Menu de la zone de notification | Windows' name of the tray: «zone de notification». The `.ts` also has: «Menu de la barre d'état» (RuleEditDialog). |
+| Self Protection | Auto-protection |  |
+| Schedule | Horaire |  |
+| Driver | Pilote | *Trace Driver Events* is left untranslated. |

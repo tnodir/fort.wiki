@@ -1,0 +1,122 @@
+# Glossary: Russian
+
+The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`: see there the terms' meaning and the rules. A note names the `.ts` strings to be brought in line with the glossary.
+
+## Style
+
+- Commands and buttons: the infinitive, e.g. «Копировать путь» (*Copy Path*); dialog titles: a noun, e.g. «Редактирование программы» (*Edit Program*).
+- Sentence case: only the first word and proper names are capitalized. Fort's entities in the middle of a sentence are capitalized where the source capitalizes them: «Правило», «Зона», «Группа», «Период времени» (not «программа»: the source writes *program* in lowercase).
+- Address the user as «вы», lowercase.
+- Quotes: "…". «ё» is written: «Удалённый», «включён».
+
+## Filtering
+
+| Term | Translation | Note |
+|---|---|---|
+| Filter Enabled | Фильтр включён |  |
+| Filter Mode | Режим фильтра |  |
+| Auto-Learn | Автообучение |  |
+| Ask to Connect | Запрос на соединение |  |
+| Block, if not allowed | Блокировать, если не разрешено |  |
+| Allow, if not blocked | Разрешить, если не заблокировано |  |
+| Ignore, if not blocked or allowed | Игнорировать, если не заблокировано и не разрешено |  |
+| Block Traffic | Блокировка трафика |  |
+| No Block | Не блокировать |  |
+| Block All Traffic (incl. Localhost) | Блокировать весь трафик (включая локальный хост) |  |
+| Block Internet Traffic | Блокировать интернет-трафик |  |
+| Block LAN Traffic | Блокировать LAN-трафик |  |
+
+## Actions and alerts
+
+| Term | Translation | Note |
+|---|---|---|
+| Allow | Разрешить |  |
+| Block | Блокировать |  |
+| Ask | Спрашивать |  |
+| Drop | Отбросить |  |
+| Kill Process | Завершить процесс |  |
+| Alert | Оповещение |  |
+| Alerts | Оповещения |  |
+| Alert Program | Оповещение Программы |  |
+| Alerted only | Только оповещения |  |
+| Snooze Alerts | Отложить оповещения |  |
+| Paused Connections | Приостановленные соединения |  |
+| Allow once | Разрешить однократно |  |
+| Block once | Блокировать однократно |  |
+| Allow Process | Разрешить процесс |  |
+| Allowed | Разрешено |  |
+| Blocked | Заблокировано | Not «Запрещено», used in *Blocked Zones:*. |
+| Inherited | Унаследовано |  |
+
+## Programs
+
+| Term | Translation | Note |
+|---|---|---|
+| Program | Программа |  |
+| Programs | Программы |  |
+| Wildcard Paths | Маски путей |  |
+| Network Filters | Сетевые фильтры |  |
+| Parked | Припаркован |  |
+| Purge Obsolete | Очистить устаревшее | The task *Purge Obsolete Programs* is «Удалить устаревшие программы». |
+
+## Groups, Zones, Rules
+
+| Term | Translation | Note |
+|---|---|---|
+| Group | Группа |  |
+| Groups | Группы |  |
+| Exclusive | Эксклюзивная | Agrees with «Группа». |
+| Zone | Зона |  |
+| Zones | Зоны |  |
+| Inline Zones | Встроить зоны |  |
+| Rule | Правило |  |
+| Rules | Правила |  |
+| Application Rules | Правила приложений |  |
+| Preset Rules | Шаблонные правила |  |
+| Global Rules, applied before App Rules | Глобальные правила, применяемые до правил приложений |  |
+| Global Rules, applied after App Rules | Глобальные правила, применяемые после правил приложений |  |
+| Terminating Rule | Завершающее правило |  |
+| Speed Limit | Ограничение скорости |  |
+| Speed Limits | Ограничения скорости |  |
+| Time Period | Период времени |  |
+| Time Periods | Периоды времени |  |
+| Intervals | Интервалы |  |
+
+## Connections and addresses
+
+| Term | Translation | Note |
+|---|---|---|
+| Connections | Соединения |  |
+| Inbound | Входящие |  |
+| Outbound | Исходящие |  |
+| Local IP | Локальный IP | Abbreviated in the column's header. The `.ts` also has: «Локал. IP» (ConnListModel). |
+| Remote IP | Удалённый IP | Abbreviated in the column's header. The `.ts` also has: «Удал. IP» (ConnListModel). |
+| LAN | Локальная сеть | «LAN-трафик» in *Block LAN Traffic*. |
+| Local Area Network | Локальная сеть |  |
+| Internet | Интернет |  |
+| Localhost | Локальный хост |  |
+| IP Addresses | IP-адреса |  |
+| Network Profile | Сетевой профиль |  |
+| Filter Simulator | Симулятор фильтра |  |
+
+## Traffic
+
+| Term | Translation | Note |
+|---|---|---|
+| Traffic | Трафик |  |
+| Statistics | Статистика |  |
+| Traffic Graph | График трафика |  |
+| Quota Alert | Предупреждение о квоте трафика |  |
+
+## Application
+
+| Term | Translation | Note |
+|---|---|---|
+| My Fort | Мой Форт |  |
+| Options | Опции |  |
+| Services | Службы |  |
+| Make Trackable | Сделать отслеживаемой |  |
+| Tray Menu | Меню трея | As in the other strings. The `.ts` also has: «Меню в трее» (RuleEditDialog). |
+| Self Protection | Самозащита |  |
+| Schedule | Расписание |  |
+| Driver | Драйвер |  |

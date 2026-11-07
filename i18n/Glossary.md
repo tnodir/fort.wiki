@@ -1,0 +1,145 @@
+# Glossary
+
+The English terms of Fort Firewall's user interface and their meaning, for the translators. The pages of the languages below give the terms' translations and the languages' style. See [Translation](Translation) for editing the `.ts` files.
+
+## Rules
+
+- Use the glossary's translation of a term everywhere: in the labels, buttons, hints and messages, inflected as the language needs.
+- Don't change a glossary's term silently: change it on the language's page and in all the strings of its `.ts` file together, in one pull request.
+- A term quoted in a string, e.g. *Blocked by "Ask to Connect"*, is quoted by the same translation as its label, so the user finds the label.
+- Fort's entities (Group, Zone, Rule, Speed Limit, Time Period…) are capitalized in the middle of a sentence where the source capitalizes them, unless the language's rules forbid it.
+- Keep the placeholders (`%1`, `%2`), the HTML tags, a label's trailing colon and the end punctuation of the source.
+- Not translated: the product's name Fort Firewall, the protocols (TCP, UDP, ICMP), the downloaded Zones' names (WindowsSpyBlocker, FireHOL Level-1, TAS-IX), the command line's options.
+
+## Languages
+
+| Language | Glossary | Strings |
+|---|---|---|
+| Arabic | [Glossary-ar](Glossary-ar) | `src/ui/i18n/i18n_ar.ts` |
+| German | [Glossary-de](Glossary-de) | `src/ui/i18n/i18n_de.ts` |
+| Spanish | [Glossary-es](Glossary-es) | `src/ui/i18n/i18n_es.ts` |
+| Persian | [Glossary-fa](Glossary-fa) | `src/ui/i18n/i18n_fa.ts` |
+| French | [Glossary-fr](Glossary-fr) | `src/ui/i18n/i18n_fr.ts` |
+| Italian | [Glossary-it](Glossary-it) | `src/ui/i18n/i18n_it.ts` |
+| Japanese | [Glossary-ja](Glossary-ja) | `src/ui/i18n/i18n_ja.ts` |
+| Korean | [Glossary-ko](Glossary-ko) | `src/ui/i18n/i18n_ko.ts` |
+| Polish | [Glossary-pl](Glossary-pl) | `src/ui/i18n/i18n_pl.ts` |
+| Portuguese (Brazil) | [Glossary-pt_BR](Glossary-pt_BR) | `src/ui/i18n/i18n_pt_BR.ts` |
+| Romanian | [Glossary-ro](Glossary-ro) | `src/ui/i18n/i18n_ro.ts` |
+| Russian | [Glossary-ru](Glossary-ru) | `src/ui/i18n/i18n_ru.ts` |
+| Slovenian | [Glossary-sl](Glossary-sl) | `src/ui/i18n/i18n_sl.ts` |
+| Turkish | [Glossary-tr](Glossary-tr) | `src/ui/i18n/i18n_tr.ts` |
+| Vietnamese | [Glossary-vi](Glossary-vi) | `src/ui/i18n/i18n_vi.ts` |
+| Chinese (Simplified) | [Glossary-zh_CN](Glossary-zh_CN) | `src/ui/i18n/i18n_zh_CN.ts` |
+
+## Filtering
+
+| Term | Meaning |
+|---|---|
+| [Filter Enabled](Fort-Firewall-User-Guide#how-fort-decides) | The main switch of the filtering: when off, all connections are allowed. |
+| [Filter Mode](Fort-Firewall-User-Guide#filter-modes) | How the connections of the programs not yet in the Programs list are decided. |
+| [Auto-Learn](Fort-Firewall-User-Guide#filter-modes) | Filter Mode: unknown programs are allowed and added to the list with an alert mark. |
+| [Ask to Connect](Fort-Firewall-User-Guide#ask-to-connect) | Filter Mode, also the feature behind the Ask action: a connection is paused till the user allows or blocks it. Quoted in the connections' reasons, e.g. *Blocked by "Ask to Connect"*. |
+| [Block, if not allowed](Fort-Firewall-User-Guide#filter-modes) | Filter Mode: unknown programs are blocked. |
+| [Allow, if not blocked](Fort-Firewall-User-Guide#filter-modes) | Filter Mode: unknown programs are allowed. |
+| [Ignore, if not blocked or allowed](Fort-Firewall-User-Guide#filter-modes) | Filter Mode: unknown programs are left to other firewalls. |
+| [Block Traffic](Fort-Firewall-User-Guide#how-fort-decides) | The tray menu and option blocking the traffic of all programs, before any other check. |
+| [No Block](Fort-Firewall-User-Guide#how-fort-decides) | Block Traffic mode: nothing is blocked by it. |
+| [Block All Traffic (incl. Localhost)](Fort-Firewall-User-Guide#how-fort-decides) | Block Traffic mode. |
+| [Block Internet Traffic](Fort-Firewall-User-Guide#how-fort-decides) | Block Traffic mode; also a program's **Block: Internet** in the Programs list. |
+| [Block LAN Traffic](Fort-Firewall-User-Guide#how-fort-decides) | Block Traffic mode. |
+
+## Actions and alerts
+
+| Term | Meaning |
+|---|---|
+| [Allow](Fort-Firewall-User-Guide#programs) | Action of a program, a Rule or a filter. A button: a verb. |
+| [Block](Fort-Firewall-User-Guide#programs) | Action, as **Allow**. |
+| [Ask](Fort-Firewall-User-Guide#ask-to-connect) | Action: the connection is paused till the user's decision (Ask to Connect). |
+| [Drop](Fort-Firewall-User-Guide#filter-dialog) | Action: the connection is blocked silently, without a response. |
+| [Kill Process](Fort-Firewall-User-Guide#programs) | Program's action: the program is stopped from starting. |
+| [Alert](Fort-Firewall-User-Guide#alerts) | A mark of a program waiting for the user's decision; also a filter's option marking its program. |
+| [Alerts](Fort-Firewall-User-Guide#alerts) | The alerted programs (the Programs window's filter). |
+| [Alert Program](Fort-Firewall-User-Guide#alerts) | The window asking about the alerted program: the Edit Program dialog's variant. |
+| [Alerted only](Fort-Firewall-User-Guide#statistics-tab) | Collect only the connections of the alerted programs. |
+| [Snooze Alerts](Fort-Firewall-User-Guide#alerts) | Don't open the Alert Program window by itself for a while. |
+| [Paused Connections](Fort-Firewall-User-Guide#ask-to-connect) | The connections waiting for the user's decision (Ask to Connect), and their window. |
+| [Allow once](Fort-Firewall-User-Guide#ask-to-connect) | Allow only this paused connection. |
+| [Block once](Fort-Firewall-User-Guide#ask-to-connect) | Block only this paused connection. |
+| [Allow Process](Fort-Firewall-User-Guide#ask-to-connect) | Allow the connection's process (not the program) till it exits. |
+| [Allowed](Fort-Firewall-User-Guide#connections) | A connection's state in the Connections list. |
+| [Blocked](Fort-Firewall-User-Guide#connections) | A connection's state in the Connections list. |
+| [Inherited](Fort-Firewall-User-Guide#rules-inheritance) | A connection decided by the parent process's program (Rules inheritance). |
+
+## Programs
+
+| Term | Meaning |
+|---|---|
+| [Program](Fort-Firewall-User-Guide#programs) | An entry of the Programs list: a file path or Wildcard Paths, with an action and settings. |
+| [Programs](Fort-Firewall-User-Guide#programs-window) | The Programs list and its window. |
+| [Wildcard Paths](Fort-Firewall-User-Guide#wildcard-paths) | The path patterns of a wildcard program entry ("Wildcard" alone in **Add Wildcard**, **Edit Wildcard**). |
+| [Network Filters](Fort-Firewall-User-Guide#network-filters-tab) | A program's own filters of connections, checked before its Rules (the Edit Program dialog's tab). |
+| [Parked](Fort-Firewall-User-Guide#more-tab) | A program never purged as obsolete. |
+| [Purge Obsolete](Fort-Firewall-User-Guide#programs-window) | Remove the programs whose files no longer exist. |
+
+## Groups, Zones, Rules
+
+| Term | Meaning |
+|---|---|
+| [Group](Fort-Firewall-User-Guide#groups) | A shared on/off switch of programs, optionally by a Time Period and with a Rule. |
+| [Groups](Fort-Firewall-User-Guide#groups) | Plural of **Group**; the Groups window. |
+| [Exclusive](Fort-Firewall-User-Guide#groups) | Group's flag: the programs with exclusive Groups are enabled only while one of those is active. |
+| [Zone](Fort-Firewall-User-Guide#zones) | A named list of addresses, typed in or downloaded. |
+| [Zones](Fort-Firewall-User-Guide#zones) | Plural of **Zone**; the Zones window. |
+| [Inline Zones](Fort-Firewall-User-Guide#where-zones-are-used) | Rule's flag: its Zones are checked only by the `zones` filter of its text. |
+| [Rule](Fort-Firewall-User-Guide#rules) | A named network rule: an action, Zones, a rule text and Preset Rules. |
+| [Rules](Fort-Firewall-User-Guide#rules) | Plural of **Rule**; the Rules window and a program's tab. |
+| [Application Rules](Fort-Firewall-User-Guide#rules) | The Rules selected by Programs and Groups ("App Rules" for short). |
+| [Preset Rules](Fort-Firewall-User-Guide#rules) | The Rules used as building blocks of other Rules; the default ones come with the program. |
+| [Global Rules, applied before App Rules](Fort-Firewall-User-Guide#rules) | The Rules applied to all connections before the programs' ones. |
+| [Global Rules, applied after App Rules](Fort-Firewall-User-Guide#rules) | The Rules applied to the connections still undecided. |
+| [Terminating Rule](Fort-Firewall-User-Guide#rules-tab) | The action applied when nothing else of a Rule (or a program) matched; it ends the further checks. |
+| [Speed Limit](Fort-Firewall-User-Guide#speed-limits) | A one-direction bandwidth limit of programs. |
+| [Speed Limits](Fort-Firewall-User-Guide#speed-limits) | Plural of **Speed Limit**; the window. |
+| [Time Period](Fort-Firewall-User-Guide#time-periods) | A weekly schedule: intervals of days and times when Groups, Speed Limits, Rules are active. |
+| [Time Periods](Fort-Firewall-User-Guide#time-periods) | Plural of **Time Period**; the window. |
+| [Intervals](Fort-Firewall-User-Guide#time-periods) | The parts of a Time Period. |
+
+## Connections and addresses
+
+| Term | Meaning |
+|---|---|
+| [Connections](Fort-Firewall-User-Guide#connections) | The logged connections and their window. |
+| [Inbound](Fort-Firewall-User-Guide#filter-dialog) | A connection's direction ("In" for short). |
+| [Outbound](Fort-Firewall-User-Guide#filter-dialog) | A connection's direction ("Out" for short). |
+| [Local IP](Fort-Firewall-User-Guide#filter-dialog) | The address of this computer in a connection. |
+| [Remote IP](Fort-Firewall-User-Guide#filter-dialog) | The other side's address in a connection. |
+| [LAN](Fort-Firewall-User-Guide#filter-dialog) | The local network's addresses, short form. |
+| [Local Area Network](Fort-Firewall-User-Guide#ip-addresses-tab) | The LAN addresses' list in **Options ▸ IP Addresses**. |
+| [Internet](Fort-Firewall-User-Guide#ip-addresses-tab) | The addresses not in the LAN. |
+| [Localhost](Fort-Firewall-User-Guide#filter-dialog) | This computer's loopback addresses. |
+| [IP Addresses](Fort-Firewall-User-Guide#ip-addresses-tab) | The Options' tab of the LAN and Internet addresses. |
+| [Network Profile](Fort-Firewall-User-Guide#filter-simulator) | The Windows network's profile: Public, Private, Domain. |
+| [Filter Simulator](Fort-Firewall-User-Guide#filter-simulator) | The window showing how Fort would decide a described connection. |
+
+## Traffic
+
+| Term | Meaning |
+|---|---|
+| [Traffic](Fort-Firewall-User-Guide#traffic) | The bytes sent and received; the Traffic window. |
+| [Statistics](Fort-Firewall-User-Guide#statistics-tab) | The collected traffic and connections; the Options' tab. |
+| [Traffic Graph](Fort-Firewall-User-Guide#traffic-graph) | The small window drawing the current speed. |
+| [Quota Alert](Fort-Firewall-User-Guide#statistics-tab) | The message on exceeding the day's or month's traffic quota. |
+
+## Application
+
+| Term | Meaning |
+|---|---|
+| [My Fort](Fort-Firewall-User-Guide#my-fort-window) | The main window: the Driver, the Windows Service, the integration. |
+| [Options](Fort-Firewall-User-Guide#options-reference) | The Options window and its first tab (not a filter's **Options:**). |
+| [Services](Fort-Firewall-User-Guide#windows-services) | The Windows services' window. |
+| [Make Trackable](Fort-Firewall-User-Guide#windows-services) | Run a Windows service in its own process, so Fort sees it as a program. |
+| [Tray Menu](Fort-Firewall-User-Guide#tray-menu) | The menu of the tray icon. |
+| [Self Protection](Fort-Firewall-User-Guide#self-protection-options) | The options protecting Fort from being stopped. |
+| [Schedule](Fort-Firewall-User-Guide#schedule-tab) | The Options' tab of the scheduled tasks (a program's **Schedule** is a verb: run its action later). |
+| [Driver](Fort-Firewall-User-Guide#my-fort-window) | Fort's kernel driver. |
