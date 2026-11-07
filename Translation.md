@@ -1,7 +1,6 @@
-### Crowdin
-- Ask to add a new language in the [Fort Firewall's Crowdin project](https://crowdin.com/project/fort-firewall)
-- Translate the strings for selected language
-- Download as `.ts` file into `<PATH-TO>\fort\src\ui\i18n\` folder
+### Pull Request
+- Edit the language's `.ts` file in the `<PATH-TO>\fort\src\ui\i18n\` folder, e.g. in Qt Linguist (below)
+- Send a pull request to the [repository](https://github.com/tnodir/fort)
 
 ### Qt Linguist
 - Open the `.ts` file in [Qt Linguist](https://github.com/thurask/Qt-Linguist/releases/latest)
