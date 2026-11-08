@@ -1223,6 +1223,8 @@ The windows' commands (`home`, `window`, `graph`) need the tray process too: the
 | `conf update-driver` | Resends the configuration to the driver. |
 | `backup export\|import <folder>` | Configuration, settings and statistics. |
 | `zone update` | Runs the Zones Downloader. |
+| `zone add <zone-name> <file> [<key>=<value>...]` | Adds a Zone with the file's text and prints its number. The file may be empty, e.g. for a downloaded list. |
+| `zone del <zone-id>` | Removes the Zone. |
 
 ### Programs, Rules, Groups and addresses
 
@@ -1274,6 +1276,7 @@ A relative `<file>` is resolved against the command's current folder. Give `back
 | `prog` | `action=allow\|block\|kill\|ask`, `groups`, `inLimit=<id>`, `outLimit=<id>`, `inLimitEnabled`, `outLimitEnabled`, `applyParent`, `applyChild`, `applySpecChild`, `killChild`, `blockInbound`, `blockOutbound`, `lanOnly`, `parked`, `logStat`, `logAllowedConn`, `logBlockedConn`, `acceptZones`, `rejectZones` |
 | `rule` | `name`, `notes`, `type=app\|global-before\|global-after\|preset`, `enabled`, `trayMenu`, `action=allow\|block\|ask`, `exclusive`, `inlineZones`, `terminate`, `terminateAction=allow\|block\|ask\|drop`, `terminateAlert`, `logAllowedConn`, `logBlockedConn`, `period=<id>`, `periodEnabled`, `acceptZones`, `rejectZones` |
 | `group` | `name`, `notes`, `enabled`, `exclusive`, `period=<id>`, `periodEnabled`, `rule=<rule-name>` (empty removes it) |
+| `zone` | `source=text\|file\|host_text\|host_file\|winspyblock\|firehol_level1\|tasix` (text), `enabled` (1), `customUrl` (0), `url`, `formData` |
 | `simulate` | `port` (443), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `profile=public\|private\|domain` (public) |
 
 ### Output
@@ -1289,7 +1292,7 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 |:-:|---|
 | 0 | Success. |
 | 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71. |
-| 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`, `get-rules`, `set-rules`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `pending`: no paused connection with that ID. |
+| 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`, `get-rules`, `set-rules`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `zone del`: no Zone with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `pending`: no paused connection with that ID. |
 | 2 | Any other failure, e.g. `prog del` for a program that is not in the list, an invalid rule text for `rule set-text`, or `rule add` of an existing name. |
 
 ### Other switches
