@@ -10,6 +10,30 @@
 
 Qt 6 can be built [from sources](https://doc.qt.io/qt-6/windows-building.html) by `<PATH-TO>\fort\deploy\qt-build.bat` script.
 
+#### Qt 6.1 for Windows 7
+The Windows 7 build (`build-win7`, x86) needs a static Qt 6.1, which still runs on Windows 7. Only its `qtbase` module is needed.
+
+Requirements:
+- the EWDK with WDK 10.0.20348 (VS 2019 tools), see "Driver with EWDK" below
+- CMake 3.20 (e.g. 3.20.6) with `ninja.exe` in its `bin` folder: Qt 6.1 needs CMake 3.16+, but not CMake 4
+- Perl
+
+Sources:
+- clone the qtbase: `git clone --branch 6.1 https://code.qt.io/qt/qtbase.git`
+- check out its commit `cb4026f636187b1378d39e46a90edf3fb9a7d785` (version 6.1.3)
+- in its `src\CMakeLists.txt` comment out the `add_subdirectory(printsupport)` line
+- the `tests` and `examples` folders aren't needed: they may be deleted; keep the `coin` folder: the install copies its `coin\instructions\qmake\ensure_pro_file.cmake`
+
+Build:
+- Edit `<PATH-TO>\fort\scripts\make\config.bat` to correct the paths: `EWDK_OLD`, `CMAKE_WIN7_HOME`, `PERL_HOME` and `QT_STATIC_WIN7` (the `static` folder of the Qt's build folder below)
+- Open a new Command Prompt and run `call <PATH-TO>\fort\scripts\make\qt\qt-env-win7.bat` to set up its environment (x86)
+- Create the Qt's build folder (e.g. `qt-fort-win7`) and change working directory to it
+- Run `<PATH-TO>\qtbase\configure` with the options of `<PATH-TO>\fort\deploy\qt-build-win7.bat` and `-prefix "<PATH-TO>\qt-fort-win7\static"`
+- Run `cmake --build . --parallel && cmake --install .`
+- The `<PATH-TO>\qt-fort-win7\static` will be created!
+
+Run the `qtbase\configure`, not the top-level `configure` of the `qt5` repository: the latter reads all the submodules, even skipped ones. To configure again with other sources' folder, delete the `CMakeCache.txt` and `CMakeFiles` of the build folder first.
+
 ### GoogleTest (for unit tests)
 - clone the `https://github.com/google/googletest` somewhere
 - add [Environment variable](https://thegeekpage.com/environment-variables-in-windows-11/) "GOOGLETEST_DIR" (upper case!) with value of cloned path (i.e. it should contain `googlemock` & `googletest` folders)
