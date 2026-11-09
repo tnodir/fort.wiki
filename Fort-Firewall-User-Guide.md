@@ -1086,6 +1086,23 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 
 *TODO: The screenshot is outdated: it lacks **Allow Addresses**.*
 
+### DNS tab
+
+| Section | Option | Default | Notes |
+|---|---|---|---|
+| **DNS Forwarder** | **Filter DNS** | Off | Resolves only the host names of the enabled Hosts [Zones](#zones) and of the `host()` filters; other names are not found. |
+| | **Upstream DNS servers:** | empty | Comma-separated, e.g. `1.1.1.1, 9.9.9.9`. Empty uses the network adapters' DNS servers. |
+| **DNS Client** | **Collect the DNS Client's answers** | Off | While **Filter DNS** is off, adds the addresses of the Hosts Zones' names resolved by Windows to the Zones. |
+
+> [!NOTE]
+> - Both options work only with the Service.
+> - With **Filter DNS** on, the Service answers the system's DNS queries on `127.0.0.1`: a rule of the Name Resolution Policy Table sends them there. The rule is removed when the option is turned off.
+> - A matched name is resolved by the upstream servers. Its addresses are added to the matching Hosts Zones and `host()` filters before the program gets the answer.
+> - A program that queries a DNS server itself (e.g. a browser's secure DNS) bypasses the system's DNS client, and so the filter.
+> - **Collect the DNS Client's answers** sees an answer only after the program got it, so the program's first connection to a new address may be blocked. Names are not blocked.
+
+*TODO: Add a screenshot.*
+
 ### Statistics tab
 
 | Option | Default |
