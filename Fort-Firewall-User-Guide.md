@@ -513,6 +513,7 @@ The **Add Filter** / **Edit Filter** dialog builds one filter line; the **Text**
 | **Direction:** | **Inbound**, **Outbound**. |
 | **Protocol:** | **TCP**, **UDP**, and others in the text field, comma-separated: names or numbers, e.g. `ICMP, ICMPv6, 47, 50-51`. |
 | **Area:** | **Localhost**, **LAN** (by **Local Network Addresses** in Options), **Internet**. |
+| **Host:** | Host names, one per line, e.g. `example.com`, `*.example.com`. See `host` in [Rule syntax](#rule-syntax). |
 | **Remote IP:**, **Remote Port:**, **Local IP:**, **Local Port:** | Empty means any. **Remote IP:** takes an address, a range or a subnet per line, the others comma-separated values, e.g. ports `53, 80-8080`. |
 | **Options:** | **Log**, **No Log**, **Alert**. |
 
@@ -715,7 +716,7 @@ A Time Period is a weekly schedule used by Groups, Speed Limits, Rules and the S
 
 ## Zones
 
-A Zone is a named address list. Open it from the tray: **Options ▸ Zones**.
+A Zone is a named address list, or a list of host names. Open it from the tray: **Options ▸ Zones**.
 
 | **Source:** | Notes |
 |---|---|
@@ -724,8 +725,19 @@ A Zone is a named address list. Open it from the tray: **Options ▸ Zones**.
 | **WindowsSpyBlocker** | Downloaded list. |
 | **FireHOL Level-1** | Downloaded list of attack sources. |
 | **TAS-IX Addresses** | Downloaded list. |
+| **Hosts from Inline Text** | Host names typed into the dialog (see [Hosts Zones](#hosts-zones)). |
+| **Hosts from Local File** | Host names from a file: put the file path in **URL:**. |
 
 **Custom URL** overrides a source's **URL:** and **Form Data:**.
+
+### Hosts Zones
+
+A Hosts Zone lists host names, one per line:
+
+- `example.com` matches this name only;
+- `*.example.com` matches its subdomains of any depth, but not `example.com` itself.
+
+Names are case-insensitive. A Hosts Zone gets no addresses from the **Zones Downloader**: the Service adds the addresses of its names from the DNS answers, each for the answer's time to live. This needs **Filter DNS** or **Collect the DNS Client's answers** in the [DNS tab](#dns-tab).
 
 ### When addresses are loaded
 
@@ -818,7 +830,7 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 Unnamed values:
 
 - An unnamed value at the start of a line is `ip`.
-- An unnamed value right after `ip`, `area` or `zones` is `port`.
+- An unnamed value right after `ip`, `area`, `zones` or `host` is `port`.
 - Any other unnamed value is an error.
 
 | Filter (alias) | Matches |
@@ -832,6 +844,7 @@ Unnamed values:
 | `area` | `localhost`, `lan`, `inet` |
 | `profile` | `public`, `private`, `domain`. One value per filter. |
 | `zones` | The rule's zones: no value or `result`, `accepted`, `rejected`. Needs **Inline Zones**. |
+| `host` | Remote addresses of host names, as in [Hosts Zones](#hosts-zones): `example.com`, `*.example.com`. Matches the addresses from the DNS answers of these names; needs **Filter DNS** or **Collect the DNS Client's answers** in the [DNS tab](#dns-tab). |
 | `icmp_type`, `icmp_code` | ICMP type and code. |
 | `act` (`action`) | `allow`, `block`, `ask`, `drop` for this line. One value. |
 | `opt` (`option`) | `log`, `nolog`, `alert`. `log` overrides the rule's unticked logging checkbox. |
@@ -847,6 +860,9 @@ area(inet):udp(53):dir(out)
 
 # Inbound RDP from the LAN (needs "Filter Local Network" on)
 area(lan):proto(tcp):local_port(3389):dir(in)
+
+# HTTPS to a site and its subdomains
+host(example.com, *.example.com):443
 
 # Always block this address, whatever the rule's action
 1.2.3.4:act(block)
@@ -1090,9 +1106,9 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 
 | Section | Option | Default | Notes |
 |---|---|---|---|
-| **DNS Forwarder** | **Filter DNS** | Off | Resolves only the host names of the enabled Hosts [Zones](#zones) and of the `host()` filters; other names are not found. |
+| **DNS Forwarder** | **Filter DNS** | Off | Resolves only the host names of the enabled [Hosts Zones](#hosts-zones) and of the `host()` filters (see [Rule syntax](#rule-syntax)); other names are not found. |
 | | **Upstream DNS servers:** | empty | Comma-separated, e.g. `1.1.1.1, 9.9.9.9`. Empty uses the network adapters' DNS servers. |
-| **DNS Client** | **Collect the DNS Client's answers** | Off | While **Filter DNS** is off, adds the addresses of the Hosts Zones' names resolved by Windows to the Zones. |
+| **DNS Client** | **Collect the DNS Client's answers** | Off | While **Filter DNS** is off, adds the addresses of the names of the Hosts Zones and of the `host()` filters, resolved by Windows. |
 
 > [!NOTE]
 > - Both options work only with the Service.
