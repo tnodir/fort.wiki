@@ -289,7 +289,7 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 | 1 | Loopback and broadcast are allowed (see note 1) | **Options ▸ IP Addresses** | *not logged* |
 | 2 | **Filter Enabled** off: allow everything | Tray, **Options** | *not logged* |
 | 3 | **Block All Traffic** | Tray, **Options** | *not logged* |
-| 4 | **Block port 53 for other programs:** outbound connections to port 53 are blocked (see note 10) | **Options ▸ DNS** | **Block DNS port** |
+| 4 | **Block port 53 for other programs:** outbound connections to port 53 are blocked, **Block port 853 (DNS over TLS) for other programs:** to port 853 (see note 10) | **Options ▸ DNS** | **Block DNS port**, **Block DNS over TLS port** |
 | 5 | The other **Block Traffic** modes (see note 2) | Tray, **Options** | *not logged* |
 | 6 | LAN addresses are allowed unless **Filter Local Network** is on | **Options ▸ IP Addresses** | *not logged* |
 | 7 | Addresses in **Block Addresses** are blocked, then those in **Allow Addresses** are allowed, for every program (see note 8) | **Options ▸ IP Addresses** | **Blocked Internet address**, **Allowed Internet address** |
@@ -326,7 +326,7 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
    - The program's own **Terminating Rule** is checked last, after its Network Filters and Rules.
 8. *Allow Addresses:* an allowed address skips the later steps, but an unknown program is still added to the list. Both lists apply to LAN addresses only while **Filter Local Network** is on.
 9. *Ask:* a connection decided by the **Ask** action of the program, a Rule or a filter, or by the **Ask to Connect** mode, is paused till your decision. See [Ask to Connect](#ask-to-connect).
-10. *DNS port:* only while **Filter DNS** is on, for UDP and TCP, the LAN's servers too. Fort's Service, whose DNS Forwarder asks the upstream servers, and loopback connections, e.g. to the forwarder on `127.0.0.1`, are not blocked. See the [DNS tab](#dns-tab).
+10. *DNS ports:* only while **Filter DNS** is on, for UDP and TCP (port 853: DNS over TLS and over QUIC), the LAN's servers too. Fort's Service, whose DNS Forwarder asks the upstream servers, and loopback connections, e.g. to the forwarder on `127.0.0.1`, are not blocked. See the [DNS tab](#dns-tab).
 11. *Fort Firewall's Service:* unknown, it is added to the list as the other new programs are, but allowed and without an alert. Without the service, Fort's process is filtered as the other programs.
 
 > [!IMPORTANT]
@@ -957,6 +957,7 @@ The **Filter Simulator** shows what Fort would decide on a connection, without m
 | **Remote IP:**, **Port:** | The remote address and port. An IPv6 address may be written in `[ ]`. |
 | **Local IP:**, **Port:** | The local address and port. An empty **Local IP:** means any. |
 | **Loopback** | A connection to an address of this computer. `127.0.0.0/8` and `::1` are always loopback. |
+| **Fort Firewall's Service** | A connection of Fort's Service, e.g. its DNS Forwarder's. Without the service, it is filtered as the other programs' ones. From **Connections**, it is set for a connection with the **Fort Firewall's Service** reason. |
 | **Network Profile:** | **Public**, **Private** or **Domain**, for the rules' `profile` filter. |
 
 Click **Simulate** to see the **Result**:
@@ -1091,7 +1092,7 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 | **Local Area Network** | **Filter Local Addresses (127.0.0.0/8, 255.255.255.255)** | Off | Filters loopback and broadcast (see the note below). |
 | | **Filter Local Network** | Off | While off, LAN traffic is allowed, unlogged and not speed-limited. |
 | | **Local Network Addresses** | built-in list | Addresses treated as LAN. |
-| **Internet** | **Filter Fort Firewall's Service** | Off | While off, the connections of Fort's Service, e.g. its DNS Forwarder's, are allowed after the address lists. See step 8 of [How Fort decides](#how-fort-decides). |
+| **Internet** | **Filter Fort Firewall's Service** | Off | While off, the connections of Fort's Service, e.g. its DNS Forwarder's, are allowed after the address lists. See step 8 of [How Fort decides](#how-fort-decides). Without the service, a warning under it tells that Fort is filtered as the other programs. |
 | | **Allow Addresses** | empty | Allowed for all programs, unless in **Block Addresses**. |
 | | **Block Addresses** | empty | Blocked for all programs. |
 
@@ -1110,10 +1111,13 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 
 ### DNS tab
 
+The DNS options work only with the service: without it, a warning over them says so.
+
 | Section | Option | Default | Notes |
 |---|---|---|---|
 | **DNS Forwarder** | **Filter DNS** | Off | Resolves only the host names of the enabled [Hosts Zones](#hosts-zones) and of the `host()` filters (see [Rule syntax](#rule-syntax)); other names are not found. |
 | | **Block port 53 for other programs** | On | While **Filter DNS** is on, blocks the connections of the programs other than Fort's Service to the DNS servers' port 53 (UDP and TCP), the LAN's ones too: they can't resolve the names past the DNS Forwarder. Loopback connections, e.g. to the forwarder on `127.0.0.1`, stay allowed. **Reason** shows **Block DNS port**: see step 4 of [How Fort decides](#how-fort-decides). |
+| | **Block port 853 (DNS over TLS) for other programs** | On | Likewise, blocks the connections to the DNS over TLS and over QUIC servers' port 853 (TCP and UDP). **Reason** shows **Block DNS over TLS port**. |
 | | **Upstream DNS servers:** | empty | Comma-separated, e.g. `1.1.1.1, 9.9.9.9`. Empty uses the network adapters' DNS servers. A server that is the forwarder itself (e.g. an adapter's `127.0.0.1`) makes a loop: the Service's log has a warning, and **Test** shows **Loop**. |
 | **DNS Client** | **Collect the DNS Client's answers** | Off | While **Filter DNS** is off, adds the addresses of the names of the Hosts Zones and of the `host()` filters, resolved by Windows. |
 
@@ -1121,7 +1125,7 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 > - Both options work only with the Service.
 > - With **Filter DNS** on, the Service answers the system's DNS queries on `127.0.0.1`: a rule of the Name Resolution Policy Table sends them there. The rule is removed when the option is turned off.
 > - A matched name is resolved by the upstream servers. Its addresses are added to the matching Hosts Zones and `host()` filters before the program gets the answer.
-> - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 it is blocked by **Block port 53 for other programs**, by DNS over HTTPS or TLS (e.g. a browser's secure DNS) it is not.
+> - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 it is blocked by **Block port 53 for other programs**, by DNS over TLS by **Block port 853 (DNS over TLS) for other programs**, by DNS over HTTPS (e.g. a browser's secure DNS) it is not.
 > - **Collect the DNS Client's answers** sees an answer only after the program got it, so the program's first connection to a new address may be blocked. Names are not blocked.
 > - *Windows 7:* the DNS client ignores the Name Resolution Policy Table's rule, so with **Filter DNS** on no name of the system is resolved: set the adapters' DNS servers to `127.0.0.1` yourself, see [Filter DNS on Windows 7](#filter-dns-on-windows-7). **Collect the DNS Client's answers** doesn't work there: Windows 7's DNS client reports no answers.
 
@@ -1388,7 +1392,7 @@ A relative `<file>` is resolved against the command's current folder. Give `back
 | `rule` | `name`, `notes`, `type=app\|global-before\|global-after\|preset`, `enabled`, `trayMenu`, `action=allow\|block\|ask`, `exclusive`, `inlineZones`, `terminate`, `terminateAction=allow\|block\|ask\|drop`, `terminateAlert`, `logAllowedConn`, `logBlockedConn`, `period=<id>`, `periodEnabled`, `acceptZones`, `rejectZones` |
 | `group` | `name`, `notes`, `enabled`, `exclusive`, `period=<id>`, `periodEnabled`, `rule=<rule-name>` (empty removes it) |
 | `zone` | `source=text\|file\|host_text\|host_file\|winspyblock\|firehol_level1\|tasix` (text), `enabled` (1), `customUrl` (0), `url`, `formData` |
-| `simulate` | `port` (443), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `profile=public\|private\|domain` (public) |
+| `simulate` | `port` (443), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `service` (0), `profile=public\|private\|domain` (public) |
 
 ### Output
 

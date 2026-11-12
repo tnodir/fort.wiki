@@ -31,7 +31,7 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 3) If "Filter Enabled" is off, then _**PERMIT**_
 
 4) If "Block All Traffic" is on, then _**BLOCK**_
-5) If "Filter DNS" and "Block port 53 for other programs" are on, the connection is outbound to port 53 (UDP or TCP), not loopback, and **app** is not Fort Firewall's Service, then _**BLOCK**_
+5) If "Filter DNS" is on, the connection is outbound to port 53 with "Block port 53 for other programs" on, or to port 853 with "Block port 853 (DNS over TLS) for other programs" on (UDP or TCP), not loopback, and **app** is not Fort Firewall's Service, then _**BLOCK**_
 6) If **address** is from "Local Network Addresses":
     - If "Block LAN Traffic" or "Block Internet and LAN Traffic" is on, then _**BLOCK**_
     - If "Filter Local Network" is off, then _**PERMIT**_
