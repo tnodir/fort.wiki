@@ -31,28 +31,31 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 3) If "Filter Enabled" is off, then _**PERMIT**_
 
 4) If "Block All Traffic" is on, then _**BLOCK**_
-5) If **address** is from "Local Network Addresses":
+5) If "Filter DNS" and "Block port 53 for other programs" are on, the connection is outbound to port 53 (UDP or TCP), not loopback, and **app** is not Fort Firewall's Service, then _**BLOCK**_
+6) If **address** is from "Local Network Addresses":
     - If "Block LAN Traffic" or "Block Internet and LAN Traffic" is on, then _**BLOCK**_
     - If "Filter Local Network" is off, then _**PERMIT**_
-6) Else if "Block Internet Traffic" or "Block Internet and LAN Traffic" is on, then _**BLOCK**_
+7) Else if "Block Internet Traffic" or "Block Internet and LAN Traffic" is on, then _**BLOCK**_
 
-7) If **address** is from "Block Addresses", then _**BLOCK**_; else if it is from "Allow Addresses", then _**PERMIT**_ (an unknown **app** is still added to the Programs list)
+8) If **address** is from "Block Addresses", then _**BLOCK**_; else if it is from "Allow Addresses", then _**PERMIT**_ (an unknown **app** is still added to the Programs list)
 
-8) If Global Rule, applied **before** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_ (skipped for unknown apps in "Ignore" mode)
+9) If **app** is Fort Firewall's Service and "Filter Fort Firewall's Service" is off, then _**PERMIT**_
 
-9) If **app** is unknown (not in the Programs list), then _**PERMIT**_/_**BLOCK**_ due to "Filter Mode" option; only the step 17 can still block an allowed one. The "Ask to Connect" mode _**ASKS**_ an unknown or alerted **app**
+10) If Global Rule, applied **before** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_ (skipped for unknown apps in "Ignore" mode)
 
-10) If **app's** action is Block (or Kill Process), then _**BLOCK**_
-11) If **app** has "Block: In" and the connection is inbound, then _**BLOCK**_
-12) If **app** has "Block: Out" and the connection is outbound, then _**BLOCK**_
-13) If **app** has "Block: Internet" and **address** is not from "Local Network Addresses", then _**BLOCK**_
-14) If none of the **app's** Groups is enabled and "Block traffic for disabled Groups" is on, then _**BLOCK**_
-15) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_; if accepted, then _**PERMIT**_
-16) If a Rule of the **app's** enabled Groups, then the **app's** Rule, then the **app's** Network Filters, is [filtered](https://github.com/tnodir/fort/wiki/Rules#rules-filtering-logic) (or has a Terminating Rule), then _**PERMIT**_/_**BLOCK**_
+11) If **app** is unknown (not in the Programs list), then _**PERMIT**_/_**BLOCK**_ due to "Filter Mode" option; only the step 19 can still block an allowed one. The "Ask to Connect" mode _**ASKS**_ an unknown or alerted **app**
 
-17) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
+12) If **app's** action is Block (or Kill Process), then _**BLOCK**_
+13) If **app** has "Block: In" and the connection is inbound, then _**BLOCK**_
+14) If **app** has "Block: Out" and the connection is outbound, then _**BLOCK**_
+15) If **app** has "Block: Internet" and **address** is not from "Local Network Addresses", then _**BLOCK**_
+16) If none of the **app's** Groups is enabled and "Block traffic for disabled Groups" is on, then _**BLOCK**_
+17) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_; if accepted, then _**PERMIT**_
+18) If a Rule of the **app's** enabled Groups, then the **app's** Rule, then the **app's** Network Filters, is [filtered](https://github.com/tnodir/fort/wiki/Rules#rules-filtering-logic) (or has a Terminating Rule), then _**PERMIT**_/_**BLOCK**_
 
-18) _**PERMIT**_ the **app**, or _**ASK**_, if its action is Ask
+19) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
+
+20) _**PERMIT**_ the **app**, or _**ASK**_, if its action is Ask
 
 To _**ASK**_ is to pause the connection till the user's decision (also by a Rule's or filter's Ask action): see the [User Guide: Ask to Connect](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#ask-to-connect).
 
