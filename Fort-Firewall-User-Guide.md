@@ -1107,14 +1107,15 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 | Section | Option | Default | Notes |
 |---|---|---|---|
 | **DNS Forwarder** | **Filter DNS** | Off | Resolves only the host names of the enabled [Hosts Zones](#hosts-zones) and of the `host()` filters (see [Rule syntax](#rule-syntax)); other names are not found. |
-| | **Upstream DNS servers:** | empty | Comma-separated, e.g. `1.1.1.1, 9.9.9.9`. Empty uses the network adapters' DNS servers. |
+| | **Block port 53 for other programs** | On | While **Filter DNS** is on, blocks the connections of the programs other than Fort's Service to the DNS servers' port 53 (UDP and TCP), the LAN's ones too: they can't resolve the names past the DNS Forwarder. Loopback connections, e.g. to the forwarder on `127.0.0.1`, stay allowed. **Reason** shows **Block DNS port**. |
+| | **Upstream DNS servers:** | empty | Comma-separated, e.g. `1.1.1.1, 9.9.9.9`. Empty uses the network adapters' DNS servers. A server that is the forwarder itself (e.g. an adapter's `127.0.0.1`) makes a loop: the Service's log has a warning, and **Test** shows **Loop**. |
 | **DNS Client** | **Collect the DNS Client's answers** | Off | While **Filter DNS** is off, adds the addresses of the names of the Hosts Zones and of the `host()` filters, resolved by Windows. |
 
 > [!NOTE]
 > - Both options work only with the Service.
 > - With **Filter DNS** on, the Service answers the system's DNS queries on `127.0.0.1`: a rule of the Name Resolution Policy Table sends them there. The rule is removed when the option is turned off.
 > - A matched name is resolved by the upstream servers. Its addresses are added to the matching Hosts Zones and `host()` filters before the program gets the answer.
-> - A program that queries a DNS server itself (e.g. a browser's secure DNS) bypasses the system's DNS client, and so the filter.
+> - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 it is blocked by **Block port 53 for other programs**, by DNS over HTTPS or TLS (e.g. a browser's secure DNS) it is not.
 > - **Collect the DNS Client's answers** sees an answer only after the program got it, so the program's first connection to a new address may be blocked. Names are not blocked.
 > - *Windows 7:* the DNS client ignores the Name Resolution Policy Table's rule, so with **Filter DNS** on no name of the system is resolved: set the adapters' DNS servers to `127.0.0.1` yourself, see [Filter DNS on Windows 7](#filter-dns-on-windows-7). **Collect the DNS Client's answers** doesn't work there: Windows 7's DNS client reports no answers.
 
@@ -1124,7 +1125,7 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 
 Send the system's DNS queries to Fort by the network adapters' DNS servers:
 
-1. In the DNS tab, enter the **Upstream DNS servers**, e.g. `1.1.1.1, 9.9.9.9`. Don't leave the list empty: it would take the adapters' servers, i.e. `127.0.0.1`, Fort itself, and no name would be resolved. Turn on **Filter DNS** and apply.
+1. In the DNS tab, enter the **Upstream DNS servers**, e.g. `1.1.1.1, 9.9.9.9`. Don't leave the list empty: it would take the adapters' servers, i.e. `127.0.0.1`, Fort itself, and no name would be resolved (a loop: **Test** shows **Loop**). Turn on **Filter DNS** and apply.
 2. Save the two scripts below to files, e.g. into `C:\Fort`.
 3. Run `fort-dns-set.ps1` as administrator: **Start ▸ All Programs ▸ Accessories ▸ Windows PowerShell**, right-click **Windows PowerShell** ▸ **Run as administrator**, then:
    ```bat
@@ -1389,7 +1390,7 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 
 - `simulate`: `app` (the program's number, 0 if not in the list), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `terminated` (decided by a Terminating Rule).
 - `conn list` and `pending list`: `alerted`, `blocked`, `dir` (`out` or `in`), `dropped`, `id`, `inherited`, `local` and `remote` (`<ip>:<port>`), `loopback`, `path`, `pid`, `proto` (the protocol's number), `reason`, `rule`, `terminated`, `time` (Unix time), `zone`.
-- `dns test`: `<server>: <result>`, e.g. `1.1.1.1: NOERROR 23 ms`. `<server>` is `adapters` when the list is empty: the network adapters' DNS servers are tested together. `<result>`: the answer's code (`NOERROR`, `SERVFAIL`, `REFUSED`…) and time, `error: <text>`, `timeout` (no answer in 5 seconds) or `invalid server`. With an invalid server no server is asked, and only the invalid ones are printed.
+- `dns test`: `<server>: <result>`, e.g. `1.1.1.1: NOERROR 23 ms`. `<server>` is `adapters` when the list is empty: the network adapters' DNS servers are tested together. `<result>`: the answer's code (`NOERROR`, `SERVFAIL`, `REFUSED`…) and time, `error: <text>`, `timeout` (no answer in 5 seconds), `loop` (the server is the DNS Forwarder itself, e.g. an adapter's `127.0.0.1`) or `invalid server`. With an invalid server no server is asked, and only the invalid ones are printed.
 
 ### Exit codes
 
