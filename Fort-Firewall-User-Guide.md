@@ -1116,8 +1116,78 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 > - A matched name is resolved by the upstream servers. Its addresses are added to the matching Hosts Zones and `host()` filters before the program gets the answer.
 > - A program that queries a DNS server itself (e.g. a browser's secure DNS) bypasses the system's DNS client, and so the filter.
 > - **Collect the DNS Client's answers** sees an answer only after the program got it, so the program's first connection to a new address may be blocked. Names are not blocked.
+> - *Windows 7:* the DNS client ignores the Name Resolution Policy Table's rule, so with **Filter DNS** on no name of the system is resolved: set the adapters' DNS servers to `127.0.0.1` yourself, see [Filter DNS on Windows 7](#filter-dns-on-windows-7). **Collect the DNS Client's answers** doesn't work there: Windows 7's DNS client reports no answers.
 
 *TODO: Add a screenshot.*
+
+#### Filter DNS on Windows 7
+
+Send the system's DNS queries to Fort by the network adapters' DNS servers:
+
+1. In the DNS tab, enter the **Upstream DNS servers**, e.g. `1.1.1.1, 9.9.9.9`. Don't leave the list empty: it would take the adapters' servers, i.e. `127.0.0.1`, Fort itself, and no name would be resolved. Turn on **Filter DNS** and apply.
+2. Save the two scripts below to files, e.g. into `C:\Fort`.
+3. Run `fort-dns-set.ps1` as administrator: **Start ▸ All Programs ▸ Accessories ▸ Windows PowerShell**, right-click **Windows PowerShell** ▸ **Run as administrator**, then:
+   ```bat
+   powershell -ExecutionPolicy Bypass -File C:\Fort\fort-dns-set.ps1
+   ```
+   It saves the adapters' DNS servers to `%ProgramData%\fort-dns-adapters.txt` and sets them to `127.0.0.1`.
+4. Before turning **Filter DNS** off or uninstalling Fort, restore the servers the same way by `fort-dns-restore.ps1`.
+
+`fort-dns-set.ps1`:
+
+```powershell
+# Sets the network adapters' DNS servers to Fort Firewall's DNS forwarder (127.0.0.1),
+# saving the previous ones for fort-dns-restore.ps1. Run as administrator.
+$ErrorActionPreference = 'Stop'
+$backup = "$env:ProgramData\fort-dns-adapters.txt"
+$tcpip = 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces'
+
+if (Test-Path $backup) { throw "Already set: run fort-dns-restore.ps1 first" }
+
+$lines = @()
+foreach ($a in Get-WmiObject Win32_NetworkAdapterConfiguration -Filter 'IPEnabled=TRUE') {
+    # The static servers; empty for the ones of DHCP
+    $static = (Get-ItemProperty "$tcpip\$($a.SettingID)").NameServer
+    $lines += "$($a.SettingID)=$static"
+
+    $res = $a.SetDNSServerSearchOrder(@('127.0.0.1')).ReturnValue
+    "$($a.Description): $(if ($res -eq 0) { 'set' } else { "error $res" })"
+}
+Set-Content $backup $lines
+
+ipconfig /flushdns | Out-Null
+```
+
+`fort-dns-restore.ps1`:
+
+```powershell
+# Restores the network adapters' DNS servers saved by fort-dns-set.ps1. Run as administrator.
+$ErrorActionPreference = 'Stop'
+$backup = "$env:ProgramData\fort-dns-adapters.txt"
+
+if (-not (Test-Path $backup)) { throw "Nothing to restore: $backup not found" }
+
+foreach ($line in Get-Content $backup) {
+    $id, $text = $line.Split('=', 2)
+    $a = Get-WmiObject Win32_NetworkAdapterConfiguration -Filter "SettingID='$id'"
+    if (-not $a) { continue }
+
+    $servers = @($text -split '[ ,]+' | Where-Object { $_ })
+    # No static servers: the ones of DHCP
+    $res = if ($servers.Count) { $a.SetDNSServerSearchOrder($servers) } else { $a.SetDNSServerSearchOrder() }
+    "$($a.Description): $(if ($res.ReturnValue -eq 0) { 'restored' } else { "error $($res.ReturnValue)" })"
+}
+Remove-Item $backup
+
+ipconfig /flushdns | Out-Null
+```
+
+> [!WARNING]
+> While the adapters' DNS server is `127.0.0.1`, no name is resolved without Fort's running Service: when it's stopped or uninstalled, run `fort-dns-restore.ps1`.
+
+> [!NOTE]
+> - The scripts change the IPv4 DNS servers only. If an adapter has IPv6 DNS servers (`ipconfig /all`), set them to `::1` in the adapter's **Internet Protocol Version 6** properties.
+> - A network adapter added later gets its DNS servers as usual: run `fort-dns-restore.ps1`, then `fort-dns-set.ps1` again.
 
 ### Statistics tab
 
