@@ -1258,6 +1258,7 @@ The windows' commands (`home`, `window`, `graph`) need the tray process too: the
 | `zone update` | Runs the Zones Downloader. |
 | `zone add <zone-name> <file> [<key>=<value>...]` | Adds a Zone with the file's text and prints its number. The file may be empty, e.g. for a downloaded list. |
 | `zone del <zone-id>` | Removes the Zone. |
+| `dns test` | Tests the saved **Upstream DNS servers** of the [DNS tab](#dns-tab): asks each server for `example.com`, in parallel, and prints a line per server. Works only with the Service. |
 
 ### Programs, Rules, Groups and addresses
 
@@ -1318,6 +1319,7 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 
 - `simulate`: `app` (the program's number, 0 if not in the list), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `terminated` (decided by a Terminating Rule).
 - `conn list` and `pending list`: `alerted`, `blocked`, `dir` (`out` or `in`), `dropped`, `id`, `inherited`, `local` and `remote` (`<ip>:<port>`), `loopback`, `path`, `pid`, `proto` (the protocol's number), `reason`, `rule`, `terminated`, `time` (Unix time), `zone`.
+- `dns test`: `<server>: <result>`, e.g. `1.1.1.1: NOERROR 23 ms`. `<server>` is `adapters` when the list is empty: the network adapters' DNS servers are tested together. `<result>`: the answer's code (`NOERROR`, `SERVFAIL`, `REFUSED`…) and time, `error: <text>`, `timeout` (no answer in 5 seconds) or `invalid server`. With an invalid server no server is asked, and only the invalid ones are printed.
 
 ### Exit codes
 
@@ -1325,7 +1327,7 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 |:-:|---|
 | 0 | Success. |
 | 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71. |
-| 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`, `get-rules`, `set-rules`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `zone del`: no Zone with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `pending`: no paused connection with that ID. |
+| 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`, `get-rules`, `set-rules`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `zone del`: no Zone with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `pending`: no paused connection with that ID. `dns test`: not every server answered `NOERROR`. |
 | 2 | Any other failure, e.g. `prog del` for a program that is not in the list, an invalid rule text for `rule set-text`, or `rule add` of an existing name. |
 
 ### Other switches
