@@ -1124,6 +1124,7 @@ The DNS options work only with the service: without it, a warning over them says
 > [!NOTE]
 > - Both options work only with the Service.
 > - With **Filter DNS** on, the Service answers the system's DNS queries on `127.0.0.1`: a rule of the Name Resolution Policy Table sends them there. The rule is removed when the option is turned off.
+> - When the DNS Forwarder doesn't work with the saved options, a warning under **Filter DNS** says why: the **Upstream DNS servers** mix plain and DNS over HTTPS ones or are invalid, port 53 of `127.0.0.1` is busy (e.g. another DNS server uses it), or the rule of the Name Resolution Policy Table can't be added. Till then the Block Zones don't work. A failed start is retried when the options are saved again. `dns report` prints the same, see [Command line](#command-line).
 > - A matched name is resolved by the upstream servers. Its addresses are added to the matching Hosts Zones and `host()` filters before the program gets the answer.
 > - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 it is blocked by **Block port 53 for other programs**, by DNS over TLS by **Block port 853 (DNS over TLS) for other programs**, by DNS over HTTPS (e.g. a browser's secure DNS) it is not.
 > - **Collect the DNS Client's answers** sees an answer only after the program got it, so the program's first connection to a new address may be blocked. Names are not blocked.
@@ -1340,6 +1341,7 @@ The windows' commands (`home`, `window`, `graph`) need the tray process too: the
 | `zone add <zone-name> <file> [<key>=<value>...]` | Adds a Zone with the file's text and prints its number. The file may be empty, e.g. for a downloaded list. |
 | `zone del <zone-id>` | Removes the Zone. |
 | `dns test` | Tests the saved **Upstream DNS servers** of the [DNS tab](#dns-tab): asks each server for `example.com`, in parallel, and prints a line per server. Works only with the Service. |
+| `dns report` | Prints the DNS Forwarder's state: `off`, `started` or why it doesn't work. Works only with the Service. |
 
 ### Programs, Rules, Groups and addresses
 
@@ -1401,13 +1403,14 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 - `simulate`: `app` (the program's number, 0 if not in the list), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `terminated` (decided by a Terminating Rule).
 - `conn list` and `pending list`: `alerted`, `blocked`, `dir` (`out` or `in`), `dropped`, `id`, `inherited`, `local` and `remote` (`<ip>:<port>`), `loopback`, `path`, `pid`, `proto` (the protocol's number), `reason`, `rule`, `terminated`, `time` (Unix time), `zone`.
 - `dns test`: `<server>: <result>`, e.g. `1.1.1.1: NOERROR 23 ms`. `<server>` is `adapters` when the list is empty: the network adapters' DNS servers are tested together. `<result>`: the answer's code (`NOERROR`, `SERVFAIL`, `REFUSED`…) and time, `error: <text>`, `timeout` (no answer in 5 seconds), `loop` (the server is the DNS Forwarder itself, e.g. an adapter's `127.0.0.1`) or `invalid server`. With an invalid server no server is asked, and only the invalid ones are printed.
+- `dns report`: `off` (**Filter DNS** is off), `started`, `nrpt-error` (started, but the rule of the Name Resolution Policy Table can't be added: the system's queries don't reach it), `mixed-servers` (not started: the plain and DNS over HTTPS servers are mixed), `invalid-servers` (not started: the servers are invalid) or `listen-error: <text>` (not started: port 53 of `127.0.0.1` can't be listened, e.g. another DNS server uses it; `<text>` is the system's error).
 
 ### Exit codes
 
 | Code | Meaning |
 |:-:|---|
 | 0 | Success. |
-| 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71. |
+| 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71; for `dns report`, off = 70, started = 71, nrpt-error = 72, mixed-servers = 73, invalid-servers = 74, listen-error = 75. |
 | 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`, `get-rules`, `set-rules`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `zone del`: no Zone with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `pending`: no paused connection with that ID. `dns test`: not every server answered `NOERROR`. |
 | 2 | Any other failure, e.g. `prog del` for a program that is not in the list, an invalid rule text for `rule set-text`, or `rule add` of an existing name. |
 

@@ -111,7 +111,7 @@ backup export|import [dir-path]
 zone update
 zone add <zone-name> <file-path> [<key>=<value>...]
 zone del <zone-id>
-dns test
+dns test|report
 ```
 
 The keys and the output's format are described in the User Guide's [Command line](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#command-line).
