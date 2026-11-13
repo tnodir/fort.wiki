@@ -69,6 +69,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Zone | Зона |  |
 | Zones | Зоны |  |
 | Inline Zones | Встроить зоны |  |
+| Hosts Zones | Зоны хостов |  |
+| Usages | Использование |  |
 | Rule | Правило |  |
 | Rules | Правила |  |
 | Application Rules | Правила приложений |  |
@@ -99,6 +101,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Network Profile | Сетевой профиль |  |
 | Filter Simulator | Симулятор фильтра |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | DNS-ретранслятор |  |
+| Filter DNS | Фильтровать DNS |  |
+| Block Zones | Зоны блокировки |  |
+| Upstream DNS servers | Вышестоящие DNS-серверы |  |
+| DNS Client | DNS-клиент |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -113,6 +125,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Мой Форт |  |
+| Fort Firewall's Service | Служба Fort Firewall |  |
 | Options | Опции |  |
 | Services | Службы |  |
 | Make Trackable | Сделать отслеживаемой |  |

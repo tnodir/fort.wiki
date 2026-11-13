@@ -69,6 +69,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Zone | Zonă |  |
 | Zones | Zone |  |
 | Inline Zones | Zone în linie |  |
+| Hosts Zones | Zone de gazde |  |
+| Usages | Utilizări |  |
 | Rule | Regulă |  |
 | Rules | Reguli |  |
 | Application Rules | Reguli ale aplicațiilor |  |
@@ -99,6 +101,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Network Profile | Profil de rețea |  |
 | Filter Simulator | Simulator de filtrare |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | Redirecționare DNS |  |
+| Filter DNS | Filtrează DNS |  |
+| Block Zones | Zone de blocare |  |
+| Upstream DNS servers | Servere DNS din amonte |  |
+| DNS Client | Client DNS |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -113,6 +125,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fortul meu |  |
+| Fort Firewall's Service | Serviciul Fort Firewall |  |
 | Options | Opțiuni |  |
 | Services | Servicii |  |
 | Make Trackable | Fă urmăribil |  |

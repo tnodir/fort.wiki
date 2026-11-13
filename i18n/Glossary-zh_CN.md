@@ -69,6 +69,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Zone | 区域 |  |
 | Zones | 区域 |  |
 | Inline Zones | 内嵌区域 |  |
+| Hosts Zones | 主机区域 |  |
+| Usages | 使用位置 |  |
 | Rule | 规则 |  |
 | Rules | 规则 |  |
 | Application Rules | 应用程序规则 |  |
@@ -99,6 +101,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Network Profile | 网络配置文件 |  |
 | Filter Simulator | 过滤器模拟器 |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | DNS 转发器 |  |
+| Filter DNS | 过滤 DNS |  |
+| Block Zones | 阻止区域 |  |
+| Upstream DNS servers | 上游 DNS 服务器 |  |
+| DNS Client | DNS 客户端 |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -113,6 +125,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | 我的堡垒 |  |
+| Fort Firewall's Service | Fort Firewall 服务 |  |
 | Options | 选项 |  |
 | Services | 服务 |  |
 | Make Trackable | 设为可跟踪 |  |

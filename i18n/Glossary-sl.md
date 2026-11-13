@@ -69,6 +69,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Zone | Področje |  |
 | Zones | Področja | Not «območja», used in *Allowed Zones:*. |
 | Inline Zones | Vključite cone |  |
+| Hosts Zones | Področja gostiteljev |  |
+| Usages | Uporabe |  |
 | Rule | Pravilo |  |
 | Rules | Pravila |  |
 | Application Rules | Pravila aplikacije |  |
@@ -99,6 +101,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Network Profile | Omrežni profil |  |
 | Filter Simulator | Simulator filtra |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | Posredovalnik DNS |  |
+| Filter DNS | Filtriraj DNS |  |
+| Block Zones | Področja blokiranja |  |
+| Upstream DNS servers | Nadrejeni strežniki DNS |  |
+| DNS Client | Odjemalec DNS |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -113,6 +125,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Moja trdnjava |  |
+| Fort Firewall's Service | Storitev Fort Firewall |  |
 | Options | Možnosti |  |
 | Services | Storitve |  |
 | Make Trackable | Naredi sledljivo |  |

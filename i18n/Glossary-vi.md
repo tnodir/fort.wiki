@@ -69,6 +69,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Zone | Vùng |  |
 | Zones | Vùng |  |
 | Inline Zones | Vùng nội tuyến |  |
+| Hosts Zones | Vùng tên máy |  |
+| Usages | Nơi sử dụng |  |
 | Rule | Quy tắc |  |
 | Rules | Quy tắc |  |
 | Application Rules | Quy tắc ứng dụng |  |
@@ -99,6 +101,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Network Profile | Hồ sơ mạng |  |
 | Filter Simulator | Trình mô phỏng bộ lọc |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | Bộ chuyển tiếp DNS |  |
+| Filter DNS | Lọc DNS |  |
+| Block Zones | Vùng chặn |  |
+| Upstream DNS servers | Máy chủ DNS thượng nguồn |  |
+| DNS Client | Máy khách DNS |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -113,6 +125,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fort của tôi |  |
+| Fort Firewall's Service | Dịch vụ Fort Firewall |  |
 | Options | Tùy chọn |  |
 | Services | Dịch vụ |  |
 | Make Trackable | Làm cho có thể theo dõi |  |

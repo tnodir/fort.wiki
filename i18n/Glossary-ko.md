@@ -68,6 +68,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Zone | 영역 | Not «대역» or «구역». The `.ts` also has: «대역» (ConnListModel, ZoneListModel); «구역» (FilterSimWindow). |
 | Zones | 영역 | As **Zone**. The `.ts` also has: «대역» (ZonesSelector, ZonesWindow); «구역» (AppListModel); «대역 관리» (TrayIcon). |
 | Inline Zones | 인라인 영역 |  |
+| Hosts Zones | 호스트 영역 |  |
+| Usages | 사용처 |  |
 | Rule | 규칙 |  |
 | Rules | 규칙 |  |
 | Application Rules | 응용 프로그램 규칙 |  |
@@ -98,6 +100,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Network Profile | 네트워크 프로필 |  |
 | Filter Simulator | 필터 시뮬레이터 |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | DNS 전달자 |  |
+| Filter DNS | DNS 필터링 |  |
+| Block Zones | 차단 영역 |  |
+| Upstream DNS servers | 업스트림 DNS 서버 |  |
+| DNS Client | DNS 클라이언트 |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -112,6 +124,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | 내 Fort |  |
+| Fort Firewall's Service | Fort Firewall 서비스 |  |
 | Options | 옵션 |  |
 | Services | 서비스 |  |
 | Make Trackable | 추적 가능 만들기 |  |

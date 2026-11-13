@@ -9,7 +9,7 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 - A term quoted in a string, e.g. *Blocked by "Ask to Connect"*, is quoted by the same translation as its label, so the user finds the label.
 - Fort's entities (Group, Zone, Rule, Speed Limit, Time Period…) are capitalized in the middle of a sentence where the source capitalizes them, unless the language's rules forbid it.
 - Keep the placeholders (`%1`, `%2`), the HTML tags, a label's trailing colon and the end punctuation of the source.
-- Not translated: the product's name Fort Firewall, the protocols (TCP, UDP, ICMP), the downloaded Zones' names (WindowsSpyBlocker, FireHOL Level-1, TAS-IX), the command line's options.
+- Not translated: the product's name Fort Firewall, the protocols (TCP, UDP, ICMP, DNS over TLS, DNS over HTTPS), the downloaded Zones' names (WindowsSpyBlocker, FireHOL Level-1, TAS-IX, OISD Big), the rule text's filters (`host()`, `zones`), the command line's options.
 
 ## Languages
 
@@ -92,6 +92,8 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | [Zone](Fort-Firewall-User-Guide#zones) | A named list of addresses, typed in or downloaded. |
 | [Zones](Fort-Firewall-User-Guide#zones) | Plural of **Zone**; the Zones window. |
 | [Inline Zones](Fort-Firewall-User-Guide#where-zones-are-used) | Rule's flag: its Zones are checked only by the `zones` filter of its text. |
+| [Hosts Zones](Fort-Firewall-User-Guide#hosts-zones) | The Zones of host names (not addresses): their addresses are added from the DNS answers. |
+| [Usages](Fort-Firewall-User-Guide#where-zones-are-used) | The Zone's and the Rule's dialog tab listing where it is used. |
 | [Rule](Fort-Firewall-User-Guide#rules) | A named network rule: an action, Zones, a rule text and Preset Rules. |
 | [Rules](Fort-Firewall-User-Guide#rules) | Plural of **Rule**; the Rules window and a program's tab. |
 | [Application Rules](Fort-Firewall-User-Guide#rules) | The Rules selected by Programs and Groups ("App Rules" for short). |
@@ -122,6 +124,16 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | [Network Profile](Fort-Firewall-User-Guide#filter-simulator) | The Windows network's profile: Public, Private, Domain. |
 | [Filter Simulator](Fort-Firewall-User-Guide#filter-simulator) | The window showing how Fort would decide a described connection. |
 
+## DNS
+
+| Term | Meaning |
+|---|---|
+| [DNS Forwarder](Fort-Firewall-User-Guide#dns-tab) | The Service's DNS server answering the system's queries on 127.0.0.1 by the upstream DNS servers. |
+| [Filter DNS](Fort-Firewall-User-Guide#dns-tab) | The option sending the system's DNS queries to the DNS Forwarder. |
+| [Block Zones](Fort-Firewall-User-Guide#dns-tab) | The Hosts Zones whose names the DNS Forwarder doesn't find. |
+| [Upstream DNS servers](Fort-Firewall-User-Guide#dns-tab) | The DNS servers resolving the names for the DNS Forwarder. |
+| [DNS Client](Fort-Firewall-User-Guide#dns-tab) | The Windows DNS client: the system's resolver, whose answers can be collected. |
+
 ## Traffic
 
 | Term | Meaning |
@@ -136,6 +148,7 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | Term | Meaning |
 |---|---|
 | [My Fort](Fort-Firewall-User-Guide#my-fort-window) | The main window: the Driver, the Windows Service, the integration. |
+| [Fort Firewall's Service](Fort-Firewall-User-Guide#my-fort-window) | Fort's Windows service ("the Service" for short), also a connection's reason. |
 | [Options](Fort-Firewall-User-Guide#options-reference) | The Options window and its first tab (not a filter's **Options:**). |
 | [Services](Fort-Firewall-User-Guide#windows-services) | The Windows services' window. |
 | [Make Trackable](Fort-Firewall-User-Guide#windows-services) | Run a Windows service in its own process, so Fort sees it as a program. |

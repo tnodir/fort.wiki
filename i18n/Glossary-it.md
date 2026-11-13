@@ -70,6 +70,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_it.ts`
 | Zone | Zona |  |
 | Zones | Zone |  |
 | Inline Zones | Zone incluse |  |
+| Hosts Zones | Zone host |  |
+| Usages | Utilizzi |  |
 | Rule | Regola |  |
 | Rules | Regole |  |
 | Application Rules | Regole applicazione |  |
@@ -100,6 +102,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_it.ts`
 | Network Profile | Profilo di rete |  |
 | Filter Simulator | Simulatore filtro |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | Inoltro DNS |  |
+| Filter DNS | Filtra DNS |  |
+| Block Zones | Zone di blocco |  |
+| Upstream DNS servers | Server DNS upstream |  |
+| DNS Client | Client DNS |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -114,6 +126,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_it.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Il mio forte |  |
+| Fort Firewall's Service | Servizio di Fort Firewall |  |
 | Options | Opzioni |  |
 | Services | Servizi |  |
 | Make Trackable | Rendi tracciabile |  |

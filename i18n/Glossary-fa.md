@@ -69,6 +69,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Zone | منطقه |  |
 | Zones | مناطق |  |
 | Inline Zones | مناطق درون‌خطی |  |
+| Hosts Zones | مناطق میزبان‌ها |  |
+| Usages | موارد استفاده |  |
 | Rule | قانون |  |
 | Rules | قوانین |  |
 | Application Rules | قوانین برنامه‌ها |  |
@@ -99,6 +101,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Network Profile | پروفایل شبکه |  |
 | Filter Simulator | شبیه‌ساز فیلتر |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | بازارسال‌کننده DNS |  |
+| Filter DNS | فیلتر کردن DNS |  |
+| Block Zones | مناطق مسدودسازی |  |
+| Upstream DNS servers | سرورهای DNS بالادستی |  |
+| DNS Client | کلاینت DNS |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -113,6 +125,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fort من |  |
+| Fort Firewall's Service | سرویس Fort Firewall |  |
 | Options | تنظیمات | The `.ts` also has: «گزینه‌ها» (OptionsButton). |
 | Services | سرویس‌ها |  |
 | Make Trackable | قابل ردیابی کردن |  |

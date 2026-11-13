@@ -69,6 +69,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Zone | ゾーン |  |
 | Zones | ゾーン |  |
 | Inline Zones | インライン ゾーン |  |
+| Hosts Zones | ホストゾーン |  |
+| Usages | 使用箇所 |  |
 | Rule | ルール |  |
 | Rules | ルール |  |
 | Application Rules | アプリケーションのルール |  |
@@ -99,6 +101,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Network Profile | ネットワークプロファイル |  |
 | Filter Simulator | フィルターシミュレーター |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | DNS フォワーダー |  |
+| Filter DNS | DNS をフィルター |  |
+| Block Zones | ブロックゾーン |  |
+| Upstream DNS servers | 上位 DNS サーバー |  |
+| DNS Client | DNS クライアント |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -113,6 +125,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | My Fort |  |
+| Fort Firewall's Service | Fort Firewall のサービス |  |
 | Options | オプション |  |
 | Services | サービス |  |
 | Make Trackable | 追跡可能にする |  |

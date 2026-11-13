@@ -70,6 +70,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Zone | Bölge |  |
 | Zones | Bölgeler |  |
 | Inline Zones | Sıralı Bölgeler |  |
+| Hosts Zones | Host Bölgeleri | A host name is «host adı» in the DNS strings; the older ones have «Sunucu Adı». |
+| Usages | Kullanımlar |  |
 | Rule | Kural |  |
 | Rules | Kurallar |  |
 | Application Rules | Uygulama Kuralları |  |
@@ -100,6 +102,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Network Profile | Ağ Profili |  |
 | Filter Simulator | Filtre Simülatörü |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | DNS Yönlendirici |  |
+| Filter DNS | DNS'i Filtrele |  |
+| Block Zones | Engelleme Bölgeleri |  |
+| Upstream DNS servers | Üst DNS Sunucuları |  |
+| DNS Client | DNS İstemcisi |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -114,6 +126,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fort |  |
+| Fort Firewall's Service | Fort Firewall Hizmeti |  |
 | Options | Ayarlar |  |
 | Services | Hizmetler |  |
 | Make Trackable | İzlenebilir Hale Getir |  |

@@ -69,6 +69,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Zone | المنطقة |  |
 | Zones | المناطق |  |
 | Inline Zones | مناطق نصية |  |
+| Hosts Zones | مناطق المضيفين |  |
+| Usages | الاستخدامات |  |
 | Rule | قاعدة | The `.ts` also has: «القاعدة» (FilterSimWindow, GroupEditDialog). |
 | Rules | القواعد |  |
 | Application Rules | قواعد التطبيقات |  |
@@ -99,6 +101,16 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Network Profile | ملف تعريف الشبكة |  |
 | Filter Simulator | محاكي المرشّح |  |
 
+## DNS
+
+| Term | Translation | Note |
+|---|---|---|
+| DNS Forwarder | مُعيد توجيه DNS |  |
+| Filter DNS | تصفية DNS |  |
+| Block Zones | مناطق الحظر |  |
+| Upstream DNS servers | خوادم DNS العليا |  |
+| DNS Client | عميل DNS |  |
+
 ## Traffic
 
 | Term | Translation | Note |
@@ -113,6 +125,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fort الخاص بي |  |
+| Fort Firewall's Service | خدمة Fort Firewall |  |
 | Options | الخيارات | Not «الإعدادات», used in some sentences. |
 | Services | الخدمات |  |
 | Make Trackable | قابلة للتتبع |  |
