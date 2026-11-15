@@ -955,6 +955,7 @@ The **Filter Simulator** shows what Fort would decide on a connection, without m
 | **Direction:** | **Inbound** or **Outbound**. |
 | **Protocol:** | A number, or a named one from the list: `TCP`, `UDP`, `ICMP`, `ICMPv6`, `IGMP`, `GRE`, `ESP`, `AH`, `SCTP`. |
 | **Remote IP:**, **Port:** | The remote address and port. An IPv6 address may be written in `[ ]`. |
+| **Host Name:** | The name the program resolved to the remote IP, optional. The remote IP is then taken as an address of the [Hosts Zones](#hosts-zones)' and `host()` filters' names that the DNS Forwarder matches this name by now. A name of a Block Zone is blocked by that Zone, as the DNS Forwarder doesn't resolve it. |
 | **Local IP:**, **Port:** | The local address and port. An empty **Local IP:** means any. |
 | **Loopback** | A connection to an address of this computer. `127.0.0.0/8` and `::1` are always loopback. |
 | **Fort Firewall's Service** | A connection of Fort's Service, e.g. its DNS Forwarder's. Without the service, it is filtered as the other programs' ones. From **Connections**, it is set for a connection with the **Fort Firewall's Service** reason. |
@@ -973,6 +974,7 @@ The simulation uses the current options, programs, Rules, active Groups and the 
 
 > [!NOTE]
 > - *The program is checked by its path only:* the settings propagated from a parent process (see [Rules inheritance](#rules-inheritance)) aren't taken into account.
+> - *The addresses of the host names aren't known:* the driver gets them from the DNS Forwarder's answers. When the result depends on them, a note under it says so: enter the **Host Name** to simulate them. With a name, its answer's canonical names and HTTPS records' targets aren't taken into account, and without the DNS Forwarder receiving the system's queries the names have no addresses.
 > - Nothing is logged, and no program is added to the list.
 
 ### Traffic Graph
@@ -1394,13 +1396,13 @@ A relative `<file>` is resolved against the command's current folder. Give `back
 | `rule` | `name`, `notes`, `type=app\|global-before\|global-after\|preset`, `enabled`, `trayMenu`, `action=allow\|block\|ask`, `exclusive`, `inlineZones`, `terminate`, `terminateAction=allow\|block\|ask\|drop`, `terminateAlert`, `logAllowedConn`, `logBlockedConn`, `period=<id>`, `periodEnabled`, `acceptZones`, `rejectZones` |
 | `group` | `name`, `notes`, `enabled`, `exclusive`, `period=<id>`, `periodEnabled`, `rule=<rule-name>` (empty removes it) |
 | `zone` | `source=text\|file\|host_text\|host_file\|winspyblock\|firehol_level1\|tasix` (text), `enabled` (1), `customUrl` (0), `url`, `formData` |
-| `simulate` | `port` (443), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `service` (0), `profile=public\|private\|domain` (public) |
+| `simulate` | `port` (443), `host` (the Host Name), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `service` (0), `profile=public\|private\|domain` (public) |
 
 ### Output
 
 The `get` and `list` commands print an object per line, as `<key>=<value>` pairs separated by spaces, in alphabetical order. A Boolean is `0` or `1`; a text with spaces or quotes is quoted, its quotes doubled.
 
-- `simulate`: `app` (the program's number, 0 if not in the list), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `terminated` (decided by a Terminating Rule).
+- `simulate`: `app` (the program's number, 0 if not in the list), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `terminated` (decided by a Terminating Rule), `hostDependent` (the result may depend on the host names, without `host`), `hostName` (`none`, `matched`, `blocked` by a Block Zone, or `noForwarder`).
 - `conn list` and `pending list`: `alerted`, `blocked`, `dir` (`out` or `in`), `dropped`, `id`, `inherited`, `local` and `remote` (`<ip>:<port>`), `loopback`, `path`, `pid`, `proto` (the protocol's number), `reason`, `rule`, `terminated`, `time` (Unix time), `zone`.
 - `dns test`: `<server>: <result>`, e.g. `1.1.1.1: NOERROR 23 ms`. `<server>` is `adapters` when the list is empty: the network adapters' DNS servers are tested together. `<result>`: the answer's code (`NOERROR`, `SERVFAIL`, `REFUSED`…) and time, `error: <text>`, `timeout` (no answer in 5 seconds), `loop` (the server is the DNS Forwarder itself, e.g. an adapter's `127.0.0.1`) or `invalid server`. With an invalid server no server is asked, and only the invalid ones are printed.
 - `dns report`: `off` (**Filter DNS** is off), `started`, `nrpt-error` (started, but the rule of the Name Resolution Policy Table can't be added: the system's queries don't reach it), `mixed-servers` (not started: the plain and DNS over HTTPS servers are mixed), `invalid-servers` (not started: the servers are invalid) or `listen-error: <text>` (not started: port 53 of `127.0.0.1` can't be listened, e.g. another DNS server uses it; `<text>` is the system's error).
