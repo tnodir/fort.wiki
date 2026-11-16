@@ -520,6 +520,7 @@ The **Add Filter** / **Edit Filter** dialog builds one filter line; the **Text**
 | **Area:** | **Localhost**, **LAN** (by **Local Network Addresses** in Options), **Internet**. |
 | **Host:** | Host names, one per line, e.g. `example.com`, `*.example.com`. See `host` in [Rule syntax](#rule-syntax). |
 | **Remote IP:**, **Remote Port:**, **Local IP:**, **Local Port:** | Empty means any. **Remote IP:** takes an address, a range or a subnet per line, the others comma-separated values, e.g. ports `53, 80-8080`. |
+| **ICMP Type:**, **ICMP Code:** | Shown instead of the ports when only **ICMP** and/or **ICMPv6** is ticked in **Protocol:**. Empty means any. Enter comma-separated numbers or ranges, e.g. type `0, 8, 13-14`, code `0-3`, or pick a name from the list: the types of the ticked protocol (of both, if both are ticked: the ICMPv6's names are marked), the codes of the type's number. **Custom** is shown for a value that isn't a name of the list. Picking a type clears the **ICMP Code:**. In the **Text** they are `ICMP_Type()` and `ICMP_Code()`. |
 | **Options:** | **Log**, **No Log**, **Alert**. |
 
 - Nothing ticked in **Direction:**, **Protocol:** or **Area:** means any.
