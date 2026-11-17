@@ -113,7 +113,7 @@ You also need:
 
 The Fort driver is a signed loader. It loads the verified driver image into memory that is both writable and executable, which Windows Memory integrity (HVCI) forbids.
 
-On a new install, the installer stops with *"This program is not compatible with HVCI (Core Isolation)."* if HVCI is on. Fort itself does not check HVCI later.
+On a new install, the installer stops with *"This program is not compatible with HVCI (Core Isolation)."* if HVCI is on. If HVCI is turned on later, Windows blocks the driver, and Fort shows *"The Driver isn't started: Memory Integrity (HVCI) is enabled!"* with the steps below and a link to the HVCI wiki page.
 
 *To turn it off:*
 
