@@ -516,7 +516,7 @@ The **Add Filter** / **Edit Filter** dialog builds one filter line; the **Text**
 |---|---|
 | **Action:** | **By Rule** (the action of the Rule), **Allow**, **Block**, **Ask** (see [Ask to Connect](#ask-to-connect)) or **Drop** (block silently, without a response). |
 | **Direction:** | **Inbound**, **Outbound**. |
-| **Protocol:** | **TCP**, **UDP**, and others in the text field, comma-separated: names or numbers, e.g. `ICMP, ICMPv6, 47, 50-51`. |
+| **Protocol:** | **TCP**, **UDP**, **ICMP**, **ICMPv6**, and others in the text field, comma-separated: names or numbers, e.g. `IGMP, 47, 50-51`. |
 | **Area:** | **Localhost**, **LAN** (by **Local Network Addresses** in Options), **Internet**. |
 | **Host:** | Host names, one per line, e.g. `example.com`, `*.example.com`. See `host` in [Rule syntax](#rule-syntax). |
 | **Remote IP:**, **Remote Port:**, **Local IP:**, **Local Port:** | Empty means any. **Remote IP:** takes an address, a range or a subnet per line, the others comma-separated values, e.g. ports `53, 80-8080`. |
