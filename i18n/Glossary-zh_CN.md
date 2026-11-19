@@ -125,6 +125,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | 我的堡垒 |  |
+| Main Window | 主窗口 |  |
+| Dock to Main Window | 停靠到主窗口 |  |
+| Undock from Main Window | 从主窗口取消停靠 |  |
 | Fort Firewall's Service | Fort Firewall 服务 |  |
 | Options | 选项 |  |
 | Services | 服务 |  |

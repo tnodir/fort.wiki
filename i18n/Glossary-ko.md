@@ -124,6 +124,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | 내 Fort |  |
+| Main Window | 메인 창 |  |
+| Dock to Main Window | 메인 창에 도킹 |  |
+| Undock from Main Window | 메인 창에서 도킹 해제 |  |
 | Fort Firewall's Service | Fort Firewall 서비스 |  |
 | Options | 옵션 |  |
 | Services | 서비스 |  |

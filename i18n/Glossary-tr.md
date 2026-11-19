@@ -126,6 +126,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fort |  |
+| Main Window | Ana Pencere |  |
+| Dock to Main Window | Ana Pencereye Yerleştir |  |
+| Undock from Main Window | Ana Pencereden Ayır |  |
 | Fort Firewall's Service | Fort Firewall Hizmeti |  |
 | Options | Ayarlar |  |
 | Services | Hizmetler |  |

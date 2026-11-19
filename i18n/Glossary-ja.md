@@ -125,6 +125,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | My Fort |  |
+| Main Window | メインウィンドウ |  |
+| Dock to Main Window | メインウィンドウにドッキング |  |
+| Undock from Main Window | メインウィンドウからドッキング解除 |  |
 | Fort Firewall's Service | Fort Firewall のサービス |  |
 | Options | オプション |  |
 | Services | サービス |  |

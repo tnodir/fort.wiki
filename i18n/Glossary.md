@@ -147,7 +147,10 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 
 | Term | Meaning |
 |---|---|
-| [My Fort](Fort-Firewall-User-Guide#my-fort-window) | The main window: the Driver, the Windows Service, the integration. |
+| [My Fort](Fort-Firewall-User-Guide#my-fort-window) | The window of the Driver, the Windows Service and the integration. |
+| Main Window | The window holding the other windows docked as panels, with the menu bar. |
+| Dock to Main Window | Move a window into the Main Window as a panel (the window's menu item). |
+| Undock from Main Window | Move a docked panel out of the Main Window to a window of its own (the panel's menu item). |
 | [Fort Firewall's Service](Fort-Firewall-User-Guide#my-fort-window) | Fort's Windows service ("the Service" for short), also a connection's reason. |
 | [Options](Fort-Firewall-User-Guide#options-reference) | The Options window and its first tab (not a filter's **Options:**). |
 | [Services](Fort-Firewall-User-Guide#windows-services) | The Windows services' window. |

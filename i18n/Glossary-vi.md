@@ -125,6 +125,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fort của tôi |  |
+| Main Window | Cửa sổ chính |  |
+| Dock to Main Window | Gắn vào cửa sổ chính |  |
+| Undock from Main Window | Tách khỏi cửa sổ chính |  |
 | Fort Firewall's Service | Dịch vụ Fort Firewall |  |
 | Options | Tùy chọn |  |
 | Services | Dịch vụ |  |

@@ -125,6 +125,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_pl.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Mój Fort |  |
+| Main Window | Okno główne |  |
+| Dock to Main Window | Zadokuj w oknie głównym |  |
+| Undock from Main Window | Oddokuj z okna głównego |  |
 | Fort Firewall's Service | Usługa Fort Firewall |  |
 | Options | Opcje |  |
 | Services | Usługi |  |

@@ -125,6 +125,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Moja trdnjava |  |
+| Main Window | Glavno okno |  |
+| Dock to Main Window | Zasidraj v glavno okno |  |
+| Undock from Main Window | Odsidraj iz glavnega okna |  |
 | Fort Firewall's Service | Storitev Fort Firewall |  |
 | Options | Možnosti |  |
 | Services | Storitve |  |

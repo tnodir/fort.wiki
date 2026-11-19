@@ -125,6 +125,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fortul meu |  |
+| Main Window | Fereastra principală |  |
+| Dock to Main Window | Andochează în fereastra principală |  |
+| Undock from Main Window | Detașează din fereastra principală |  |
 | Fort Firewall's Service | Serviciul Fort Firewall |  |
 | Options | Opțiuni |  |
 | Services | Servicii |  |

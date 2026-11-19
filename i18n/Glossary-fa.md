@@ -125,6 +125,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fort من |  |
+| Main Window | پنجره اصلی |  |
+| Dock to Main Window | الحاق به پنجره اصلی |  |
+| Undock from Main Window | جدا کردن از پنجره اصلی |  |
 | Fort Firewall's Service | سرویس Fort Firewall |  |
 | Options | تنظیمات | The `.ts` also has: «گزینه‌ها» (OptionsButton). |
 | Services | سرویس‌ها |  |

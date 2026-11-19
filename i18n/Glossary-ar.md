@@ -125,6 +125,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Term | Translation | Note |
 |---|---|---|
 | My Fort | Fort الخاص بي |  |
+| Main Window | النافذة الرئيسية |  |
+| Dock to Main Window | إرساء في النافذة الرئيسية |  |
+| Undock from Main Window | فك الإرساء من النافذة الرئيسية |  |
 | Fort Firewall's Service | خدمة Fort Firewall |  |
 | Options | الخيارات | Not «الإعدادات», used in some sentences. |
 | Services | الخدمات |  |
