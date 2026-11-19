@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_de.ts`
 | Main Window | Hauptfenster |  |
 | Dock to Main Window | Im Hauptfenster andocken |  |
 | Undock from Main Window | Vom Hauptfenster abdocken |  |
+| Panel | Panel |  |
+| Tool Bar | Symbolleiste |  |
+| Reset Layout | Layout zurücksetzen |  |
 | Fort Firewall's Service | Dienst von Fort Firewall |  |
 | Options | Optionen | Not «Einstellungen». |
 | Services | Dienste |  |
 | Make Trackable | Verfolgbar machen |  |
 | Tray Menu | Tray-Menü |  |
 | Self Protection | Selbstschutz |  |
+| Password | Passwort |  |
 | Schedule | Zeitplan |  |
 | Driver | Treiber |  |

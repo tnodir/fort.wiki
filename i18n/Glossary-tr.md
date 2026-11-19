@@ -129,11 +129,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Main Window | Ana Pencere |  |
 | Dock to Main Window | Ana Pencereye Yerleştir |  |
 | Undock from Main Window | Ana Pencereden Ayır |  |
+| Panel | Panel |  |
+| Tool Bar | Araç Çubuğu |  |
+| Reset Layout | Düzeni Sıfırla |  |
 | Fort Firewall's Service | Fort Firewall Hizmeti |  |
 | Options | Ayarlar |  |
 | Services | Hizmetler |  |
 | Make Trackable | İzlenebilir Hale Getir |  |
 | Tray Menu | Tepsi Menüsü |  |
 | Self Protection | Kendi Kendini Koruma |  |
+| Password | Parola |  |
 | Schedule | Zamanlama |  |
 | Driver | Sürücü |  |

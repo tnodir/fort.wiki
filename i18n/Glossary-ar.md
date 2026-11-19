@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Main Window | النافذة الرئيسية |  |
 | Dock to Main Window | إرساء في النافذة الرئيسية |  |
 | Undock from Main Window | فك الإرساء من النافذة الرئيسية |  |
+| Panel | لوحة |  |
+| Tool Bar | شريط الأدوات |  |
+| Reset Layout | إعادة ضبط التخطيط |  |
 | Fort Firewall's Service | خدمة Fort Firewall |  |
 | Options | الخيارات | Not «الإعدادات», used in some sentences. |
 | Services | الخدمات |  |
 | Make Trackable | قابلة للتتبع |  |
 | Tray Menu | قائمة الدُرج | The tray is «الدُرج»: not «علبة النظام» or «أيقونة الإشعارات». |
 | Self Protection | الحماية الذاتية |  |
+| Password | كلمة المرور |  |
 | Schedule | الجدولة |  |
 | Driver | برنامج التشغيل | As in the sentences; not «التعريفات» (definitions). The `.ts` also has: «التعريفات» (HomePage). |

@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fr.ts`
 | Main Window | Fenêtre principale |  |
 | Dock to Main Window | Ancrer dans la fenêtre principale |  |
 | Undock from Main Window | Détacher de la fenêtre principale |  |
+| Panel | Panneau |  |
+| Tool Bar | Barre d'outils |  |
+| Reset Layout | Réinitialiser la disposition |  |
 | Fort Firewall's Service | Service de Fort Firewall |  |
 | Options | Options |  |
 | Services | Services |  |
 | Make Trackable | Rendre traçable |  |
 | Tray Menu | Menu de la zone de notification | Windows' name of the tray: «zone de notification». The `.ts` also has: «Menu de la barre d'état» (RuleEditDialog). |
 | Self Protection | Auto-protection |  |
+| Password | Mot de passe | The `.ts` also has: «Mot de Passe:» (capitalized, a label). |
 | Schedule | Horaire |  |
 | Driver | Pilote | *Trace Driver Events* is left untranslated. |

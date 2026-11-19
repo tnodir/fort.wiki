@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Main Window | Glavno okno |  |
 | Dock to Main Window | Zasidraj v glavno okno |  |
 | Undock from Main Window | Odsidraj iz glavnega okna |  |
+| Panel | Podokno |  |
+| Tool Bar | Orodna vrstica |  |
+| Reset Layout | Ponastavi postavitev |  |
 | Fort Firewall's Service | Storitev Fort Firewall |  |
 | Options | Možnosti |  |
 | Services | Storitve |  |
 | Make Trackable | Naredi sledljivo |  |
 | Tray Menu | Meni pladnja | Not «programska vrstica» (the taskbar). |
 | Self Protection | Samozaščita |  |
+| Password | Geslo |  |
 | Schedule | Načrtuj |  |
 | Driver | Gonilnik |  |

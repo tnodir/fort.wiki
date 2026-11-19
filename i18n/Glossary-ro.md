@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Main Window | Fereastra principală |  |
 | Dock to Main Window | Andochează în fereastra principală |  |
 | Undock from Main Window | Detașează din fereastra principală |  |
+| Panel | Panou |  |
+| Tool Bar | Bara de instrumente |  |
+| Reset Layout | Resetează aspectul |  |
 | Fort Firewall's Service | Serviciul Fort Firewall |  |
 | Options | Opțiuni |  |
 | Services | Servicii |  |
 | Make Trackable | Fă urmăribil |  |
 | Tray Menu | Meniul barei de sistem |  |
 | Self Protection | Autoprotecție |  |
+| Password | Parolă |  |
 | Schedule | Planificare |  |
 | Driver | Driver |  |

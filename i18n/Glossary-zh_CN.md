@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Main Window | 主窗口 |  |
 | Dock to Main Window | 停靠到主窗口 |  |
 | Undock from Main Window | 从主窗口取消停靠 |  |
+| Panel | 面板 |  |
+| Tool Bar | 工具栏 |  |
+| Reset Layout | 重置布局 |  |
 | Fort Firewall's Service | Fort Firewall 服务 |  |
 | Options | 选项 |  |
 | Services | 服务 |  |
 | Make Trackable | 设为可跟踪 |  |
 | Tray Menu | 托盘菜单 |  |
 | Self Protection | 自主防护 |  |
+| Password | 密码 |  |
 | Schedule | 计划 |  |
 | Driver | 驱动 |  |

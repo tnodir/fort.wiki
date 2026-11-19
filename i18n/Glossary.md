@@ -148,14 +148,18 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | Term | Meaning |
 |---|---|
 | [My Fort](Fort-Firewall-User-Guide#my-fort-window) | The window of the Driver, the Windows Service and the integration. |
-| Main Window | The window holding the other windows docked as panels, with the menu bar. |
+| Main Window | The window holding the other windows docked as panels, with the menu bar and the tool bar. |
 | Dock to Main Window | Move a window into the Main Window as a panel (the window's menu item). |
 | Undock from Main Window | Move a docked panel out of the Main Window to a window of its own (the panel's menu item). |
+| Panel | A window docked into the Main Window. |
+| Tool Bar | The Main Window's bar under the menu bar: the firewall's switches (Filter Enabled, Block Traffic, Filter Mode, Snooze Alerts) and the menus opening the panels. |
+| Reset Layout | Gather the Main Window's panels back into one group of tabs (the Window menu's item). |
 | [Fort Firewall's Service](Fort-Firewall-User-Guide#my-fort-window) | Fort's Windows service ("the Service" for short), also a connection's reason. |
 | [Options](Fort-Firewall-User-Guide#options-reference) | The Options window and its first tab (not a filter's **Options:**). |
 | [Services](Fort-Firewall-User-Guide#windows-services) | The Windows services' window. |
 | [Make Trackable](Fort-Firewall-User-Guide#windows-services) | Run a Windows service in its own process, so Fort sees it as a program. |
 | [Tray Menu](Fort-Firewall-User-Guide#tray-menu) | The menu of the tray icon. |
 | [Self Protection](Fort-Firewall-User-Guide#self-protection-options) | The options protecting Fort from being stopped. |
+| Password | The password protecting Fort's windows and settings; the Main Window's **Lock** needs it (disabled with the hint **No Password**). |
 | [Schedule](Fort-Firewall-User-Guide#schedule-tab) | The Options' tab of the scheduled tasks (a program's **Schedule** is a verb: run its action later). |
 | [Driver](Fort-Firewall-User-Guide#my-fort-window) | Fort's kernel driver. |

@@ -127,11 +127,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Main Window | 메인 창 |  |
 | Dock to Main Window | 메인 창에 도킹 |  |
 | Undock from Main Window | 메인 창에서 도킹 해제 |  |
+| Panel | 패널 |  |
+| Tool Bar | 도구 모음 |  |
+| Reset Layout | 레이아웃 재설정 |  |
 | Fort Firewall's Service | Fort Firewall 서비스 |  |
 | Options | 옵션 |  |
 | Services | 서비스 |  |
 | Make Trackable | 추적 가능 만들기 |  |
 | Tray Menu | 트레이 메뉴 |  |
 | Self Protection | 자가 보호 |  |
+| Password | 암호 |  |
 | Schedule | 예약 |  |
 | Driver | 드라이버 |  |

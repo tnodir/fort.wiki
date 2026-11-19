@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Main Window | Cửa sổ chính |  |
 | Dock to Main Window | Gắn vào cửa sổ chính |  |
 | Undock from Main Window | Tách khỏi cửa sổ chính |  |
+| Panel | Bảng |  |
+| Tool Bar | Thanh công cụ |  |
+| Reset Layout | Đặt lại bố cục |  |
 | Fort Firewall's Service | Dịch vụ Fort Firewall |  |
 | Options | Tùy chọn |  |
 | Services | Dịch vụ |  |
 | Make Trackable | Làm cho có thể theo dõi |  |
 | Tray Menu | Menu khay hệ thống |  |
 | Self Protection | Tự bảo vệ |  |
+| Password | Mật khẩu |  |
 | Schedule | Lịch trình |  |
 | Driver | Trình điều khiển |  |

@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Main Window | Главное окно |  |
 | Dock to Main Window | Встроить в главное окно |  |
 | Undock from Main Window | Вынести из главного окна |  |
+| Panel | Панель |  |
+| Tool Bar | Панель инструментов |  |
+| Reset Layout | Сбросить расположение |  |
 | Fort Firewall's Service | Служба Fort Firewall |  |
 | Options | Опции |  |
 | Services | Службы |  |
 | Make Trackable | Сделать отслеживаемой |  |
 | Tray Menu | Меню трея | As in the other strings. The `.ts` also has: «Меню в трее» (RuleEditDialog). |
 | Self Protection | Самозащита |  |
+| Password | Пароль |  |
 | Schedule | Расписание |  |
 | Driver | Драйвер |  |

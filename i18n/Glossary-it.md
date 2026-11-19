@@ -129,11 +129,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_it.ts`
 | Main Window | Finestra principale |  |
 | Dock to Main Window | Aggancia alla finestra principale |  |
 | Undock from Main Window | Sgancia dalla finestra principale |  |
+| Panel | Pannello |  |
+| Tool Bar | Barra degli strumenti |  |
+| Reset Layout | Reimposta layout |  |
 | Fort Firewall's Service | Servizio di Fort Firewall |  |
 | Options | Opzioni |  |
 | Services | Servizi |  |
 | Make Trackable | Rendi tracciabile |  |
 | Tray Menu | Menu dell'area di notifica | Windows' name of the tray: «area di notifica». The `.ts` also has: «Menu' Vassoio» (RuleEditDialog). |
 | Self Protection | Auto-protezione |  |
+| Password | Password |  |
 | Schedule | Programma |  |
 | Driver | Driver |  |

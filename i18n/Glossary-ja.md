@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Main Window | メインウィンドウ |  |
 | Dock to Main Window | メインウィンドウにドッキング |  |
 | Undock from Main Window | メインウィンドウからドッキング解除 |  |
+| Panel | パネル |  |
+| Tool Bar | ツールバー |  |
+| Reset Layout | レイアウトをリセット |  |
 | Fort Firewall's Service | Fort Firewall のサービス |  |
 | Options | オプション |  |
 | Services | サービス |  |
 | Make Trackable | 追跡可能にする |  |
 | Tray Menu | トレイメニュー |  |
 | Self Protection | セルフ プロテクション |  |
+| Password | パスワード |  |
 | Schedule | スケジュール |  |
 | Driver | ドライバー |  |

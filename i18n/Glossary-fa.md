@@ -128,11 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Main Window | پنجره اصلی |  |
 | Dock to Main Window | الحاق به پنجره اصلی |  |
 | Undock from Main Window | جدا کردن از پنجره اصلی |  |
+| Panel | پنل |  |
+| Tool Bar | نوار ابزار |  |
+| Reset Layout | بازنشانی چیدمان |  |
 | Fort Firewall's Service | سرویس Fort Firewall |  |
 | Options | تنظیمات | The `.ts` also has: «گزینه‌ها» (OptionsButton). |
 | Services | سرویس‌ها |  |
 | Make Trackable | قابل ردیابی کردن |  |
 | Tray Menu | منوی سینی |  |
 | Self Protection | محافظت از خود |  |
+| Password | گذرواژه |  |
 | Schedule | زمان‌بندی |  |
 | Driver | درایور |  |
