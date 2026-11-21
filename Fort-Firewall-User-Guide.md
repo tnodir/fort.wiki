@@ -289,7 +289,7 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 | 1 | Loopback and broadcast are allowed (see note 1) | **Options ▸ IP Addresses** | *not logged* |
 | 2 | **Filter Enabled** off: allow everything | Tray, **Options** | *not logged* |
 | 3 | **Block All Traffic** | Tray, **Options** | *not logged* |
-| 4 | **Block port 53 for other programs:** outbound connections to port 53 are blocked, **Block port 853 (DNS over TLS) for other programs:** to port 853 (see note 10) | **Options ▸ DNS** | **Block DNS port**, **Block DNS over TLS port** |
+| 4 | **Block ports 53 and 853 for other programs:** outbound connections to ports 53 and 853 are blocked (see note 10) | **Options ▸ DNS** | **Block DNS port**, **Block DNS over TLS port** |
 | 5 | The other **Block Traffic** modes (see note 2) | Tray, **Options** | *not logged* |
 | 6 | LAN addresses are allowed unless **Filter Local Network** is on | **Options ▸ IP Addresses** | *not logged* |
 | 7 | Addresses in **Block Addresses** are blocked, then those in **Allow Addresses** are allowed, for every program (see note 8) | **Options ▸ IP Addresses** | **Blocked Internet address**, **Allowed Internet address** |
@@ -518,7 +518,7 @@ The **Add Filter** / **Edit Filter** dialog builds one filter line; the **Text**
 | **Direction:** | **Inbound**, **Outbound**. |
 | **Protocol:** | **TCP**, **UDP**, **ICMP**, **ICMPv6**, and others in the text field, comma-separated: names or numbers, e.g. `IGMP, 47, 50-51`. |
 | **Area:** | **Localhost**, **LAN** (by **Local Network Addresses** in Options), **Internet**. |
-| **Host:** | Host names, one per line, e.g. `example.com`, `*.example.com`. See `host` in [Rule syntax](#rule-syntax). |
+| **Host:** | Host names, one per line, e.g. `example.com`, `*.example.com`, `.example.com`, `ads*.example.com`. See `host` in [Rule syntax](#rule-syntax). |
 | **Remote IP:**, **Remote Port:**, **Local IP:**, **Local Port:** | Empty means any. **Remote IP:** takes an address, a range or a subnet per line, the others comma-separated values, e.g. ports `53, 80-8080`. |
 | **ICMP Type:**, **ICMP Code:** | Shown instead of the ports when only **ICMP** and/or **ICMPv6** is ticked in **Protocol:**. Empty means any. Enter comma-separated numbers or ranges, e.g. type `0, 8, 13-14`, code `0-3`, or pick a name from the list: the types of the ticked protocol (of both, if both are ticked: the ICMPv6's names are marked), the codes of the type's number. **Custom** is shown for a value that isn't a name of the list. Picking a type clears the **ICMP Code:**. In the **Text** they are `ICMP_Type()` and `ICMP_Code()`. |
 | **Options:** | **Log**, **No Log**, **Alert**. |
@@ -729,10 +729,15 @@ A Zone is a named address list, or a list of host names. Open it from the tray: 
 | **Addresses from Inline Text** | Addresses typed into the dialog. |
 | **Addresses from Local File** | Put the file path in **URL:**. |
 | **WindowsSpyBlocker** | Downloaded list. |
-| **FireHOL Level-1** | Downloaded list of attack sources. |
+| **FireHOL Level-1 (attacks)** | Downloaded list of attack sources. |
 | **TAS-IX Addresses** | Downloaded list. |
+| **NetAPI Honeypot Attackers (attacks)** | Downloaded list of attack sources. |
 | **Hosts from Inline Text** | Host names typed into the dialog (see [Hosts Zones](#hosts-zones)). |
 | **Hosts from Local File** | Host names from a file: put the file path in **URL:**. |
+| **Hosts with Subdomains from Local File** | Likewise, each name matches its subdomains too, as `.example.com`. |
+| **Hosts with Subdomains from Hosts File** | The names of a `hosts` file (`0.0.0.0 example.com`), each with its subdomains: put the file path in **URL:**. |
+| **OISD Big** | Downloaded list of ad and tracker host names, with their subdomains. |
+| **StevenBlack Hosts** | Downloaded `hosts` file of ad and malware host names, with their subdomains. |
 
 **Custom URL** overrides a source's **URL:** and **Form Data:**.
 
@@ -741,9 +746,11 @@ A Zone is a named address list, or a list of host names. Open it from the tray: 
 A Hosts Zone lists host names, one per line:
 
 - `example.com` matches this name only;
-- `*.example.com` matches its subdomains of any depth, but not `example.com` itself.
+- `*.example.com` matches its subdomains of any depth, but not `example.com` itself;
+- `.example.com` matches the name and its subdomains;
+- `ads*.example.com`: `*` in a label matches any characters of it.
 
-Names are case-insensitive. A Hosts Zone gets no addresses from the **Zones Downloader**: the Service adds the addresses of its names from the DNS answers, each for the answer's time to live. This needs **Filter DNS** or **Collect the DNS Client's answers** in the [DNS tab](#dns-tab).
+Names are case-insensitive. A Hosts Zone gets no addresses from the **Zones Downloader**: the Service's DNS Forwarder adds the addresses of its names from the DNS answers, each for the answer's time to live, if the Zone is used by the IP Addresses, a Program or a Rule. This needs **Filter DNS** in the [DNS tab](#dns-tab). A Hosts Zone selected in **Block Zones** there blocks its names instead.
 
 ### When addresses are loaded
 
@@ -850,7 +857,7 @@ Unnamed values:
 | `area` | `localhost`, `lan`, `inet` |
 | `profile` | `public`, `private`, `domain`. One value per filter. |
 | `zones` | The rule's zones: no value or `result`, `accepted`, `rejected`. Needs **Inline Zones**. |
-| `host` | Remote addresses of host names, as in [Hosts Zones](#hosts-zones): `example.com`, `*.example.com`. Matches the addresses from the DNS answers of these names; needs **Filter DNS** or **Collect the DNS Client's answers** in the [DNS tab](#dns-tab). |
+| `host` | Remote addresses of host names, as in [Hosts Zones](#hosts-zones): `example.com`, `*.example.com`. Matches the addresses from the DNS answers of these names; needs **Filter DNS** in the [DNS tab](#dns-tab). |
 | `icmp_type`, `icmp_code` | ICMP type and code. |
 | `act` (`action`) | `allow`, `block`, `ask`, `drop` for this line. One value. |
 | `opt` (`option`) | `log`, `nolog`, `alert`. `log` overrides the rule's unticked logging checkbox. |
@@ -923,7 +930,7 @@ The **Connections** window is the connection log. Hover the **Reason** icon to s
 |---|---|
 | **Program**, **Process ID**, **Protocol** | — |
 | **Local Host Name**, **Local IP**, **Local Port** | **Local IP** is hidden by default. |
-| **Remote Host Name**, **Remote IP**, **Remote Port** | **Remote IP** is hidden by default. |
+| **Remote Host Name**, **Remote IP**, **Remote Port** | **Remote IP** is hidden by default. With **Show host names**, **Remote Host Name** is the name the program resolved: by the Windows DNS Client's answer to the process (not on Windows 7), else by the DNS Forwarder's answer; without them, the address's reverse (PTR) name. |
 | **Direction**, **Action**, **Reason**, **Time** | **Action** has an overlay for alerted connections; its tool tip is **Allowed**, **Blocked** or **Dropped** (blocked silently). |
 
 The right-click menu has:
@@ -1118,20 +1125,26 @@ The DNS options work only with the service: without it, a warning over them says
 
 | Section | Option | Default | Notes |
 |---|---|---|---|
-| **DNS Forwarder** | **Filter DNS** | Off | Resolves only the host names of the enabled [Hosts Zones](#hosts-zones) and of the `host()` filters (see [Rule syntax](#rule-syntax)); other names are not found. |
-| | **Block port 53 for other programs** | On | While **Filter DNS** is on, blocks the connections of the programs other than Fort's Service to the DNS servers' port 53 (UDP and TCP), the LAN's ones too: they can't resolve the names past the DNS Forwarder. Loopback connections, e.g. to the forwarder on `127.0.0.1`, stay allowed. **Reason** shows **Block DNS port**: see step 4 of [How Fort decides](#how-fort-decides). |
-| | **Block port 853 (DNS over TLS) for other programs** | On | Likewise, blocks the connections to the DNS over TLS and over QUIC servers' port 853 (TCP and UDP). **Reason** shows **Block DNS over TLS port**. |
-| | **Upstream DNS servers:** | empty | Comma-separated, e.g. `1.1.1.1, 9.9.9.9`. Empty uses the network adapters' DNS servers. A server that is the forwarder itself (e.g. an adapter's `127.0.0.1`) makes a loop: the Service's log has a warning, and **Test** shows **Loop**. |
-| **DNS Client** | **Collect the DNS Client's answers** | Off | While **Filter DNS** is off, adds the addresses of the names of the Hosts Zones and of the `host()` filters, resolved by Windows. |
+| **DNS Forwarder** | **Filter DNS** | Off | Resolves the host names by the **Upstream DNS servers**. Before answering, adds the addresses of the names of the [Hosts Zones](#hosts-zones) used by the IP Addresses, Programs and Rules, and of the `host()` filters (see [Rule syntax](#rule-syntax)). The names of the **Block Zones** are not found. |
+| | **Upstream DNS servers:** | **Adapters' DNS servers** | One server per line (commas and spaces separate them too): addresses, e.g. `1.1.1.1`, or DNS over HTTPS URLs with the server's address, e.g. `https://dns.example/dns-query?ip=192.0.2.1`. Plain and DNS over HTTPS servers can't be mixed: a warning under the list says so. The list over it fills in the servers of a provider: Cloudflare, Cloudflare (with Malware Filter), Quad9, AdGuard, Foundation for Applied Privacy; it shows **Custom** for other servers. An empty list uses the network adapters' DNS servers. A server that is the forwarder itself (e.g. an adapter's `127.0.0.1`) makes a loop: the Service's log has a warning, and **Test** shows **Loop**. |
+| | **Test** | — | Asks each saved server for `example.com` and shows the results under the list. Works only with the Service. |
+| | **Block ports 53 and 853 for other programs** | Off | While **Filter DNS** is on, blocks the connections of the programs other than Fort's Service to the DNS servers' port 53 (UDP and TCP), and to the DNS over TLS and over QUIC servers' port 853 (TCP and UDP), the LAN's servers too: the programs can't resolve the names past the DNS Forwarder. Loopback connections, e.g. to the forwarder on `127.0.0.1`, stay allowed. **Reason** shows **Block DNS port** or **Block DNS over TLS port**: see step 4 of [How Fort decides](#how-fort-decides). Turn it on after checking that the names are resolved with **Filter DNS** on: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. |
+| | **Block Zones:** | none | The names of the selected enabled Hosts Zones are not found, even if a `host()` filter lists them. An answer is blocked too when its canonical names or its HTTPS records' targets are in them. |
 
 > [!NOTE]
-> - Both options work only with the Service.
+> - The options work only with the Service.
 > - With **Filter DNS** on, the Service answers the system's DNS queries on `127.0.0.1`: a rule of the Name Resolution Policy Table sends them there. The rule is removed when the option is turned off.
-> - When the DNS Forwarder doesn't work with the saved options, a warning under **Filter DNS** says why: the **Upstream DNS servers** mix plain and DNS over HTTPS ones or are invalid, port 53 of `127.0.0.1` is busy (e.g. another DNS server uses it), or the rule of the Name Resolution Policy Table can't be added. Till then the Block Zones don't work. A failed start is retried when the options are saved again. `dns report` prints the same, see [Command line](#command-line).
-> - A matched name is resolved by the upstream servers. Its addresses are added to the matching Hosts Zones and `host()` filters before the program gets the answer.
-> - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 it is blocked by **Block port 53 for other programs**, by DNS over TLS by **Block port 853 (DNS over TLS) for other programs**, by DNS over HTTPS (e.g. a browser's secure DNS) it is not.
-> - **Collect the DNS Client's answers** sees an answer only after the program got it, so the program's first connection to a new address may be blocked. Names are not blocked.
-> - *Windows 7:* the DNS client ignores the Name Resolution Policy Table's rule, so with **Filter DNS** on no name of the system is resolved: set the adapters' DNS servers to `127.0.0.1` yourself, see [Filter DNS on Windows 7](#filter-dns-on-windows-7). **Collect the DNS Client's answers** doesn't work there: Windows 7's DNS client reports no answers.
+> - When the DNS Forwarder doesn't work with the saved options, a warning at the bottom of the tab says why:
+>   - it isn't started: the **Upstream DNS servers** mix plain and DNS over HTTPS ones or are invalid, or port 53 of `127.0.0.1` is busy (e.g. another DNS server uses it);
+>   - the system's queries don't reach it: the rule of the Name Resolution Policy Table can't be added or is overridden (e.g. by the Group Policy's rules), or the connections to port 53 of the loopback are blocked (e.g. by a VPN's DNS leak protection). Then no name is resolved while **Block ports 53 and 853 for other programs** is on;
+>   - the Hosts Zones' names database can't be opened or written: the names are matched by the outdated ones or not at all;
+>   - the names of an enabled Block Zone aren't loaded: no name is resolved till then.
+>
+>   A failed start is retried when the options are saved again. `dns report` prints the same, see [Command line](#command-line).
+> - The addresses of an answer are added to the matching Hosts Zones and `host()` filters before the program gets the answer.
+> - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 or by DNS over TLS it is blocked by **Block ports 53 and 853 for other programs**, by DNS over HTTPS (e.g. a browser's Secure DNS) it is not: it goes to port 443 of the web sites.
+> - The Windows DNS Client's answers are used only for the [Connections](#connections)' **Remote Host Name**, not for the Zones.
+> - *Windows 7:* the DNS client ignores the Name Resolution Policy Table's rule, so with **Filter DNS** on no name of the system is resolved: set the adapters' DNS servers to `127.0.0.1` yourself, see [Filter DNS on Windows 7](#filter-dns-on-windows-7).
 
 *TODO: Add a screenshot.*
 
@@ -1139,7 +1152,7 @@ The DNS options work only with the service: without it, a warning over them says
 
 Send the system's DNS queries to Fort by the network adapters' DNS servers:
 
-1. In the DNS tab, enter the **Upstream DNS servers**, e.g. `1.1.1.1, 9.9.9.9`. Don't leave the list empty: it would take the adapters' servers, i.e. `127.0.0.1`, Fort itself, and no name would be resolved (a loop: **Test** shows **Loop**). Turn on **Filter DNS** and apply.
+1. In the DNS tab, enter the **Upstream DNS servers**, e.g. `1.1.1.1` and `9.9.9.9` on two lines, or select a provider. Don't leave the list empty: it would take the adapters' servers, i.e. `127.0.0.1`, Fort itself, and no name would be resolved (a loop: **Test** shows **Loop**). Turn on **Filter DNS** and apply.
 2. Save the two scripts below to files, e.g. into `C:\Fort`.
 3. Run `fort-dns-set.ps1` as administrator: **Start ▸ All Programs ▸ Accessories ▸ Windows PowerShell**, right-click **Windows PowerShell** ▸ **Run as administrator**, then:
    ```bat
@@ -1406,14 +1419,14 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 - `simulate`: `app` (the program's number, 0 if not in the list), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `terminated` (decided by a Terminating Rule), `hostDependent` (the result may depend on the host names, without `host`), `hostName` (`none`, `matched`, `blocked` by a Block Zone, or `noForwarder`).
 - `conn list` and `pending list`: `alerted`, `blocked`, `dir` (`out` or `in`), `dropped`, `id`, `inherited`, `local` and `remote` (`<ip>:<port>`), `loopback`, `path`, `pid`, `proto` (the protocol's number), `reason`, `rule`, `terminated`, `time` (Unix time), `zone`.
 - `dns test`: `<server>: <result>`, e.g. `1.1.1.1: NOERROR 23 ms`. `<server>` is `adapters` when the list is empty: the network adapters' DNS servers are tested together. `<result>`: the answer's code (`NOERROR`, `SERVFAIL`, `REFUSED`…) and time, `error: <text>`, `timeout` (no answer in 5 seconds), `loop` (the server is the DNS Forwarder itself, e.g. an adapter's `127.0.0.1`) or `invalid server`. With an invalid server no server is asked, and only the invalid ones are printed.
-- `dns report`: `off` (**Filter DNS** is off), `started`, `nrpt-error` (started, but the rule of the Name Resolution Policy Table can't be added: the system's queries don't reach it), `mixed-servers` (not started: the plain and DNS over HTTPS servers are mixed), `invalid-servers` (not started: the servers are invalid) or `listen-error: <text>` (not started: port 53 of `127.0.0.1` can't be listened, e.g. another DNS server uses it; `<text>` is the system's error).
+- `dns report`: `off` (**Filter DNS** is off), `started`, `checking` (started, the system's queries aren't known to reach it yet), `nrpt-error` (started, but the rule of the Name Resolution Policy Table can't be added: the system's queries don't reach it), `nrpt-ignored` (started, but the rule is overridden, e.g. by the Group Policy's rules, or the connections to port 53 of the loopback are blocked, e.g. by a VPN), `mixed-servers` (not started: the plain and DNS over HTTPS servers are mixed), `invalid-servers` (not started: the servers are invalid), `listen-error: <text>` (not started: port 53 of `127.0.0.1` can't be listened, e.g. another DNS server uses it; `<text>` is the system's error), `zones-error: <text>` (started, but the Hosts Zones' names database can't be opened or written) or `block-zones-error` (started, but no name is resolved: the names of an enabled Block Zone aren't loaded; `: <text>` may follow).
 
 ### Exit codes
 
 | Code | Meaning |
 |:-:|---|
 | 0 | Success. |
-| 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71; for `dns report`, off = 70, started = 71, nrpt-error = 72, mixed-servers = 73, invalid-servers = 74, listen-error = 75. |
+| 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71; for `dns report`, off = 70, started = 71, checking = 72, nrpt-error = 73, nrpt-ignored = 74, mixed-servers = 75, invalid-servers = 76, listen-error = 77, zones-error = 78, block-zones-error = 79. |
 | 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`, `get-rules`, `set-rules`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `zone del`: no Zone with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `pending`: no paused connection with that ID. `dns test`: not every server answered `NOERROR`. |
 | 2 | Any other failure, e.g. `prog del` for a program that is not in the list, an invalid rule text for `rule set-text`, or `rule add` of an existing name. |
 
