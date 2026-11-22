@@ -1337,7 +1337,7 @@ To force a new password prompt, close the protected windows and click **Lock** i
 
 When a password is set, the commands except `home show`, `graph` and `conf update-driver` ask for it. Only Fort's tray process can show the password prompt: with the service alone, they fail with *"Password required"*.
 
-The windows' commands (`home`, `window`, `graph`) need the tray process too: the service alone fails them with *"The service has no windows: run the tray process"*.
+The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process too: the service alone fails them with *"The service has no windows: run the tray process"*.
 
 ### General
 
@@ -1396,6 +1396,28 @@ The windows' commands (`home`, `window`, `graph`) need the tray process too: the
 | `pending list [<path>]` | Prints the paused connections of [Ask to Connect](#ask-to-connect), as `conn list`. |
 | `pending allow\|block\|continue <conn-id>` | Decides on a paused connection, as its **Paused Connections** window: **Allow** (once), **Block** or **Continue**. An inbound connection can't be allowed once. |
 | `pending allow-proc <conn-id> [<seconds>]` | Allows the connection's process for the time, or till its exit, as **Allow Process**. |
+
+### Windows' controls
+
+For UI tests and scripts: the commands inspect and use the controls of the open windows (`window show` opens one).
+
+| Command | Description |
+|---|---|
+| `ui tree [<path>] [depth=<count>]` | Prints the control and its descendants, one per line: its path, then `class`, `enabled`, `visible`, `text`, `currentText`, `value`, `windowTitle` and `checked`, where they apply. `depth` limits the levels below it. Without `<path>`, prints the top-level windows only. |
+| `ui get <path> <property>` | Prints the control's property, e.g. `text`, `enabled` or `geometry`; of a list or table also `rowCount` and `columnCount`; of any control `class`; of any path `exists`: 1 if a control has it, else 0. |
+| `ui click <path> [button=left\|right\|middle] [count=1\|2]` | Clicks the control in its center. A right click opens its context menu too. A menu's item is only clicked once by the left button; the item of an open menu is clicked in it, which closes the menu. |
+| `ui hover <path>` | Moves the mouse into the control's center. |
+| `ui drag <path> [dx=<pixels>] [dy=<pixels>]` | Drags from the control's center by the offset, e.g. a splitter's handle. |
+| `ui type <path> <text>` | Types the text into the control. |
+| `ui key <path> <keys>` | Presses the keys, e.g. `Return`, `Esc` or `Ctrl+A`. |
+| `ui cells <view> [rows=<range>] [cols=<range>]` | Prints a list's or table's header and rows: the row's number, then its cells, separated by tabs. A tree's expanded row is followed by its children, numbered by its number, a dot and theirs, e.g. `2.0`. Without `cols`, the hidden columns are skipped. `<range>`: `<first>-<last>`, `<first>-` or `<index>`, from 0. |
+| `ui select <view> <row> [column=<index>]` | Makes the row current and selected. `<row>` is its number printed by `cells`. |
+| `ui wait <path> <property>=<value> [timeout=<msecs>]` | Waits till the property has the value, as printed by `get`, e.g. `visible=1`, or `exists=0` for a closed window; the control may not exist yet. Fails after the timeout, 5000 by default, with the last value or error. |
+| `ui grab <path> <file>` | Saves the control's image to a PNG file. |
+
+`<path>`: the top-level window's name, then its descendants' names separated by `/`, e.g. `connections/editSearch`. A window's name is the one of `window show`, or a top-level window's name as printed by `ui tree`. A control's name is its object name or, without one, `<class>[<n>]`: the n-th unnamed child of the class, from 0, e.g. `QLineEdit[0]`. A message box's buttons are named by their standard ones: `btYes`, `btNo`, `btOk`, `btCancel`… The intermediate controls may be skipped: each name is searched at the least depth below the previous one. A path of several controls fails with their full paths.
+
+`click`, `hover`, `drag`, `type`, `key` and `select` succeed once the input is accepted: it is processed after the command, so check its effect by `ui wait`. They fail on a hidden or disabled control and on a window blocked by a dialog. A too large output (over 1 MB compressed, e.g. a big table or window) fails with *"No result from the running instance"*: limit `cells` by `rows`, grab a smaller control.
 
 A relative `<file>` is resolved against the command's current folder. Give `backup` a full `<folder>` path.
 
