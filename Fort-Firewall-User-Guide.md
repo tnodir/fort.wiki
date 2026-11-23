@@ -1142,7 +1142,7 @@ The DNS options work only with the service: without it, a warning over them says
 >
 >   A failed start is retried when the options are saved again. `dns report` prints the same, see [Command line](#command-line).
 > - The addresses of an answer are added to the matching Hosts Zones and `host()` filters before the program gets the answer.
-> - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 or by DNS over TLS it is blocked by **Block ports 53 and 853 for other programs**, by DNS over HTTPS (e.g. a browser's Secure DNS) it is not: it goes to port 443 of the web sites.
+> - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 or by DNS over TLS it is blocked by **Block ports 53 and 853 for other programs**, by DNS over HTTPS (e.g. a browser's Secure DNS) it is not: it goes to port 443 of the web sites. Turn the browser's Secure DNS off, or set it to use the system's DNS. Firefox turns on DNS over HTTPS by default in some regions: the name `use-application-dns.net` in a Block Zone keeps it off, as Firefox doesn't turn it on when this name isn't found; Secure DNS turned on by the user stays on.
 > - The Windows DNS Client's answers are used only for the [Connections](#connections)' **Remote Host Name**, not for the Zones.
 > - *Windows 7:* the DNS client ignores the Name Resolution Policy Table's rule, so with **Filter DNS** on no name of the system is resolved: set the adapters' DNS servers to `127.0.0.1` yourself, see [Filter DNS on Windows 7](#filter-dns-on-windows-7).
 
