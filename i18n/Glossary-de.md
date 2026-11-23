@@ -118,6 +118,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_de.ts`
 | Traffic | Datenverkehr |  |
 | Statistics | Statistiken |  |
 | Traffic Graph | Datenverkehrsdiagramm |  |
+| Activity | Aktivität |  |
 | Quota Alert | Kontingentalarm |  |
 
 ## Application

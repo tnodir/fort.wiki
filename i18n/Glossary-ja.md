@@ -118,6 +118,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Traffic | トラフィック |  |
 | Statistics | 統計 |  |
 | Traffic Graph | トラフィックグラフ | The `.ts` also has: «トラフィック グラフ» (OptMainPage, TrayIcon). |
+| Activity | アクティビティ |  |
 | Quota Alert | 制限警告 |  |
 
 ## Application

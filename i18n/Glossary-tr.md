@@ -119,6 +119,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Traffic | Trafik |  |
 | Statistics | İstatistikler |  |
 | Traffic Graph | Trafik Tablosu |  |
+| Activity | Etkinlik |  |
 | Quota Alert | Kota Alarmı |  |
 
 ## Application

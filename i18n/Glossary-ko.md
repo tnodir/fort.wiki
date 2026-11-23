@@ -117,6 +117,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Traffic | 트래픽 |  |
 | Statistics | 통계 |  |
 | Traffic Graph | 트래픽 그래프 |  |
+| Activity | 활동 |  |
 | Quota Alert | 할당량 경보 |  |
 
 ## Application

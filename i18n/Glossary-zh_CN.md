@@ -118,6 +118,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Traffic | 流量 | As in the sentences. The `.ts` also has: «数据流量» (OptionsPage, StatisticsPage, TrafficWindow, TrayIcon). |
 | Statistics | 统计数据 |  |
 | Traffic Graph | 流量图 |  |
+| Activity | 活动 |  |
 | Quota Alert | 配额提示 |  |
 
 ## Application

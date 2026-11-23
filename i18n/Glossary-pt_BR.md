@@ -118,6 +118,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_pt_BR.
 | Traffic | Tráfego |  |
 | Statistics | Estatísticas |  |
 | Traffic Graph | Gráfico de Tráfico |  |
+| Activity | Atividade |  |
 | Quota Alert | Alerta de Cota |  |
 
 ## Application

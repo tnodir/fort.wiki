@@ -141,6 +141,7 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | [Traffic](Fort-Firewall-User-Guide#traffic) | The bytes sent and received; the Traffic window. |
 | [Statistics](Fort-Firewall-User-Guide#statistics-tab) | The collected traffic and connections; the Options' tab. |
 | [Traffic Graph](Fort-Firewall-User-Guide#traffic-graph) | The small window drawing the current speed. |
+| Activity | The window of the running processes and their allowed connections with the current speeds. |
 | [Quota Alert](Fort-Firewall-User-Guide#statistics-tab) | The message on exceeding the day's or month's traffic quota. |
 
 ## Application

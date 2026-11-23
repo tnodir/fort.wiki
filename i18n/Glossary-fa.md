@@ -118,6 +118,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Traffic | ترافیک |  |
 | Statistics | آمار |  |
 | Traffic Graph | نمودار ترافیک |  |
+| Activity | فعالیت |  |
 | Quota Alert | هشدار سهمیه |  |
 
 ## Application

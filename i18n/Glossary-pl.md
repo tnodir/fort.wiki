@@ -118,6 +118,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_pl.ts`
 | Traffic | Ruch |  |
 | Statistics | Statystyki |  |
 | Traffic Graph | Wykres ruchu |  |
+| Activity | Aktywność |  |
 | Quota Alert | Alert dotyczący limitu |  |
 
 ## Application

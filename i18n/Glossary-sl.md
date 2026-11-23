@@ -118,6 +118,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Traffic | Promet |  |
 | Statistics | Statistika |  |
 | Traffic Graph | Graf prometa |  |
+| Activity | Dejavnost |  |
 | Quota Alert | Opozorilo o kvoti |  |
 
 ## Application

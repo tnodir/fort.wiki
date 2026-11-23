@@ -118,6 +118,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Traffic | Lưu lượng |  |
 | Statistics | Thống kê |  |
 | Traffic Graph | Biểu đồ lưu lượng |  |
+| Activity | Hoạt động |  |
 | Quota Alert | Cảnh báo hạn mức |  |
 
 ## Application
