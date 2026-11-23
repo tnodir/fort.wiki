@@ -96,18 +96,15 @@ Download the installer from [Releases](https://github.com/tnodir/fort/releases/l
 
 You also need:
 
-- *Microsoft Visual C++ Redistributable* for the installer's architecture: [x64](https://aka.ms/vs/17/release/vc_redist.x64.exe) · [x86](https://aka.ms/vs/17/release/vc_redist.x86.exe) · [ARM64](https://aka.ms/vs/17/release/vc_redist.arm64.exe).
-  - The x86 installer needs the x86 redistributable, even on 64-bit Windows.
-  - Only the x86 installer checks for it, on a new install. If it is missing, the installer offers the download and exits.
-  - The x64 and ARM64 installers do not check, so install the redistributable first.
 - *Windows 10 and later:* Memory integrity (HVCI) must be off. See [below](#hvci--memory-integrity).
 - *Windows 7:* update KB4474419, for SHA-2 driver signatures.
   - On a new install, the x86 installer checks whether Windows can verify the driver's signature.
   - If it cannot, the installer points you to KB4474419.
 - *Administrator rights* to install the driver. Without the Windows Service, Fort must also *run* as Administrator.
+- *Fort 3.21.0 and older:* also the *Microsoft Visual C++ Redistributable*, see the [FAQ](FAQ#fort-firewall-3210-or-older-fails-to-start-due-to-a-missing-dll).
 
 > [!NOTE]
-> The installer's Windows-version, HVCI, VC++ and KB4474419 checks run only on a *new* install, not on an upgrade.
+> The installer's Windows-version, HVCI and KB4474419 checks run only on a *new* install, not on an upgrade.
 
 ### HVCI / Memory integrity
 

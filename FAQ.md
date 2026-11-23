@@ -1,6 +1,6 @@
-### Fort Firewall fails to install due to a missing DLL
+### Fort Firewall 3.21.0 or older fails to start due to a missing DLL
 
-Install the [latest Visual C++ x86 redistributable packages](https://github.com/tnodir/fort#system-requirements).
+These versions need the latest *Microsoft Visual C++ Redistributable* for the installer's architecture: [x64](https://aka.ms/vs/17/release/vc_redist.x64.exe) · [x86](https://aka.ms/vs/17/release/vc_redist.x86.exe) · [ARM64](https://aka.ms/vs/17/release/vc_redist.arm64.exe). The x86 installer needs the x86 one, even on 64-bit Windows. Newer versions don't need it.
 
 ***
 
