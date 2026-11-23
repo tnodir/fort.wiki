@@ -41,12 +41,13 @@ Fort uses its own Windows Filtering Platform (WFP) driver; it does not configure
 - [Further documentation](#further-documentation)
 
 > [!TIP]
-> Most windows open from the tray menu (right-click the Fort icon). Most windows also have three buttons in the top-right corner:
+> Most windows open from the tray menu (right-click the Fort icon) or from the tool bar of the [My Fort](#main-window) window. Most windows also have these buttons in the top-right corner:
 > - a cog button, which opens **Options**;
-> - a chart button, which opens **Traffic**; its arrow opens the **Statistics** menu (**Traffic**, **Connections**, **Filter Simulator**);
-> - a menu button, which opens the tray menu.
+> - a chart button, which opens **Traffic**; its arrow opens the **Statistics** menu (**Traffic**, **Activity**, **Connections**, **Filter Simulator**);
+> - a menu button, which opens the tray menu;
+> - on the windows that can be docked into My Fort, an arrow button, which opens the window's menu: **Dock to My Fort**, **Help** and **Close**. See [Docking](#docking).
 >
-> **F1** opens the window's section of this guide; in **Options** and the Edit Program dialog, the section of the current tab.
+> **F1** opens the window's section of this guide; in **Options** and the Edit Program dialog, the section of the current tab; in My Fort, the section of the focused panel.
 
 ---
 
@@ -65,7 +66,8 @@ Fort identifies the program behind every connection by its executable path. It t
 - **Groups**, **Speed Limits** and **Time Periods** (schedules).
 - **Zones**: address lists, including downloadable block lists.
 - Text-based **Rules**.
-- Traffic statistics, a connection log with block reasons, and a live **Traffic Graph**.
+- Traffic statistics, the live **Activity** of the programs' connections, a connection log with block reasons, and a live **Traffic Graph**.
+- The **My Fort** window, into which the other windows dock as panels.
 - A **Filter Simulator**, which shows how Fort would decide on a connection.
 - Password protection and a command line.
 
@@ -135,7 +137,7 @@ The [HVCI wiki page](https://github.com/tnodir/fort/wiki/HVCI) has the details.
 | **Windows Service** | On | Installs and starts `FortFirewallSvc`. On a new install it also sets **Auto-run:** to **For all users**. Recommended. |
 | **Portable** | Off | Portable mode. See [below](#portable-mode). |
 
-You can change the service, Explorer integration and auto-run later in **My Fort**.
+You can change the service, Explorer integration and auto-run later in the [Installation](#installation-window) window.
 
 <img width="499" alt="2026-10-05_151323" src="https://github.com/user-attachments/assets/b92df2c8-3f9f-40f6-acff-da2526b7531a" />
 
@@ -154,19 +156,19 @@ You can change the service, Explorer integration and auto-run later in **My Fort
 
 Fort keeps its data in a `Data` folder next to `FortFirewall.exe`. It recognizes portable mode by a `README.portable` file in the same folder. The driver still needs Administrator rights.
 
-A portable copy can use the Windows Service too: **My Fort ▸ Windows Service ▸ Install** also installs the driver, and then Fort runs without Administrator rights. **Remove** removes both. On **Quit**, such a copy asks *"Remove the Windows Service and the Driver before quitting?"*: **Yes** removes them (with a UAC prompt) and quits, **No** just quits, **Cancel** keeps Fort running.
+A portable copy can use the Windows Service too: **Installation ▸ Windows Service ▸ Install** also installs the driver, and then Fort runs without Administrator rights. **Remove** removes both. On **Quit**, such a copy asks *"Remove the Windows Service and the Driver before quitting?"*: **Yes** removes them (with a UAC prompt) and quits, **No** just quits, **Cancel** keeps Fort running.
 
 There is no uninstaller. To remove portable Fort:
 
-1. Run Fort as Administrator and use **My Fort ▸ Portable ▸ Uninstall**.
+1. Run Fort as Administrator and use **Installation ▸ Portable ▸ Uninstall**.
 2. Choose **Quit** from the tray menu and wait for Fort to exit.
 3. Delete the folder.
 
 ### Updating
 
 1. In **Options ▸ Schedule**, enable **Fort Firewall Update Checker**. It is off by default; the interval is daily.
-2. When a release is found, a *"New version vX.Y.Z available!"* notification opens **My Fort ▸ About**.
-3. There, use **Download**, then **Install**. **Check for update** checks right away.
+2. When a release is found, a *"New version vX.Y.Z available!"* notification opens the [Updates](#updates-window) window. My Fort's **Help ▸ Check for Updates** opens it too.
+3. There, use **Download**, then **Install**. **Check for Updates** checks right away.
 
 **Options ▸ Options ▸ Auto Update** has three switches, all off by default:
 
@@ -174,7 +176,7 @@ There is no uninstaller. To remove portable Fort:
 |---|---|
 | **Auto-download new version** | Downloads a new release when it is found. |
 | **Auto-install after download** | Installs it silently after downloading. |
-| **Keep current version** | Keeps the current release available in **About** for download or reinstall when no newer release exists, and keeps its downloaded installer. |
+| **Keep current version** | Keeps the current release available in **Updates** for download or reinstall when no newer release exists, and keeps its downloaded installer. |
 
 <img width="676" alt="2026-10-05_151527" src="https://github.com/user-attachments/assets/42eecf59-02b6-4d20-b210-bf4b04b56a7f" />
 
@@ -233,7 +235,7 @@ Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 |---|---|
 | **My Fort**, **Programs** | Open these windows. |
 | **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods** and **Services** windows. |
-| **Statistics** ▸ | The **Traffic**, **Connections** and **Filter Simulator** windows. |
+| **Statistics** ▸ | The **Traffic**, **Activity**, **Connections** and **Filter Simulator** windows. |
 | **Traffic Graph** | Shows or hides the graph. |
 | **Filter Enabled** | The master switch for *network* filtering. |
 | **Snooze Alerts** | Stops the alert window from opening automatically. |
@@ -253,9 +255,58 @@ Notes on the menu:
 
 <img width="164" alt="2026-10-05_151911" src="https://github.com/user-attachments/assets/43f3b7a4-a02f-4a95-9af9-a023a9e0102d" />
 
-### My Fort window
+### Main window
 
-The **My Fort** page has four sections:
+The main window is named **My Fort**. It opens from the tray menu's **My Fort**, by the **Show My Fort** click action, by `-c home show`, or by starting `FortFirewall.exe` again while Fort is running. It holds the other windows docked as panels (see [Docking](#docking)); with no panels, it shows a hint how to add them.
+
+The menu bar:
+
+| Menu | Items |
+|---|---|
+| **File** | **Lock**, **Unlock** (see [Password](#password)), **Backup** ▸ (see below), **Quit**. |
+| **Tools** | **Review Alerts**: opens the alert window. See [Alerts](#alerts). |
+| **Window** | **Installation** (see [below](#installation-window)), **Reset Layout** (see [Docking](#docking)). |
+| **Help** | **Help** (F1); the links **Profile**, **Logs**, **Service Logs** (with the service) and **Releases**, which open these folders and the releases' page; **Check for Updates** (see [below](#updates-window)); **About**. |
+
+The tool bar has, from the left:
+
+- the tray menu's switches: **Filter Enabled**, **Snooze Alerts**, **Block Traffic** and **Filter Mode**, whose buttons show the selected mode's icon;
+- **Lock** and **Unlock**; **Lock** is disabled with the hint **No Password** while no password is set;
+- the **Installation** button, which opens the [Installation](#installation-window) window; its icon is gray while the driver isn't installed;
+- the Options, Statistics and menu buttons, as in the other windows.
+
+The tray menu's items keep their hot keys in My Fort, and the windows opened from its menus follow the tray's **Switch Window visibility** option.
+
+**File ▸ Backup** ▸ has these choices; they are disabled while the password is required:
+
+> [!WARNING]
+> - **Export** saves the configuration, settings and statistics to a folder.
+> - **Import** *replaces* all options and programs with the backup. All the windows are closed, My Fort too, and restored by the backup's settings.
+> - **Import new programs** only adds programs whose path is not yet in the list, and leaves existing entries unchanged.
+>   - The added programs keep basic flags, such as the Allow/Block action, and are marked as alerts.
+>   - They lose their Groups, Zones, Rule, Speed Limits and custom icon. Review and reassign those.
+
+Also:
+
+- Closing My Fort closes its panels, but not the windows opened separately. **Esc** doesn't close it.
+- While the tray icon is hidden, My Fort opens on startup (**Options ▸ Interface ▸ My Fort ▸ Auto-Show Window**), and closing it quits Fort.
+- My Fort itself isn't password-protected: its panels are restored on its opening, but stay disabled till the password is entered.
+- Without the service and Administrator rights, Fort cannot access the driver: at startup it offers to install the Windows Service.
+
+#### Docking
+
+These windows can be docked into My Fort as panels: **Programs**, **Services**, **Rules**, **Traffic**, **Activity**, **Connections**, **Zones**, **Groups**, **Speed Limits** and **Time Periods**. **Activity** is docked by default. Their variants, such as a program's Program Connections window, and the edit dialogs are always separate windows.
+
+- To dock a window, use **Dock to My Fort** in its window menu (the arrow button in its top-right corner). To undock a panel, use **Undock from My Fort** in its title bar, or drag the panel by its title bar out of My Fort: it becomes a window there.
+- Drag a panel by its title bar to place it beside another panel or onto it, as a tab.
+- **Window ▸ Reset Layout** gathers the open panels into one group of tabs.
+- A window opens where it was last: docked or separate. My Fort reopens its panels as they were.
+- A panel's title bar shows the window's own controls, e.g. the search field, and its window menu: **Undock from My Fort**, **Help**, **Close**. A panel hides its Options, Statistics and menu buttons: the tool bar has them.
+- A panel's shortcuts work while the focus is in it. **Esc** closes only a separate window.
+
+### Installation window
+
+Opens from My Fort's **Window ▸ Installation** or its tool bar's **Installation** button. It has four sections:
 
 | Section | Contents |
 |---|---|
@@ -264,16 +315,13 @@ The **My Fort** page has four sections:
 | **Portable** | **Uninstall** (portable mode only). |
 | **Integration** | **Windows Explorer integration**, **Control Panel: Sounds integration**, **Auto-run:** (**Disabled** / **For current user** / **For all users**). |
 
-The **About** page shows the version and updates.
+The driver, portable and all-users controls require Administrator rights. The window is password-protected.
 
-Also in the window:
+### Updates window
 
-- *Footer links:* **Profile**, **Logs**, **Service Logs**, **Releases** and **Help**.
-- **Lock** / **Unlock**: shown if a password is set.
-- *Admin-only controls:* the driver, portable and all-users controls require Administrator rights.
-- Without the service and Administrator rights, Fort cannot access the driver: at startup it offers to install the Windows Service.
+Opens from My Fort's **Help ▸ Check for Updates**, from the new version's notification, or by a double click on the **Fort Firewall Update Checker** task in **Options ▸ Schedule**. It shows **New Version** with the release's notes, **Current Version** (with **Keep current version**), or **No Update**, and the **Download**, **Install** and **Check for Updates** buttons. See [Updating](#updating). The window is password-protected.
 
-<img width="676" alt="2026-10-05_152052" src="https://github.com/user-attachments/assets/d9b58d75-dc0f-4d9e-88c2-8fe2af70f2f5" />
+**Help ▸ About** shows Fort's version, copyright and home page.
 
 ---
 
@@ -893,7 +941,7 @@ udp(53)
 
 ## Traffic, connections and Filter Simulator
 
-These windows open from the tray **Statistics** ▸ menu, or from the chart button in the top-right corner of most windows.
+These windows (**Traffic**, **Activity**, **Connections**, **Filter Simulator**) open from the tray **Statistics** ▸ menu, or from the chart button in the top-right corner of most windows.
 
 ### Traffic
 
@@ -910,6 +958,41 @@ The **Traffic** window shows per-program **Download** and **Upload** in **Hourly
 <img width="1027" alt="2026-10-05_155002" src="https://github.com/user-attachments/assets/a1a147df-491b-4217-bdcf-f805ec434c48" />
 
 *TODO: The screenshot may be outdated.*
+
+### Activity
+
+Open it from the tray: **Statistics ▸ Activity**. It is docked into [My Fort](#main-window) by default.
+
+The **Activity** window shows the live allowed connections with their speeds, as a tree:
+
+- the programs: by their names, in bold;
+- their processes: **Process <PID>**, or the executable's name and PID for another executable of a [wildcard](#wildcard-paths) program;
+- the processes' connections: by the remote host's name or address and port, with the protocol in parentheses, if not TCP, and the direction's arrow icon. A name in *italics* is the address's reverse (PTR) name: the name the program resolved isn't known, e.g. for a connection made before the service started.
+
+A program's and a process's speeds and totals are the sums of their connections'. The values are updated twice a second.
+
+| Columns | Notes |
+|---|---|
+| **Program**, **PID**, **Parent** | **PID** is hidden by default. **Parent** is the parent process, its path in the tooltip. |
+| **Protocol**, **Local Address**, **Local Port**, **Remote Address**, **Remote Port**, **Host Name** | Hidden by default. |
+| **Direction**, **Reason** | Hidden by default. Icons, as in [Connections](#connections): hover the **Reason** icon for its details. |
+| **DL Speed**, **UL Speed**, **DL Total**, **UL Total** | Download and upload, per second and in total. |
+| **Connections**, **Time** | The count of the connections, and when a connection was made. |
+
+Right-click the header to show or hide the columns, and click a column's header to sort by it. The new rows are inserted by the current sort, but the changed values don't move the rows.
+
+**Search /** filters the connections as the [Connections](#connections) search does; only the programs and processes with found connections are shown. **Find** (Ctrl+F) focuses it.
+
+The right-click menu of a connection has:
+
+- **Copy as Filter** (Ctrl+Shift+C): the selected connections;
+- **Lookup IP** (Ctrl+Shift+L): the remote address;
+- **Filter Simulator**: opens the [Filter Simulator](#filter-simulator) for this connection.
+
+> [!NOTE]
+> - Only the live connections are shown, without history: a closed connection is removed at once.
+> - Blocked connections aren't shown, nor those allowed by the options alone, before the program is checked: e.g. loopback and the LAN while **Filter Local Network** is off (steps 1 and 6 of [How Fort decides](#how-fort-decides)).
+> - With **Filter Enabled** off, the connections are shown while **Collect Traffic, when Filter Disabled** is on, with the **Unknown** reason.
 
 ### Connections
 
@@ -1007,17 +1090,10 @@ The buttons at the bottom:
 
 | Button | Choices |
 |---|---|
-| **Backup** | **Export**, **Import**, **Import new programs** (see below). |
 | **Default** | **Reset to default all options**, **Reset to default current tab**. |
 | — | **OK**, **Apply** (Ctrl+S), **Cancel**. |
 
-> [!WARNING]
-> *Backup choices:*
-> - **Export** saves the configuration, settings and statistics to a folder.
-> - **Import** *replaces* all options and programs with the backup. The windows are restored by the backup's settings too.
-> - **Import new programs** only adds programs whose path is not yet in the list, and leaves existing entries unchanged.
->   - The added programs keep basic flags, such as the Allow/Block action, and are marked as alerts.
->   - They lose their Groups, Zones, Rule, Speed Limits and custom icon. Review and reassign those.
+The backup is in My Fort's **File ▸ Backup** menu: see [Main window](#main-window).
 
 ### Options tab
 
@@ -1057,6 +1133,8 @@ The buttons at the bottom:
 | | **Theme:** | System |
 | | **Style:** | Fusion |
 | | **Style Sheet:** | none (see below) |
+| | **Font:** | Tahoma, 9 |
+| | **Icon Size in Lists:** | 16 |
 | | **Use System Regional Settings** | On |
 | | **Exclude from screen capture** | Off |
 | **Hot Keys** | **Enabled** | Off |
@@ -1064,10 +1142,9 @@ The buttons at the bottom:
 | | **Filter Enabled** | Ctrl+Alt+Shift+F |
 | | **Group Modifier** | Ctrl+Alt+Shift (+ F1–F12 for the first 12 Groups in the tray menu) |
 | | **Rule Modifier** | none |
-| **My Fort** | **Auto-Show Window** | On |
-| | **Auto-Show Menu** | Off |
+| **My Fort** | **Auto-Show Window** (when the tray icon is hidden) | On |
 | | **Show Splash screen on startup** | On |
-| | **Show window icons as in tray icon** | Off |
+| | **Show the current state in the windows' icons** (the Filter Mode, alerts, as the tray icon) | Off |
 | **Programs** | **Use System Notifications for New Programs** | On |
 | | **Auto-Show Alert Window for New Programs** | On (see below) |
 | | **Alert Window is Always on top** | On |
@@ -1289,7 +1366,7 @@ Set it in **Options ▸ Options ▸ Password:**.
 
 It protects:
 
-- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Services**, **Traffic**, **Connections** and **Filter Simulator** windows;
+- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Services**, **Traffic**, **Activity**, **Connections**, **Filter Simulator**, **Installation** and **Updates** windows, also docked into My Fort, and its **File ▸ Backup**;
 - the alert window;
 - command-line commands, except `home show`, `graph` and `conf update-driver`.
 
@@ -1302,7 +1379,7 @@ It protects:
 | **Program exit** | Until Fort exits. |
 | **5 minutes**, **10 minutes**, **30 minutes**, **1 hour** | For this time. |
 
-To force a new password prompt, close the protected windows and click **Lock** in **My Fort**. With a choice other than **Window closed**, **Options ▸ Options** also shows a **Lock the password (unlocked till "…")** button below **Password:**.
+To force a new password prompt, close the protected windows and click **Lock** in **My Fort** (the **File** menu or the tool bar). With a choice other than **Window closed**, **Options ▸ Options** also shows a **Lock the password (unlocked till "…")** button below **Password:**.
 
 <img width="332" alt="2026-10-05_155643" src="https://github.com/user-attachments/assets/9b1642e3-5c13-41de-a5f7-25c95ebbb220" />
 
@@ -1341,7 +1418,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | Command | Description |
 |---|---|
 | `home show` | Shows My Fort. |
-| `window show <name> [<tab>]` | Opens a window: `home`, `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `time-periods`, `connections`, `statistics`, `services`, `filter-sim` or `graph`. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `statistics`, `graph` or `schedule`, or its index from 0. |
+| `window show <name> [<tab>]` | Opens a window: `main` (My Fort; also `home`), `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `time-periods`, `activity`, `connections`, `statistics`, `services`, `filter-sim` or `graph`. A dockable window opens where it was last: docked into My Fort or separate. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `dns`, `statistics`, `graph` or `schedule`, or its index from 0. |
 | `graph show\|hide\|switch` | Shows, hides or toggles the Traffic Graph. |
 | `filter on\|off\|report` | Filtering on/off. |
 | `filter-mode learn\|ask\|block\|allow\|ignore\|report` | The Filter Mode. |
@@ -1661,7 +1738,7 @@ Turn off Memory integrity, then restart. See [HVCI / Memory integrity](#hvci--me
 <details>
 <summary>The driver is not working</summary>
 
-- Use **My Fort ▸ Driver ▸ Reinstall** (needs admin rights).
+- Use **Installation ▸ Driver ▸ Reinstall** (needs admin rights).
 - Without the service, run Fort as Administrator.
 
 </details>
@@ -1694,7 +1771,7 @@ The zip contains:
 
 | File | Contents |
 |---|---|
-| `ServiceLogs`, `UserLogs` | The Windows Service's and the UI's logs. **My Fort ▸ Logs** / **Service Logs** open these folders. |
+| `ServiceLogs`, `UserLogs` | The Windows Service's and the UI's logs. My Fort's **Help ▸ Logs** / **Service Logs** open these folders. |
 | `fortfw-events.xml` | The driver's events from the System event log. Turn on **Trace Driver Events** for more of them. |
 | `wfpstate.xml` | The Windows Filtering Platform's state: the filters of Fort and of other programs. |
 | `system.txt` | The Windows version and the state of the driver and the service. |

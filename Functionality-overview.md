@@ -85,6 +85,7 @@ block no|inet|lan|inet-lan|all|report
 prog allow|block|kill|ask|add|del|report|get <app-path>
 prog set <app-path> <key>=<value>...
 prog set-filters|get-filters <app-path> <file-path>
+prog set-rules|get-rules <app-path> <file-path>
 group on|off|report|del <group-id>
 group add <group-name> [<key>=<value>...]
 group set <group-id> <key>=<value>...
@@ -112,11 +113,12 @@ zone update
 zone add <zone-name> <file-path> [<key>=<value>...]
 zone del <zone-id>
 dns test|report
+ui tree|get|click|hover|drag|type|key|cells|select|wait|grab ...
 ```
 
 The keys and the output's format are described in the User Guide's [Command line](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#command-line).
 
-For example, the `FortFirewall.exe -c home show` command will open the "My Fort" window of running Fort instance.
+For example, the `FortFirewall.exe -c home show` command will open the "My Fort" (main) window of running Fort instance.
 
 The `report` commands return also as exit code, starting from `70`.
 
@@ -162,7 +164,7 @@ Please don't remove the `README.portable` file, as this will reverse the portabi
 #### How to uninstall a portable installation:
 
 - Run the Fort Firewall as Administrator.
-- Open the 'My Fort' window and click on Portable: `Uninstall` button.
+- Open the 'Installation' window (My Fort: Window ▸ Installation) and click on Portable: `Uninstall` button.
 - Close the running Fort Firewall.
 - Delete the Fort Firewall application's folder.
 

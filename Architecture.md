@@ -10,7 +10,7 @@ Driver works with `Local System` (`Administrator`) privileges.
 
 ### Service (Optional)
 
-Fort Firewall can be configured to run as a Service in background by the installer's "Windows Service" option or via My Fort: Windows Service (without Administrator rights it asks for them).
+Fort Firewall can be configured to run as a Service in background by the installer's "Windows Service" option or via the Installation window (My Fort: Window ▸ Installation): Windows Service (without Administrator rights it asks for them).
 Service controls the Driver, the Database and settings processing from the UI Program.
 
 Service works with `Local System` (`Administrator`) privileges.
