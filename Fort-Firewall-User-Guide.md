@@ -1409,6 +1409,14 @@ To force a new password prompt, close the protected windows and click **Lock** i
 
 `FortFirewall.exe -c <command> [<arguments>]` controls the running Fort instance. `-o <file>` writes the command's output to a file instead of the console.
 
+`FortFirewall.exe` is a windowed program: the Command Prompt doesn't wait for it, so its output comes after the next prompt, and `%ERRORLEVEL%` isn't its [exit code](#exit-codes). Wait for it by `start`, pipe its output, or write it to a file:
+
+```bat
+start /wait "" FortFirewall.exe -c dns report
+FortFirewall.exe -c conf get | more
+FortFirewall.exe -o C:\Temp\conf.txt -c conf get
+```
+
 When a password is set, the commands except `home show`, `graph` and `conf update-driver` ask for it. Only Fort's tray process can show the password prompt: with the service alone, they fail with *"Password required"*.
 
 The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process too: the service alone fails them with *"The service has no windows: run the tray process"*.
