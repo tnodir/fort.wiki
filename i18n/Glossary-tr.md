@@ -119,6 +119,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Traffic | Trafik |  |
 | Statistics | İstatistikler |  |
 | Traffic Graph | Trafik Tablosu |  |
+| Graph | Tablo |  |
+| Graphs | Tablolar | As in «Trafik Tablosu». |
 | Activity | Etkinlik |  |
 | Quota Alert | Kota Alarmı |  |
 
@@ -138,6 +140,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Services | Hizmetler |  |
 | Make Trackable | İzlenebilir Hale Getir |  |
 | Tray Menu | Tepsi Menüsü |  |
+| Taskbar | Görev Çubuğu |  |
 | Self Protection | Kendi Kendini Koruma |  |
 | Password | Parola |  |
 | Schedule | Zamanlama |  |

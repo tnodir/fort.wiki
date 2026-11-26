@@ -118,6 +118,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Traffic | トラフィック |  |
 | Statistics | 統計 |  |
 | Traffic Graph | トラフィックグラフ | The `.ts` also has: «トラフィック グラフ» (OptMainPage, TrayIcon). |
+| Graph | グラフ |  |
+| Graphs | グラフ一覧 | The plural is the same word: «一覧» (a list) tells the window from a graph. |
 | Activity | アクティビティ |  |
 | Quota Alert | 制限警告 |  |
 
@@ -137,6 +139,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Services | サービス |  |
 | Make Trackable | 追跡可能にする |  |
 | Tray Menu | トレイメニュー |  |
+| Taskbar | タスクバー |  |
 | Self Protection | セルフ プロテクション |  |
 | Password | パスワード |  |
 | Schedule | スケジュール |  |

@@ -118,6 +118,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_pt_BR.
 | Traffic | Tráfego |  |
 | Statistics | Estatísticas |  |
 | Traffic Graph | Gráfico de Tráfico |  |
+| Graph | Gráfico |  |
+| Graphs | Gráficos |  |
 | Activity | Atividade |  |
 | Quota Alert | Alerta de Cota |  |
 
@@ -137,6 +139,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_pt_BR.
 | Services | Serviços |  |
 | Make Trackable | Tornar Rastreável |  |
 | Tray Menu | Menu da Bandeja |  |
+| Taskbar | Barra de Tarefas |  |
 | Self Protection | Proteção Pessoal |  |
 | Password | Senha |  |
 | Schedule | Intervalo de Tempo |  |

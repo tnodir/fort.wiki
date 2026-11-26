@@ -118,6 +118,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fr.ts`
 | Traffic | Trafic |  |
 | Statistics | Statistiques |  |
 | Traffic Graph | Graphique du trafic |  |
+| Graph | Graphique |  |
+| Graphs | Graphiques |  |
 | Activity | Activité |  |
 | Quota Alert | Alerte de quota |  |
 
@@ -137,6 +139,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fr.ts`
 | Services | Services |  |
 | Make Trackable | Rendre traçable |  |
 | Tray Menu | Menu de la zone de notification | Windows' name of the tray: «zone de notification». The `.ts` also has: «Menu de la barre d'état» (RuleEditDialog). |
+| Taskbar | Barre des tâches |  |
 | Self Protection | Auto-protection |  |
 | Password | Mot de passe | The `.ts` also has: «Mot de Passe:» (capitalized, a label). |
 | Schedule | Horaire |  |

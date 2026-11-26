@@ -118,6 +118,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Traffic | 流量 | As in the sentences. The `.ts` also has: «数据流量» (OptionsPage, StatisticsPage, TrafficWindow, TrayIcon). |
 | Statistics | 统计数据 |  |
 | Traffic Graph | 流量图 |  |
+| Graph | 图表 |  |
+| Graphs | 图表 | The plural is the same word. |
 | Activity | 活动 |  |
 | Quota Alert | 配额提示 |  |
 
@@ -137,6 +139,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Services | 服务 |  |
 | Make Trackable | 设为可跟踪 |  |
 | Tray Menu | 托盘菜单 |  |
+| Taskbar | 任务栏 |  |
 | Self Protection | 自主防护 |  |
 | Password | 密码 |  |
 | Schedule | 计划 |  |

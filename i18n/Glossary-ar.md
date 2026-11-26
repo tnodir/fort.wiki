@@ -118,6 +118,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Traffic | حركة المرور | As in **Block Traffic**. The `.ts` also has: «حركة البيانات» (OptionsPage, StatisticsPage); «حركة الشبكة» (TrafficWindow, TrayIcon). |
 | Statistics | الإحصائيات |  |
 | Traffic Graph | مخطط حركة البيانات |  |
+| Graph | المخطط |  |
+| Graphs | المخططات |  |
 | Activity | النشاط |  |
 | Quota Alert | تنبيه حصة الاستهلاك |  |
 
@@ -137,6 +139,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Services | الخدمات |  |
 | Make Trackable | قابلة للتتبع |  |
 | Tray Menu | قائمة الدُرج | The tray is «الدُرج»: not «علبة النظام» or «أيقونة الإشعارات». |
+| Taskbar | شريط المهام |  |
 | Self Protection | الحماية الذاتية |  |
 | Password | كلمة المرور |  |
 | Schedule | الجدولة |  |

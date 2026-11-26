@@ -118,6 +118,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Traffic | Trafic |  |
 | Statistics | Statistici |  |
 | Traffic Graph | Grafic de trafic |  |
+| Graph | Grafic |  |
+| Graphs | Grafice |  |
 | Activity | Activitate |  |
 | Quota Alert | Alertă de cotă |  |
 
@@ -137,6 +139,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Services | Servicii |  |
 | Make Trackable | Fă urmăribil |  |
 | Tray Menu | Meniul barei de sistem |  |
+| Taskbar | Bara de activități |  |
 | Self Protection | Autoprotecție |  |
 | Password | Parolă |  |
 | Schedule | Planificare |  |

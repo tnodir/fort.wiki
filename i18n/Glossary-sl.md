@@ -118,6 +118,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Traffic | Promet |  |
 | Statistics | Statistika |  |
 | Traffic Graph | Graf prometa |  |
+| Graph | Graf |  |
+| Graphs | Grafi |  |
 | Activity | Dejavnost |  |
 | Quota Alert | Opozorilo o kvoti |  |
 
@@ -137,6 +139,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Services | Storitve |  |
 | Make Trackable | Naredi sledljivo |  |
 | Tray Menu | Meni pladnja | Not «programska vrstica» (the taskbar). |
+| Taskbar | Programska vrstica |  |
 | Self Protection | Samozaščita |  |
 | Password | Geslo |  |
 | Schedule | Načrtuj |  |

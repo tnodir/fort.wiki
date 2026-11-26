@@ -118,6 +118,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Traffic | ترافیک |  |
 | Statistics | آمار |  |
 | Traffic Graph | نمودار ترافیک |  |
+| Graph | نمودار |  |
+| Graphs | نمودارها |  |
 | Activity | فعالیت |  |
 | Quota Alert | هشدار سهمیه |  |
 
@@ -137,6 +139,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Services | سرویس‌ها |  |
 | Make Trackable | قابل ردیابی کردن |  |
 | Tray Menu | منوی سینی |  |
+| Taskbar | نوار وظیفه |  |
 | Self Protection | محافظت از خود |  |
 | Password | گذرواژه |  |
 | Schedule | زمان‌بندی |  |

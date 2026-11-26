@@ -118,6 +118,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Traffic | Трафик |  |
 | Statistics | Статистика |  |
 | Traffic Graph | График трафика |  |
+| Graph | График |  |
+| Graphs | Графики |  |
 | Activity | Активность |  |
 | Quota Alert | Предупреждение о квоте трафика |  |
 
@@ -137,6 +139,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Services | Службы |  |
 | Make Trackable | Сделать отслеживаемой |  |
 | Tray Menu | Меню трея | As in the other strings. The `.ts` also has: «Меню в трее» (RuleEditDialog). |
+| Taskbar | Панель задач |  |
 | Self Protection | Самозащита |  |
 | Password | Пароль |  |
 | Schedule | Расписание |  |

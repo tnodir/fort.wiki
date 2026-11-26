@@ -141,6 +141,8 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | [Traffic](Fort-Firewall-User-Guide#traffic) | The bytes sent and received; the Traffic window. |
 | [Statistics](Fort-Firewall-User-Guide#statistics-tab) | The collected traffic and connections; the Options' tab. |
 | [Traffic Graph](Fort-Firewall-User-Guide#traffic-graph) | The small window drawing the current speed. |
+| Graph | One of the traffic graphs: the Traffic Graph or an extra one, in a window or in the taskbar. |
+| Graphs | The window listing the graphs; the tray menu's submenu of them. |
 | Activity | The window of the running processes and their allowed connections with the current speeds. |
 | [Quota Alert](Fort-Firewall-User-Guide#statistics-tab) | The message on exceeding the day's or month's traffic quota. |
 
@@ -160,6 +162,7 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | [Services](Fort-Firewall-User-Guide#windows-services) | The Windows services' window. |
 | [Make Trackable](Fort-Firewall-User-Guide#windows-services) | Run a Windows service in its own process, so Fort sees it as a program. |
 | [Tray Menu](Fort-Firewall-User-Guide#tray-menu) | The menu of the tray icon. |
+| Taskbar | Windows' taskbar, where a graph is shown by its **Show in taskbar**. |
 | [Self Protection](Fort-Firewall-User-Guide#self-protection-options) | The options protecting Fort from being stopped. |
 | Password | The password protecting Fort's windows and settings; the Main Window's **Lock** needs it (disabled with the hint **No Password**). |
 | [Schedule](Fort-Firewall-User-Guide#schedule-tab) | The Options' tab of the scheduled tasks (a program's **Schedule** is a verb: run its action later). |

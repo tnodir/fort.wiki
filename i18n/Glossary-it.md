@@ -119,6 +119,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_it.ts`
 | Traffic | Traffico |  |
 | Statistics | Statistiche |  |
 | Traffic Graph | Grafico del traffico |  |
+| Graph | Grafico |  |
+| Graphs | Grafici |  |
 | Activity | Attività |  |
 | Quota Alert | Avviso quota |  |
 
@@ -138,6 +140,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_it.ts`
 | Services | Servizi |  |
 | Make Trackable | Rendi tracciabile |  |
 | Tray Menu | Menu dell'area di notifica | Windows' name of the tray: «area di notifica». The `.ts` also has: «Menu' Vassoio» (RuleEditDialog). |
+| Taskbar | Barra delle applicazioni |  |
 | Self Protection | Auto-protezione |  |
 | Password | Password |  |
 | Schedule | Programma |  |
