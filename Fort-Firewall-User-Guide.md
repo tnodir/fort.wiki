@@ -1565,6 +1565,7 @@ A folder may contain environment variables, e.g. `%ProgramData%\Fort`.
 | `-u` | Remove the service, Explorer integration, auto-run and boot filter, but not the driver. Must be the first argument. |
 | `-u service` | Remove only the service (in portable mode, also the driver). |
 | `-u explorer` | Remove only the Explorer integration. |
+| `-u most` | Remove the service and Explorer integration, but not auto-run and the boot filter: used by the installer before installing. |
 
 ---
 
