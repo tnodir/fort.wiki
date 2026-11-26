@@ -1201,7 +1201,7 @@ The DNS options work only with the service: without it, a warning over them says
 |---|---|---|---|
 | **DNS Forwarder** | **Filter DNS** | Off | Resolves the host names by the **Upstream DNS servers**. Before answering, adds the addresses of the names of the [Hosts Zones](#hosts-zones) used by the IP Addresses, Programs and Rules, and of the `host()` filters (see [Rule syntax](#rule-syntax)). The names of the **Block Zones** are not found. |
 | | **Upstream DNS servers:** | **Adapters' DNS servers** | One server per line (commas and spaces separate them too): addresses, e.g. `1.1.1.1`, or DNS over HTTPS URLs with the server's address, e.g. `https://dns.example/dns-query?ip=192.0.2.1`. Plain and DNS over HTTPS servers can't be mixed: a warning under the list says so. The list over it fills in the servers of a provider: Cloudflare, Cloudflare (with Malware Filter), Quad9, AdGuard, Foundation for Applied Privacy; it shows **Custom** for other servers. An empty list uses the network adapters' DNS servers. A server that is the forwarder itself (e.g. an adapter's `127.0.0.1`) makes a loop: the Service's log has a warning, and **Test** shows **Loop**. |
-| | **Test** | — | Asks each saved server for `example.com` and shows the results under the list. Works only with the Service. |
+| | **Test** | — | Asks each saved server for `example.com` and checks that the system's DNS queries are sent to the DNS Forwarder; shows the results under the list: a line per server, then **System's DNS queries:** **Sent to the DNS Forwarder**, **Not sent to the DNS Forwarder** or **Testing...**. Works only with the Service. `dns test` of the [Command line](#command-line) tests the servers the same way, `dns report` then prints whether the system's queries are sent. |
 | | **Block ports 53 and 853 for other programs** | Off | While **Filter DNS** is on, blocks the connections of the programs other than Fort's Service to the DNS servers' port 53 (UDP and TCP), and to the DNS over TLS and over QUIC servers' port 853 (TCP and UDP), the LAN's servers too: the programs can't resolve the names past the DNS Forwarder. Loopback connections, e.g. to the forwarder on `127.0.0.1`, stay allowed. **Reason** shows **Block DNS port** or **Block DNS over TLS port**: see step 4 of [How Fort decides](#how-fort-decides). Turn it on after checking that the names are resolved with **Filter DNS** on: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. |
 | | **Block Zones:** | none | The names of the selected enabled Hosts Zones are not found, even if a `host()` filter lists them. An answer is blocked too when its canonical names or its HTTPS records' targets are in them. |
 
@@ -1215,20 +1215,24 @@ The DNS options work only with the service: without it, a warning over them says
 >   - the names of an enabled Block Zone aren't loaded: no name is resolved till then.
 >
 >   A failed start is retried when the options are saved again. `dns report` prints the same, see [Command line](#command-line).
+> - Whether the system's queries reach the DNS Forwarder is checked by a unique name ending in `.fort-nrpt-check.invalid`, resolved by the system's DNS client: when the forwarder starts, and by **Test** or `dns test`. When the forwarder doesn't receive the name, the warning says that the rule of the Name Resolution Policy Table is overridden, `dns report` prints `nrpt-ignored`, and **Test** shows **Not sent to the DNS Forwarder**. Then a query received by the forwarder starts the check again, at most once a minute: the warning goes away when the system's queries come, e.g. after the VPN is disconnected.
 > - The addresses of an answer are added to the matching Hosts Zones and `host()` filters before the program gets the answer.
-> - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 or by DNS over TLS it is blocked by **Block ports 53 and 853 for other programs**, by DNS over HTTPS (e.g. a browser's Secure DNS) it is not: it goes to port 443 of the web sites. Turn the browser's Secure DNS off, or set it to use the system's DNS. Firefox turns on DNS over HTTPS by default in some regions: the name `use-application-dns.net` in a Block Zone keeps it off, as Firefox doesn't turn it on when this name isn't found; Secure DNS turned on by the user stays on.
+> - A program that queries a DNS server itself bypasses the system's DNS client, and so the filter: by port 53 or by DNS over TLS it is blocked by **Block ports 53 and 853 for other programs**, by DNS over HTTPS (e.g. a browser's Secure DNS) it is not: it goes to port 443 of the web sites. A program with its own resolver that asks the adapters' DNS servers by port 53 (e.g. some programs written in Go, opera-proxy) is filtered when the adapters' DNS server is the forwarder: see [Point the adapters' DNS servers to Fort](#point-the-adapters-dns-servers-to-fort). Turn the browser's Secure DNS off, or set it to use the system's DNS. Firefox turns on DNS over HTTPS by default in some regions: the name `use-application-dns.net` in a Block Zone keeps it off, as Firefox doesn't turn it on when this name isn't found; Secure DNS turned on by the user stays on.
 > - The Windows DNS Client's answers are used only for the [Connections](#connections)' **Remote Host Name**, not for the Zones.
-> - *Windows 7:* the DNS client ignores the Name Resolution Policy Table's rule, so with **Filter DNS** on no name of the system is resolved: set the adapters' DNS servers to `127.0.0.1` yourself, see [Filter DNS on Windows 7](#filter-dns-on-windows-7).
+> - *Windows 7:* the DNS client ignores the Name Resolution Policy Table's rule, so with **Filter DNS** on no name of the system is resolved: set the adapters' DNS servers to `127.0.0.1` yourself, see [Point the adapters' DNS servers to Fort](#point-the-adapters-dns-servers-to-fort).
 
 *TODO: Add a screenshot.*
 
-#### Filter DNS on Windows 7
+#### Point the adapters' DNS servers to Fort
 
-Send the system's DNS queries to Fort by the network adapters' DNS servers:
+The Name Resolution Policy Table's rule sends only the queries of the system's DNS client to the DNS Forwarder. Set the network adapters' DNS servers to `127.0.0.1` to send it the other queries too:
 
-1. In the DNS tab, enter the **Upstream DNS servers**, e.g. `1.1.1.1` and `9.9.9.9` on two lines, or select a provider. Don't leave the list empty: it would take the adapters' servers, i.e. `127.0.0.1`, Fort itself, and no name would be resolved (a loop: **Test** shows **Loop**). Turn on **Filter DNS** and apply.
+- *Windows 7:* its DNS client ignores the rule, so no name of the system is resolved without this.
+- A program with its own resolver, e.g. some programs written in Go or opera-proxy, asks the adapters' DNS servers itself by port 53: it bypasses the filter, or, with **Block ports 53 and 853 for other programs** on, can't resolve the names (see [Troubleshooting](#troubleshooting)). Its queries to `127.0.0.1` are loopback connections, which stay allowed.
+
+1. In the DNS tab, enter the **Upstream DNS servers**, e.g. select a provider's DNS over HTTPS servers, or enter plain ones, e.g. `1.1.1.1` and `9.9.9.9` on two lines. Don't leave the list empty: it would take the adapters' servers, i.e. `127.0.0.1`, Fort itself, and no name would be resolved (a loop: **Test** shows **Loop**). Turn on **Filter DNS** and apply.
 2. Save the two scripts below to files, e.g. into `C:\Fort`.
-3. Run `fort-dns-set.ps1` as administrator: **Start ▸ All Programs ▸ Accessories ▸ Windows PowerShell**, right-click **Windows PowerShell** ▸ **Run as administrator**, then:
+3. Run `fort-dns-set.ps1` as administrator in Windows PowerShell (not PowerShell 7, which has no `Get-WmiObject`): right-click **Start** ▸ **Windows PowerShell (Admin)** or **Terminal (Admin)**; on Windows 7, **Start ▸ All Programs ▸ Accessories ▸ Windows PowerShell**, right-click **Windows PowerShell** ▸ **Run as administrator**. Then:
    ```bat
    powershell -ExecutionPolicy Bypass -File C:\Fort\fort-dns-set.ps1
    ```
@@ -1285,7 +1289,7 @@ ipconfig /flushdns | Out-Null
 ```
 
 > [!WARNING]
-> While the adapters' DNS server is `127.0.0.1`, no name is resolved without Fort's running Service: when it's stopped or uninstalled, run `fort-dns-restore.ps1`.
+> While the adapters' DNS server is `127.0.0.1`, no name is resolved without Fort's running Service and its started DNS Forwarder: when the Service is stopped or uninstalled, or **Filter DNS** is turned off, run `fort-dns-restore.ps1`. A program with its own resolver fails too while the forwarder doesn't work.
 
 > [!NOTE]
 > - The scripts change the IPv4 DNS servers only. If an adapter has IPv6 DNS servers (`ipconfig /all`), set them to `::1` in the adapter's **Internet Protocol Version 6** properties.
@@ -1611,6 +1615,22 @@ Each task ends with a check.
 > [!NOTE]
 > The schedule applies only to connections that reach the Group check. LAN traffic and Global Rules applied before App Rules are not affected. See [How Fort decides](#how-fort-decides).
 
+### Check that Filter DNS works
+
+1. In **Zones**, choose **Edit ▸ Add**, enter a **Name:**, select the **Source:** **Hosts from Inline Text**, enter `example.org`, and click **OK**.
+2. In **Options ▸ DNS**, turn on **Filter DNS**, select the Zone in **Block Zones:**, and click **Apply** or **OK**. There must be no warning at the bottom of the tab.
+3. In PowerShell, clear the system's DNS cache and resolve the name:
+   ```powershell
+   ipconfig /flushdns
+   Resolve-DnsName example.org -DnsOnly
+   ```
+4. *Check:* the name isn't found (*"DNS name does not exist"*), while `Resolve-DnsName example.com -DnsOnly` gives its addresses.
+
+> [!NOTE]
+> - Don't check by `nslookup`: it asks the adapters' DNS servers itself, past the system's DNS client and the rule of the Name Resolution Policy Table, and so shows their answer. `Resolve-DnsName` asks the DNS client; `-DnsOnly` skips the `hosts` file and the local network's name resolution.
+> - *Windows 7* has no `Resolve-DnsName`: check by `ping example.org`, which can't find the host.
+> - Remove the Zone from **Block Zones** after the check.
+
 ### Find out why something was blocked
 
 1. Reproduce the problem.
@@ -1646,6 +1666,21 @@ Expected in **Block, if not allowed** mode. Allow it in **Programs**; look for t
 - with resource errors on new connections.
 
 Retry with a new connection. If it persists, check **Logs** and turn on **Trace Driver Events**.
+
+</details>
+
+<details>
+<summary>A program doesn't resolve the host names</summary>
+
+With **Filter DNS** and **Block ports 53 and 853 for other programs** on, a program with its own resolver, e.g. some programs written in Go or opera-proxy, asks a DNS server itself, and its connections to port 53 or 853 are blocked: **Statistics ▸ Connections ▸ Reason** shows **Block DNS port** or **Block DNS over TLS port**.
+
+An allowing Rule or the program's **Allow** doesn't help: step 4 of [How Fort decides](#how-fort-decides) is checked before them. Either:
+
+- set the adapters' DNS servers to the DNS Forwarder, see [Point the adapters' DNS servers to Fort](#point-the-adapters-dns-servers-to-fort);
+- set the program to use the system's DNS, if it can;
+- or turn off **Block ports 53 and 853 for other programs**.
+
+When no program resolves the names, see the warning at the bottom of **Options ▸ DNS**, or `dns report`: the system's queries don't reach the DNS Forwarder.
 
 </details>
 
