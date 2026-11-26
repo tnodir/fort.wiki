@@ -1542,11 +1542,25 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 
 ### Other switches
 
+A folder may contain environment variables, e.g. `%ProgramData%\Fort`.
+
 | Switch | Effect |
 |---|---|
+| `-h`, `--help`, `-?` | Shows the switches and a link to this section. `--help-all` adds Qt's generic ones. |
+| `-v`, `--version` | Shows the version. |
+| `-c`, `--control <command>` | Runs a command in the running instance, see above. |
+| `-o <file>` | Writes a command's output to the file. |
 | `--lang <code>` | The default language, used at first start. |
-| `-p <folder>` | The main profile folder. See [Where Fort stores its data](#where-fort-stores-its-data). |
+| `-p`, `--profile <folder>` | The main profile folder. See [Where Fort stores its data](#where-fort-stores-its-data). |
+| `--stat <folder>` | The statistics' folder; the profile folder by default. |
+| `--cache <folder>` | The cache's folder, e.g. of the downloaded Zones; `cache` in the profile folder by default. |
+| `--logs <folder>` | The logs' and crash dumps' folder; `logs` in the per-user settings' folder by default. |
+| `--no-cache` | Keeps the programs' names and icons in memory only, not in the cache's file. |
 | `--no-splash` | No splash screen. |
+| `-stylesheet <file>` | A Qt style sheet file for all windows, over **Style Sheet:** of the [Interface tab](#interface-tab). |
+| `--service` | Runs as the Windows Service: set by the service's command line, not for a manual start. |
+| `--launch` | Started by the installer: when Fort is already running, exits without showing its window. |
+| `-s` | Stops the Windows Service, for the installer. Must be the first argument. |
 | `-i service\|auto-run\|explorer\|portable\|boot-filter` | Install a component. Must be the first argument. In portable mode, `-i service` also installs the driver. |
 | `-u` | Remove the service, Explorer integration, auto-run and boot filter, but not the driver. Must be the first argument. |
 | `-u service` | Remove only the service (in portable mode, also the driver). |
