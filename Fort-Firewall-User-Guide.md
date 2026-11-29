@@ -66,7 +66,7 @@ Fort identifies the program behind every connection by its executable path. It t
 - **Groups**, **Speed Limits** and **Time Periods** (schedules).
 - **Zones**: address lists, including downloadable block lists.
 - Text-based **Rules**.
-- Traffic statistics, the live **Activity** of the programs' connections, a connection log with block reasons, and a live **Traffic Graph**.
+- Traffic statistics, the live **Activity** of the programs' connections, a connection log with block reasons, and live **Traffic Graphs**, also in the taskbar.
 - The **My Fort** window, into which the other windows dock as panels.
 - A **Filter Simulator**, which shows how Fort would decide on a connection.
 - Password protection and a command line.
@@ -236,7 +236,7 @@ Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 | **My Fort**, **Programs** | Open these windows. |
 | **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods** and **Services** windows. |
 | **Statistics** ▸ | The **Traffic**, **Activity**, **Connections** and **Filter Simulator** windows. |
-| **Traffic Graph** | Shows or hides the graph. |
+| **Graphs** ▸ | **Traffic Graph** and the other graphs: each item shows or hides its graph. **Graphs** opens the [Graphs](#traffic-graphs) window. |
 | **Filter Enabled** | The master switch for *network* filtering. |
 | **Snooze Alerts** | Stops the alert window from opening automatically. |
 | **Block Traffic** ▸ | The global block modes. |
@@ -1065,16 +1065,76 @@ The simulation uses the current options, programs, Rules, active Groups and the 
 > - *The addresses of the host names aren't known:* the driver gets them from the DNS Forwarder's answers. When the result depends on them, a note under it says so: enter the **Host Name** to simulate them. With a name, its answer's canonical names and HTTPS records' targets aren't taken into account, and without the DNS Forwarder receiving the system's queries the names have no addresses.
 > - Nothing is logged, and no program is added to the list.
 
-### Traffic Graph
+### Traffic graphs
 
-The tray **Traffic Graph** item toggles a small live graph of download and upload speed. Appearance settings are in **Options ▸ Traffic Graph**.
+A traffic graph shows the live download and upload speed. There can be up to 8 graphs, each in its own window or in the taskbar. The tray menu's **Graphs** ▸ lists them: an item shows or hides its graph. The first one, **Traffic Graph**, always exists; its hot key, `-c graph` and `-c window show graph` show it.
 
-| Mouse | Effect |
+**Graphs ▸ Graphs** opens the **Graphs** window, which lists the graphs with their **Graph type**. Tick a graph to show it, untick it to close it. **Edit ▸ Add**, **Edit** and **Remove** add, edit and remove the graphs; **Traffic Graph** can't be removed. The window is password-protected and can't be docked.
+
+The **Edit Graph** dialog sets the graph's **Name:** (fixed for **Traffic Graph**) and its options (see the table below). **OK** and **Apply** (Ctrl+S) save them, **Default** resets them.
+
+A new installation adds a graph named **Taskbar**, shown in the taskbar: a line graph without the Y axis labels, with the speed at its left and a transparent background.
+
+| Mouse on a graph window | Effect |
 |---|---|
 | Left-drag | Move |
 | Right-drag | Resize |
 | Double-click | Maximize |
 | Right-click | Tray menu |
+| Hover | The popup: see below |
+
+**Show in taskbar** places the graph into the taskbar of the primary monitor, next to the notification area; several graphs are placed in their order. The window's options (**Window Geometry**, **Opacity:**, **Hide on hover**, etc.) don't apply to it. On Windows 11 the graph lies over the taskbar's content, so the centered icons may be under it. A vertical taskbar gets the graph over it. The taskbars of the other monitors aren't supported.
+
+Hovering over a graph shows a popup:
+
+- **Today** and **Month**: the downloaded and uploaded traffic. They are hidden without **Collect Traffic Statistics**, and dimmed out of the statistics' **Time Period:** (see the [Statistics tab](#statistics-tab)).
+- The 7 fastest programs with their speeds, by the [Activity](#activity). A program gone from the top stays dimmed till another one takes its row.
+- **Other**: the rest of the graph's speed.
+
+A graph window with **Click through** or **Hide on hover** shows no popup.
+
+#### Graph options
+
+| Section | Option | Default |
+|---|---|---|
+| **Window** | **Hide on close** | Off |
+| | **Always on top** | On |
+| | **Frameless**, **Click through**, **Hide on hover** | Off |
+| | **Opacity:** / **Hover opacity:** | 90 / 95 |
+| | **Border width:** | 0 |
+| **Window Geometry** | **Maximized**, **X:**, **Y:**, **Width:**, **Height:** | as last placed |
+| **Taskbar** | **Show in taskbar** | Off |
+| | **Width:** (at 100% scale) | 200 |
+| **Graph** | **Show graph** | On |
+| | **Graph type:** | **Column** (or **Line**) |
+| | **Show:** **Total** / **Download** / **Upload** | Off / On / On |
+| | **Bar width:** (pixels of a second) | 5 |
+| | **History length:** (seconds) | 500 |
+| | **Fixed speed:** | **Auto-scale** |
+| | **Animation** (smooth scroll, rising bars) | Off |
+| | **Axis lines:** | the left one |
+| | **Axis ticks** | Off |
+| | **Grid lines** | On |
+| | **Y axis scale labels** | On |
+| | **Tick label font:** | the base font, demi-bold |
+| **Speed** | **Show speed** | Off |
+| | **Speed label font:** | the base font, demi-bold |
+| | **Position:** | **Top** (or **Bottom**, **Left**, **Right**) |
+| | **Inside the graph** | On |
+| | **Swap order** (the upload speed first) | Off |
+| | **Units:** | b/s |
+| | **Fixed unit:** | **Adaptive** |
+| | **Precision:** (digits after the decimal point) | **Auto** |
+| **Colors (Light \| Dark)** | **Theme:** | **System** (or **Light**, **Dark**) |
+| | **Background:**, **Border:**, **Download:**, **Upload:**, **Total:**, **Axis:**, **Tick label:**, **Speed label:**, **Grid:** | |
+
+Notes:
+
+- Without **Show graph**, only the speed is shown, in the middle.
+- Without **Inside the graph**, the speed is shown beside the graph, at its **Position:**.
+- **Theme:** **System** follows Fort's theme for a graph window, and the Windows theme for a graph in the taskbar (light before Windows 10).
+- Each color has an **Alpha channel** in its color dialog. For a transparent graph, set the **Background:** color's alpha: 0 makes the background fully transparent, a value up to 255 makes it semi-transparent. The bars, lines and labels stay as they are. **Opacity:** applies to the whole window, the graph included. The Light and Dark themes have separate colors: set the alpha of both if you switch themes.
+- On Windows 7 a graph in the taskbar is opaque.
 
 <img width="404" alt="2026-10-05_155259" src="https://github.com/user-attachments/assets/5e1b58f7-9330-40b0-84a0-2efc7e9393d0" />
 
@@ -1323,27 +1383,6 @@ How these interact:
 - If **Block Internet traffic when quota exceeds** is on, Fort also turns on Internet blocking. You must undo it yourself.
 - Turning off **Collect Traffic Statistics** stops the history but *not* the quota checks. To stop those, set the quota to **Disabled**.
 
-### Traffic Graph tab
-
-| Option | Default |
-|---|---|
-| **Always on top** | On |
-| **Hide on close**, **Frameless**, **Click through**, **Hide on hover**, **Show speed** | Off |
-| **Animation** (smooth scroll, rising bars) | Off |
-| **Axis ticks** | Off |
-| **Show:** **Total** / **Download** / **Upload** | Off / On / On |
-| **Opacity:** / **Hover opacity:** | 90 / 95 |
-| **Tick label size:** | 9 |
-| **Bar width:** (pixels of a second) | 5 |
-| **History length:** | 500 |
-| **Fixed speed:** | **Auto-scale** |
-| **Graph type:** | **Column** (or **Line**) |
-| **Units:** | b/s |
-
-The tab also sets **Colors (Light | Dark)**, incl. the **Total:** color of the download and upload sum.
-
-Each color has an **Alpha channel** in its color dialog. For a transparent graph window, set the **Background:** color's alpha: 0 makes the background fully transparent, a value up to 255 makes it semi-transparent. The bars, lines and labels stay as they are. **Opacity:** applies to the whole window, the graph included. The Light and Dark themes have separate colors: set the alpha of both if you switch themes.
-
 ### Schedule tab
 
 | Task | Default |
@@ -1430,7 +1469,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | Command | Description |
 |---|---|
 | `home show` | Shows My Fort. |
-| `window show <name> [<tab>]` | Opens a window: `main` (My Fort; also `home`), `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `time-periods`, `activity`, `connections`, `statistics`, `services`, `filter-sim` or `graph`. A dockable window opens where it was last: docked into My Fort or separate. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `dns`, `statistics`, `graph` or `schedule`, or its index from 0. |
+| `window show <name> [<tab>]` | Opens a window: `main` (My Fort; also `home`), `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `time-periods`, `activity`, `connections`, `statistics`, `services`, `filter-sim` or `graph` (the [Traffic Graph](#traffic-graphs)). A dockable window opens where it was last: docked into My Fort or separate. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `dns`, `statistics` or `schedule`, or its index from 0. |
 | `graph show\|hide\|switch` | Shows, hides or toggles the Traffic Graph. |
 | `filter on\|off\|report` | Filtering on/off. |
 | `filter-mode learn\|ask\|block\|allow\|ignore\|report` | The Filter Mode. |
