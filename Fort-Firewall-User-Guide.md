@@ -1008,8 +1008,8 @@ The **Connections** window is the connection log. Hover the **Reason** icon to s
 **Search /** filters the connections:
 
 - Space-separated words must *all* be found, case-insensitively. A leading `/` searches by regular expression.
-- It searches the program's file name and name, the process ID, the protocol, the local and remote IP addresses and ports (also by service names, e.g. `https`), the direction, the action and the reason with its rule or zone name.
-- It does not search the host names and the time.
+- It searches the program's file name and name, the process ID, the protocol, the local and remote IP addresses and ports (also by service names, e.g. `https`), the remote host name resolved by the program (see **Remote Host Name** below), the direction, the action and the reason with its rule or zone name.
+- It does not search the local host names, the addresses' reverse (PTR) names and the time.
 
 | Columns | Notes |
 |---|---|
