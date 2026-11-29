@@ -25,7 +25,7 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 #### Filtering, when Service is running:
 
-1) If **address** is loopback (an address of this computer) and "Filter Local Addresses" is off, then _**PERMIT**_, unless "Block All Traffic" is on
+1) If **address** is loopback (an address of this computer) and "Filter Local Addresses" is off, then _**PERMIT**_, unless "Block All Traffic" is on; a DNS query to the DNS Forwarder (`127.0.0.1` or `::1`, port 53) is permitted while "Filter DNS" is on, even with "Filter Local Addresses" on
 2) If **address** is broadcast (255.255.255.255) and "Filter Local Addresses" is off, then _**PERMIT**_, unless LAN traffic is blocked
 
 3) If "Filter Enabled" is off, then _**PERMIT**_
@@ -39,7 +39,7 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 
 8) If **address** is from "Block Addresses", then _**BLOCK**_; else if it is from "Allow Addresses", then _**PERMIT**_ (an unknown **app** is still added to the Programs list)
 
-9) If **app** is Fort Firewall's Service and "Filter Fort Firewall's Service" is off, then _**PERMIT**_
+9) If **app** is Fort Firewall's Service and "Filter DNS" is on, then _**PERMIT**_ (its DNS Forwarder)
 
 10) If Global Rule, applied **before** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_ (skipped for unknown apps in "Ignore" mode)
 
@@ -51,7 +51,7 @@ By using its own kernel driver based on WFP, Fort Firewall can efficiently and s
 15) If **app** has "Block: Internet" and **address** is not from "Local Network Addresses", then _**BLOCK**_
 16) If none of the **app's** Groups is enabled and "Block traffic for disabled Groups" is on, then _**BLOCK**_
 17) If **app** has Zones and **address** is rejected or not accepted by Zones, then _**BLOCK**_; if accepted, then _**PERMIT**_
-18) If a Rule of the **app's** enabled Groups, then the **app's** Rule, then the **app's** Network Filters, is [filtered](https://github.com/tnodir/fort/wiki/Rules#rules-filtering-logic) (or has a Terminating Rule), then _**PERMIT**_/_**BLOCK**_
+18) If a Rule of the **app's** enabled Groups, then the **app's** Network Filters, then the **app's** Rules, is [filtered](https://github.com/tnodir/fort/wiki/Rules#rules-filtering-logic) (or has a Terminating Rule), then _**PERMIT**_/_**BLOCK**_
 
 19) If Global Rule, applied **after** Apps, is filtered, then _**PERMIT**_/_**BLOCK**_
 
