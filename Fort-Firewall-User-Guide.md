@@ -329,6 +329,13 @@ Opens from My Fort's **Help ▸ Check for Updates**, from the new version's noti
 
 The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in this order. *The first step that decides wins.* The **Reason** column in [Connections](#connections) shows which step decided. The [Filter Simulator](#filter-simulator) shows it for a connection you describe, without making it.
 
+*Which program:* a connection belongs to the process that made it. Two kinds of the System's (PID 4) packets are given to the process that sent them, so its program's settings decide them and the Connections show it:
+
+- the packets injected by another driver for a program, e.g. by WinDivert for zapret's `winws.exe` or GoodbyeDPI: allow such a program in **Programs**. Their **Reason**'s tooltip shows **Injected Packets**;
+- the ICMP echo requests, e.g. of `ping` and `tracert`.
+
+The packets the System sends on its own stay the System's.
+
 | # | Step | Configure in | Reason shown |
 |:-:|---|---|---|
 | 1 | Loopback and broadcast are allowed (see note 1) | **Options ▸ IP Addresses** | *not logged* |
@@ -338,22 +345,23 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 | 5 | The other **Block Traffic** modes (see note 2) | Tray, **Options** | *not logged* |
 | 6 | LAN addresses are allowed unless **Filter Local Network** is on | **Options ▸ IP Addresses** | *not logged* |
 | 7 | Addresses in **Block Addresses** are blocked, then those in **Allow Addresses** are allowed, for every program (see note 8) | **Options ▸ IP Addresses** | **Blocked Internet address**, **Allowed Internet address** |
-| 8 | Fort Firewall's Service is allowed unless **Filter Fort Firewall's Service** is on (see note 11) | **Options ▸ IP Addresses** | **Fort Firewall's Service** |
+| 8 | Fort Firewall's Service is allowed while **Filter DNS** is on (see note 11) | **Options ▸ DNS** | **DNS Forwarder** |
 | 9 | **Global Rules, applied before App Rules** (see note 3) | **Rules** | **Global Rule before App Rules** |
 | 10 | *Unknown program:* the Filter Mode decides (see note 4) | [Filter modes](#filter-modes) | **Filter Mode** |
-| 11 | The program's action is **Block** or **Kill Process** | **Programs** | **Program's action** |
+| 11 | The program's action is **Block** or **Kill Process** | **Programs** | **Program** |
 | 12 | **Block:** **In**, for inbound connections | **Edit Program** | **Block Inbound** |
 | 13 | **Block:** **Out**, for outbound connections | **Edit Program** | **Block Outbound** |
-| 14 | **Block:** **Internet**, for non-LAN addresses | **Edit Program** | **LAN only** |
-| 15 | None of the program's Groups is active (see note 5) | [Groups](#groups) | **App. Group** |
+| 14 | **Block:** **Internet**, for non-LAN addresses | **Edit Program** | **Block Internet** |
+| 15 | None of the program's Groups is active (see note 5) | [Groups](#groups) | **Disabled Group** |
 | 16 | The program's Zones (see note 6) | [Zones](#zones) | **Zone** |
 | 17 | The Rules of the program's active Groups, then its Network Filters, then its own Rules (see note 7) | [Rules](#rules), [Network Filters](#network-filters-tab), [Rules tab](#rules-tab) | **Rule**, **Program's Network Filter** |
 | 18 | **Global Rules, applied after App Rules** | **Rules** | **Global Rule after App Rules** |
-| 19 | Nothing decided: the program is allowed, or asked if its action is **Ask** (see note 9) | — | **Program's action** |
+| 19 | Nothing decided: the program is allowed, or asked if its action is **Ask** (see note 9) | — | **Program** |
 
 *Notes*
 
 1. *Loopback and broadcast:* they are allowed unless **Filter Local Addresses** is on.
+   - While **Filter DNS** is on, the DNS queries to Fort's forwarder (`127.0.0.1` or `::1`, port 53) are allowed even with **Filter Local Addresses** on.
    - **Block All Traffic** blocks loopback, but *not* broadcast. To block broadcast too, turn on **Filter Local Addresses**.
    - The LAN block modes block broadcast.
 2. *Internet:* in the **Block Traffic** modes, "Internet" means any address not in **Local Network Addresses**.
@@ -372,7 +380,7 @@ The driver checks each new connection (inbound or outbound, IPv4 or IPv6) in thi
 8. *Allow Addresses:* an allowed address skips the later steps, but an unknown program is still added to the list. Both lists apply to LAN addresses only while **Filter Local Network** is on.
 9. *Ask:* a connection decided by the **Ask** action of the program, a Rule or a filter, or by the **Ask to Connect** mode, is paused till your decision. See [Ask to Connect](#ask-to-connect).
 10. *DNS ports:* only while **Filter DNS** is on, for UDP and TCP (port 853: DNS over TLS and over QUIC), the LAN's servers too. Fort's Service, whose DNS Forwarder asks the upstream servers, and loopback connections, e.g. to the forwarder on `127.0.0.1`, are not blocked. See the [DNS tab](#dns-tab).
-11. *Fort Firewall's Service:* unknown, it is added to the list as the other new programs are, but allowed and without an alert. Without the service, Fort's process is filtered as the other programs.
+11. *Fort Firewall's Service:* its DNS Forwarder must reach the upstream servers, so it is allowed only while **Filter DNS** is on and Fort runs as a service. Unknown, it is added to the list as the other new programs are, but allowed and without an alert. Otherwise, e.g. with **Filter DNS** off or without the service, Fort's process is filtered as the other programs.
 
 > [!IMPORTANT]
 > - *LAN traffic is not filtered by default.* Step 6 allows it before programs, Groups and Rules are checked, and it is not speed-limited. `127.0.0.0/8` and `255.255.255.255` are in the default LAN list too.
