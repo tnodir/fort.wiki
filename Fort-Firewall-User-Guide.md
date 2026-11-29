@@ -214,7 +214,7 @@ Use Windows Settings ▸ Apps, or the Start-menu uninstall shortcut.
 | Icon | Meaning |
 |---|---|
 | *Teal* | Normal. |
-| *Gray* | Filtering is off, or the driver is not available. |
+| *Gray with a red cross* | Filtering is off, or the driver is not available. |
 | *Orange* | Internet or LAN traffic is blocked. |
 | *Red* | Internet and LAN traffic are blocked. |
 | *Black with red F* | All traffic is blocked, except broadcast while **Filter Local Addresses** is off. |
@@ -451,7 +451,7 @@ Notes:
 - An inbound connection can't be allowed or blocked once: use **Continue** or **Allow Process**.
 - A program can have up to 9 outbound and 1 inbound paused connections. Its further connections are dropped silently, so the programs retry them later.
 - Without a running Fort UI to decide them, paused connections are blocked after the timeout.
-- Paused connections are not shown in **Connections**. A decided connection is logged there by the logging switches, with the reason **Allowed once by "Ask to Connect"**, **Blocked by "Ask to Connect"** (also after the timeout) or **Process allowed by "Ask to Connect"**. **Limit of "Ask to Connect"** means it could not be paused.
+- Paused connections are not shown in **Connections**. A decided connection is logged there by the logging switches, with the reason **Allowed once by "Ask to Connect"**, **Blocked by "Ask to Connect"**, **Blocked by "Ask to Connect" timeout** or **Process allowed by "Ask to Connect"**. **"Ask to Connect" limit reached** means it could not be paused.
 
 ---
 
@@ -592,6 +592,7 @@ The **Connections** button in the corner of the dialog's tab bar opens and close
 - The window opens next to the dialog and closes with it.
 - On the **Network Filters** tab, its **Add Filter** fills the [filter dialog](#filter-dialog) from the selected connection. Double-clicking a row does the same.
 - Its **Clear All** removes the program's connections from the log.
+- Its logging buttons only show whether the allowed and the blocked connections are logged.
 - The **Paused Connections** button before the **Connections** button opens and closes the program's [Paused Connections](#ask-to-connect) window. It is shown while the program has paused connections or the window is open.
 - **Edit ▸ Connections** in the Programs window opens it for the selected program, too.
 
@@ -996,6 +997,8 @@ Right-click the header to show or hide the columns, and click a column's header 
 
 **Search /** filters the connections as the [Connections](#connections) search does; only the programs and processes with found connections are shown. **Find** (Ctrl+F) focuses it.
 
+**Expand All** expands all the programs and processes, the new ones too, as they appear. Off, they are shown collapsed.
+
 The right-click menu of a connection has:
 
 - **Copy as Filter** (Ctrl+Shift+C): the selected connections;
@@ -1011,7 +1014,7 @@ The right-click menu of a connection has:
 
 Open it from the tray: **Statistics ▸ Connections**.
 
-The **Connections** window is the connection log. Hover the **Reason** icon to see which step of [How Fort decides](#how-fort-decides) decided, and which **Rule:** or **Zone:**. It also shows **Loopback** for a loopback connection, and **Inherited from:** with the parent program's path for a connection decided by the inherited settings (see [Rules inheritance](#rules-inheritance)).
+The **Connections** window is the connection log. Hover the **Reason** icon to see which step of [How Fort decides](#how-fort-decides) decided, and which **Rule:** or **Zone:**. It also shows **Loopback** for a loopback connection, **Inherited from:** with the parent program's path for a connection decided by the inherited settings (see [Rules inheritance](#rules-inheritance)), and **Injected Packets** for the packets another driver injected for the program (see [Which program](#how-fort-decides)).
 
 **Search /** filters the connections:
 
@@ -1019,24 +1022,36 @@ The **Connections** window is the connection log. Hover the **Reason** icon to s
 - It searches the program's file name and name, the process ID, the protocol, the local and remote IP addresses and ports (also by service names, e.g. `https`), the remote host name resolved by the program (see **Remote Host Name** below), the direction, the action and the reason with its rule or zone name.
 - It does not search the local host names, the addresses' reverse (PTR) names and the time.
 
+The **Filters** button next to it filters them too; its icon changes while a filter is set:
+
+- **Last connections:** shows only the last ones: **All** (default), **100**, **500**, **1K**, **5K** or a custom count;
+- **Blocked**, **In**, **Alerted**, **Terminating Rule**: checked shows only the connections that are, unchecked only those that are not, partially checked (default) both;
+- **Clear Filters** resets them.
+
 | Columns | Notes |
 |---|---|
 | **Program**, **Process ID**, **Protocol** | — |
 | **Local Host Name**, **Local IP**, **Local Port** | **Local IP** is hidden by default. |
 | **Remote Host Name**, **Remote IP**, **Remote Port** | **Remote IP** is hidden by default. **Remote Host Name** is the name the program resolved: by the Windows DNS Client's answer to the process (not on Windows 7), else by the DNS Forwarder's answer; without them, the address's reverse (PTR) name. |
-
-A **Host Name** column shows the address while the name isn't known. Its tool tip shows both the address and the name.
 | **Direction**, **Action**, **Reason**, **Time** | **Action** has an overlay for alerted connections; its tool tip is **Allowed**, **Blocked** or **Dropped** (blocked silently). |
 
-The right-click menu has:
+A **Host Name** column shows the address while the name isn't known. Its tool tip shows both the address and the name.
 
-- **Copy as Filter**, **Copy** and **Lookup IP**;
-- **Add Program**;
+Click a column's header to sort by it; by default, the newest connections are on top. While searching, filtering or sorting by another column than **Time**, only the last 5000 connections are looked through.
+
+The **Edit** button's menu, also the right-click menu, has:
+
+- **Add Filter** (Ctrl+Shift+N): opens the [filter dialog](#filter-dialog) filled from the selected connection, to add it to the program's **Network Filters**;
+- **Add Program** (Ctrl+N, or a double click): opens the Edit Program dialog for the connection's program;
+- **Copy as Filter** (Ctrl+Shift+C), **Copy** and **Lookup IP** (Ctrl+Shift+L);
 - **Filter Simulator**, which opens the [Filter Simulator](#filter-simulator) for this connection;
-- **Remove**, which removes the row and all older rows;
-- **Clear All**, which removes only the found connections while searching. Only the last 5000 connections are searched, so older ones may be found after that.
+- **Remove** (Del), which removes the row and all older rows. It is disabled while searching, filtering or sorting by another column than **Time**;
+- **Clear All**, which removes only the found connections while searching or filtering;
+- **Find** (Ctrl+F), which focuses **Search**.
 
 The **List Options** button has **Auto scroll**.
+
+The two buttons with the Allowed and Blocked icons turn on or off the logging of the allowed and of the blocked connections, as in **Options**. An Alert icon next to them shows that only the connections of alerted programs or marked by the **Alert** action are logged. In the [Program Connections](#program-connections-window) window they are disabled, as the program's own logging options apply too.
 
 > [!IMPORTANT]
 > What gets logged:
@@ -1061,7 +1076,7 @@ The **Filter Simulator** shows what Fort would decide on a connection, without m
 | **Host Name:** | The name the program resolved to the remote IP, optional. The remote IP is then taken as an address of the [Hosts Zones](#hosts-zones)' and `host()` filters' names that the DNS Forwarder matches this name by now. A name of a Block Zone is blocked by that Zone, as the DNS Forwarder doesn't resolve it. |
 | **Local IP:**, **Port:** | The local address and port. An empty **Local IP:** means any. |
 | **Loopback** | A connection to an address of this computer. `127.0.0.0/8` and `::1` are always loopback. |
-| **Fort Firewall's Service** | A connection of Fort's Service, e.g. its DNS Forwarder's. Without the service, it is filtered as the other programs' ones. From **Connections**, it is set for a connection with the **Fort Firewall's Service** reason. |
+| **DNS Forwarder** | A connection of Fort's Service, allowed while **Filter DNS** is on (see step 8 of [How Fort decides](#how-fort-decides)). Without the service, it is filtered as the other programs' ones. From **Connections**, it is set for a connection with the **DNS Forwarder** reason. |
 | **Network Profile:** | **Public**, **Private** or **Domain**, for the rules' `profile` filter. |
 
 Click **Simulate** to see the **Result**:
@@ -1253,8 +1268,7 @@ The button next to **Auto-Show Alert Window for New Programs** picks the filter 
 | **Local Area Network** | **Filter Local Addresses (127.0.0.0/8, 255.255.255.255)** | Off | Filters loopback and broadcast (see the note below). |
 | | **Filter Local Network** | Off | While off, LAN traffic is allowed, unlogged and not speed-limited. |
 | | **Local Network Addresses** | built-in list | Addresses treated as LAN. |
-| **Internet** | **Filter Fort Firewall's Service** | Off | While off, the connections of Fort's Service, e.g. its DNS Forwarder's, are allowed after the address lists. See step 8 of [How Fort decides](#how-fort-decides). Without the service, a warning under it tells that Fort is filtered as the other programs. |
-| | **Allow Addresses** | empty | Allowed for all programs, unless in **Block Addresses**. |
+| **Internet** | **Allow Addresses** | empty | Allowed for all programs, unless in **Block Addresses**. |
 | | **Block Addresses** | empty | Blocked for all programs. |
 
 > [!NOTE]
@@ -1637,7 +1651,7 @@ Each task ends with a check.
 ### Allow or block a program
 
 1. In **Programs**, select the program and click **Allow** or **Block**.
-2. *Check:* retry the program. A block appears in **Statistics ▸ Connections** with **Program's action**.
+2. *Check:* retry the program. A block appears in **Statistics ▸ Connections** with **Program**.
 
 ### Review new programs
 
@@ -1681,7 +1695,7 @@ Each task ends with a check.
 3. In each game's **General ▸ Groups**, tick the Group and click **OK**.
    - Make sure the game is in no other Exclusive Group that is active outside the weekend; any active Exclusive Group enables it.
 4. Keep **Block traffic for disabled Groups** on.
-5. *Check:* a game connects during the period and is blocked (reason **App. Group**) outside it.
+5. *Check:* a game connects during the period and is blocked (reason **Disabled Group**) outside it.
 
 > [!NOTE]
 > The schedule applies only to connections that reach the Group check. LAN traffic and Global Rules applied before App Rules are not affected. See [How Fort decides](#how-fort-decides).
