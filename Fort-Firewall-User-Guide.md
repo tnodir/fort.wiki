@@ -480,10 +480,10 @@ A program entry holds:
 The columns are:
 
 - **Name**: struck through if the file is missing.
-- **Zones**, **Rule**, **Groups**, **Speed Limits**, **Scheduled**: icons showing what is set. Hover the **Rule** icon for the names of the program's Rules.
+- **Zones**, **Filters**, **Rule**, **Groups**, **Speed Limits**, **Scheduled**: icons showing what is set. **Filters** shows the program's Network Filters. Hover the **Rule** icon for the names of the program's Rules.
 - **Action**: a yellow triangle marks alerted programs.
 - **File Path**, **Creation Time**.
-- **Notes**: hidden by default.
+- **Group**, **Notes**: hidden by default.
 
 You can also drag an `.exe` onto the window to add it.
 
@@ -514,7 +514,11 @@ Editing rules for the path fields:
 - **Wildcard Paths:** stay editable.
 - Neither can be edited when several programs are selected.
 
-The quick buttons switch the action now, switch it for N minutes, or remove the entry after N minutes. They save at once.
+The quick buttons save at once:
+
+- **Allow and Save** and **Block and Save** switch the action now; each is hidden while its action is chosen.
+- **Allow Temporarily** or **Block Temporarily** switches the action for N minutes.
+- **Remove Later** removes the entry after N minutes.
 
 #### Network Filters tab
 
@@ -579,6 +583,7 @@ The **Connections** button in the corner of the dialog's tab bar opens and close
 
 - The window opens next to the dialog and closes with it.
 - On the **Network Filters** tab, its **Add Filter** fills the [filter dialog](#filter-dialog) from the selected connection. Double-clicking a row does the same.
+- Its **Clear All** removes the program's connections from the log.
 - The **Paused Connections** button before the **Connections** button opens and closes the program's [Paused Connections](#ask-to-connect) window. It is shown while the program has paused connections or the window is open.
 - **Edit ▸ Connections** in the Programs window opens it for the selected program, too.
 
@@ -676,7 +681,7 @@ How changes apply:
 
 ### Windows services
 
-Many services share one `svchost.exe` process. **Options ▸ Services** lists them. It is available when the Windows Service is installed, or when Fort runs as Administrator.
+Many services share one `svchost.exe` process. **Options ▸ Services** lists them with their **Service Name**, **Display Name**, **PID** and **Command Line**. It is available when the Windows Service is installed, or when Fort runs as Administrator.
 
 | Command | Effect |
 |---|---|
@@ -1010,7 +1015,9 @@ The **Connections** window is the connection log. Hover the **Reason** icon to s
 |---|---|
 | **Program**, **Process ID**, **Protocol** | — |
 | **Local Host Name**, **Local IP**, **Local Port** | **Local IP** is hidden by default. |
-| **Remote Host Name**, **Remote IP**, **Remote Port** | **Remote IP** is hidden by default. With **Show host names**, **Remote Host Name** is the name the program resolved: by the Windows DNS Client's answer to the process (not on Windows 7), else by the DNS Forwarder's answer; without them, the address's reverse (PTR) name. |
+| **Remote Host Name**, **Remote IP**, **Remote Port** | **Remote IP** is hidden by default. **Remote Host Name** is the name the program resolved: by the Windows DNS Client's answer to the process (not on Windows 7), else by the DNS Forwarder's answer; without them, the address's reverse (PTR) name. |
+
+A **Host Name** column shows the address while the name isn't known. Its tool tip shows both the address and the name.
 | **Direction**, **Action**, **Reason**, **Time** | **Action** has an overlay for alerted connections; its tool tip is **Allowed**, **Blocked** or **Dropped** (blocked silently). |
 
 The right-click menu has:
@@ -1021,7 +1028,7 @@ The right-click menu has:
 - **Remove**, which removes the row and all older rows;
 - **Clear All**, which removes only the found connections while searching. Only the last 5000 connections are searched, so older ones may be found after that.
 
-The **Options** button has **Auto scroll** and **Show host names**.
+The **List Options** button has **Auto scroll**.
 
 > [!IMPORTANT]
 > What gets logged:
