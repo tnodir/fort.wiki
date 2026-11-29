@@ -69,7 +69,7 @@ But if you block some program in WF, then it'll be blocked anyway, even if you a
 
 ### Limitations of the 32-bit version of Fort Firewall
 
-- `Dark Mode` is not supported.
+- The **Dark** theme works only with the **Fusion** style; the **System** theme stays light.
 - Qt 6.1 used and can not be updated.
 
 ***

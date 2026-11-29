@@ -1226,6 +1226,8 @@ The backup is in My Fort's **File ▸ Backup** menu: see [Main window](#main-win
 | **Action Confirmations** | **Operations from Tray Menu** | Off |
 | | **Quit** | On |
 
+In the Windows 7 version, the **Dark** theme works only with the **Fusion** style, and the **System** theme stays light.
+
 **Style Sheet:** is a Qt style sheet file (`.qss`) applied to all windows at once. A relative path is from the program's folder. The `-stylesheet <file>` command line argument takes priority over it.
 
 The button next to **Auto-Show Alert Window for New Programs** picks the filter modes that show the alert notification, sound and window:
