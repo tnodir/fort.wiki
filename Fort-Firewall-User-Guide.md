@@ -575,6 +575,7 @@ The **Add Filter** / **Edit Filter** dialog builds one filter line; the **Text**
 | **Direction:** | **Inbound**, **Outbound**. |
 | **Protocol:** | **TCP**, **UDP**, **ICMP**, **ICMPv6**, and others in the text field, comma-separated: names or numbers, e.g. `IGMP, 47, 50-51`. |
 | **Area:** | **Localhost**, **LAN** (by **Local Network Addresses** in Options), **Internet**. |
+| **Country:** | Countries of the remote address, comma-separated two-letter codes, e.g. `FR, KZ`. Empty means any. See `country` in [Rule syntax](#rule-syntax). |
 | **Host:** | Host names, one per line, e.g. `example.com`, `*.example.com`, `.example.com`, `ads*.example.com`. See `host` in [Rule syntax](#rule-syntax). |
 | **Remote IP:**, **Remote Port:**, **Local IP:**, **Local Port:** | Empty means any. **Remote IP:** takes an address, a range or a subnet per line, the others comma-separated values, e.g. ports `53, 80-8080`. |
 | **ICMP Type:**, **ICMP Code:** | Shown instead of the ports when only **ICMP** and/or **ICMPv6** is ticked in **Protocol:**. Empty means any. Enter comma-separated numbers or ranges, e.g. type `0, 8, 13-14`, code `0-3`, or pick a name from the list: the types of the ticked protocol (of both, if both are ticked: the ICMPv6's names are marked), the codes of the type's number. **Custom** is shown for a value that isn't a name of the list. Picking a type clears the **ICMP Code:**. In the **Text** they are `ICMP_Type()` and `ICMP_Code()`. |
@@ -902,7 +903,7 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 Unnamed values:
 
 - An unnamed value at the start of a line is `ip`.
-- An unnamed value right after `ip`, `area`, `zones` or `host` is `port`.
+- An unnamed value right after `ip`, `area`, `zones`, `host` or `country` is `port`.
 - Any other unnamed value is an error.
 
 | Filter (alias) | Matches |
@@ -917,6 +918,7 @@ Unnamed values:
 | `profile` | `public`, `private`, `domain`. One value per filter. |
 | `zones` | The rule's zones: no value or `result`, `accepted`, `rejected`. Needs **Inline Zones**. |
 | `host` | Remote addresses of host names, as in [Hosts Zones](#hosts-zones): `example.com`, `*.example.com`. Matches the addresses from the DNS answers of these names; needs **Filter DNS** in the [DNS tab](#dns-tab). |
+| `country` | The remote address's country: ISO 3166-1 alpha-2 codes, e.g. `ru`, `kz`; `xl` is the local network, `zz` an address unknown to the countries' database. Needs the database downloaded by the **Countries Downloader** task in the [Schedule tab](#schedule-tab): without it an allowing `country` filter doesn't match and a blocking one does. |
 | `icmp_type`, `icmp_code` | ICMP type and code. |
 | `act` (`action`) | `allow`, `block`, `ask`, `drop` for this line. One value. |
 | `opt` (`option`) | `log`, `nolog`, `alert`. `log` overrides the rule's unticked logging checkbox. |
@@ -935,6 +937,9 @@ area(lan):proto(tcp):local_port(3389):dir(in)
 
 # HTTPS to a site and its subdomains
 host(example.com, *.example.com):443
+
+# Block HTTPS to these countries
+country(fr, kz):443:act(block)
 
 # Always block this address, whatever the rule's action
 1.2.3.4:act(block)
@@ -1421,6 +1426,7 @@ How these interact:
 | **Fort Firewall Update Checker** | Off, daily |
 | **Zones Downloader** | Off, daily |
 | **Purge Obsolete Programs** | Off, daily |
+| **Countries Downloader** | Off, daily. Downloads the IP to Country Lite database by DB-IP for the `country` filter. |
 
 To configure a task:
 
