@@ -918,7 +918,7 @@ Unnamed values:
 | `profile` | `public`, `private`, `domain`. One value per filter. |
 | `zones` | The rule's zones: no value or `result`, `accepted`, `rejected`. Needs **Inline Zones**. |
 | `host` | Remote addresses of host names, as in [Hosts Zones](#hosts-zones): `example.com`, `*.example.com`. Matches the addresses from the DNS answers of these names; needs **Filter DNS** in the [DNS tab](#dns-tab). |
-| `country` | The remote address's country: ISO 3166-1 alpha-2 codes, e.g. `ru`, `kz`; `xl` is the local network, `zz` an address unknown to the countries' database. Needs the database downloaded by the **Countries Downloader** task in the [Schedule tab](#schedule-tab): without it an allowing `country` filter doesn't match and a blocking one does. |
+| `country` | The remote address's country: ISO 3166-1 alpha-2 codes, e.g. `ru`, `kz`; `zz` is an address unknown to the countries' database, also a private one (use `area(lan)` for the local network). Needs the database downloaded by the **Countries Downloader** task in the [Schedule tab](#schedule-tab): without it an allowing `country` filter doesn't match and a blocking one does. The country is looked up by a GeoIP database, updated monthly: it may be wrong for CDN, anycast and VPN addresses. |
 | `icmp_type`, `icmp_code` | ICMP type and code. |
 | `act` (`action`) | `allow`, `block`, `ask`, `drop` for this line. One value. |
 | `opt` (`option`) | `log`, `nolog`, `alert`. `log` overrides the rule's unticked logging checkbox. |
@@ -1426,7 +1426,7 @@ How these interact:
 | **Fort Firewall Update Checker** | Off, daily |
 | **Zones Downloader** | Off, daily |
 | **Purge Obsolete Programs** | Off, daily |
-| **Countries Downloader** | Off, daily. Downloads the IP to Country Lite database by DB-IP for the `country` filter. |
+| **Countries Downloader** | Off, daily. Downloads the IP to Country Lite database by [DB-IP](https://db-ip.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) for the `country` filter. |
 
 To configure a task:
 
