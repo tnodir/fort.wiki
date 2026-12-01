@@ -1,8 +1,8 @@
 # Fort Firewall User Guide
 
-<!-- guide-version: 3.20.6 -->
+<!-- guide-version: 3.21.5 -->
 
-*Applies to Fort Firewall 3.20.6.*
+*Applies to Fort Firewall 3.21.5.*
 
 Fort Firewall is a firewall for Windows 7 and later. It allows or blocks network access *per program*. It can also filter by address, port, protocol, direction, network area and network profile, and limit bandwidth.
 
@@ -168,7 +168,7 @@ There is no uninstaller. To remove portable Fort:
 
 1. In **Options ▸ Schedule**, enable **Fort Firewall Update Checker**. It is off by default; the interval is daily.
 2. When a release is found, a *"New version vX.Y.Z available!"* notification opens the [Updates](#updates-window) window. My Fort's **Help ▸ Check for Updates** opens it too.
-3. There, use **Download**, then **Install**. **Check for Updates** checks right away.
+3. There, use **Download**, then **Install**, which runs the installer's wizard, or **Install Silently**, which installs the new version without questions and restarts Fort. **Check for Updates** checks right away.
 
 **Options ▸ Options ▸ Auto Update** has three switches, all off by default:
 
@@ -214,11 +214,13 @@ Use Windows Settings ▸ Apps, or the Start-menu uninstall shortcut.
 | Icon | Meaning |
 |---|---|
 | *Teal* | Normal. |
-| *Gray with a red cross* | Filtering is off, or the driver is not available. |
+| *Red cross overlay* | Filtering is off, or the driver is not available. |
 | *Orange* | Internet or LAN traffic is blocked. |
 | *Red* | Internet and LAN traffic are blocked. |
 | *Black with red F* | All traffic is blocked, except broadcast while **Filter Local Addresses** is off. |
 | *Yellow triangle overlay* | A new program was alerted. It clears when you open Programs or the alert window. |
+
+The icons can be replaced by your own: see [Custom icons](https://github.com/tnodir/fort/wiki/Custom-icons).
 
 Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 
@@ -319,7 +321,7 @@ The driver, portable and all-users controls require Administrator rights. The wi
 
 ### Updates window
 
-Opens from My Fort's **Help ▸ Check for Updates**, from the new version's notification, or by a double click on the **Fort Firewall Update Checker** task in **Options ▸ Schedule**. It shows **New Version** with the release's notes, **Current Version** (with **Keep current version**), or **No Update**, and the **Download**, **Install** and **Check for Updates** buttons. See [Updating](#updating). The window is password-protected.
+Opens from My Fort's **Help ▸ Check for Updates**, from the new version's notification, or by a double click on the **Fort Firewall Update Checker** task in **Options ▸ Schedule**. It shows **New Version** with the release's notes, **Current Version** (with **Keep current version**), or **No Update**, and the **Download**, **Install**, **Install Silently** and **Check for Updates** buttons. **Install Silently** and the **Open Folder** button, which opens the folder of the downloaded installer, are shown once the installer is downloaded. See [Updating](#updating). The window is password-protected.
 
 **Help ▸ About** shows Fort's version, copyright and home page.
 
@@ -567,7 +569,7 @@ Available only when the action is **Allow** or **Ask**. The tab's title shows th
 
 #### Filter dialog
 
-The **Add Filter** / **Edit Filter** dialog builds one filter line; the **Text** box shows it, **Copy Text** copies it.
+The **Add Filter** / **Edit Filter** dialog builds one filter line; the **Text** box shows it, **Copy Text** copies it. **Paste Text** fills the fields from a filter line in the clipboard, keeping the dialog's **Action:**.
 
 | Field | Description |
 |---|---|
@@ -801,6 +803,8 @@ A Zone is a named address list, or a list of host names. Open it from the tray: 
 
 **Custom URL** overrides a source's **URL:** and **Form Data:**.
 
+The **Edit Zone** dialog's **Usages** tab lists where the zone is used, grouped by **IP Addresses** (the [IP Addresses tab](#ip-addresses-tab)), **Programs** and the rule types. Double-click an item, or press Enter, to open it.
+
 ### Hosts Zones
 
 A Hosts Zone lists host names, one per line:
@@ -857,6 +861,8 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 | **Global Rules, applied after App Rules** | Connections that are still undecided, at step 18. |
 | **Preset Rules** | Building blocks that you add to other rules. |
 
+**Search /** filters the rules by name and notes; a leading `/` searches by regular expression. The **Edit** menu, also the right-click menu, has **Add**, **Edit**, **Duplicate** (opens the Edit Rule dialog with a copy of the selected rule, named with ` (Copy)`, and its presets), **Remove** and **Add Default Preset Rules** (adds the default Preset Rules missing from the list, also the ones you removed).
+
 ### Edit Rule dialog
 
 | Tab | Field | Meaning |
@@ -874,6 +880,7 @@ Open the Rules window from the tray: **Options ▸ Rules**. It groups rules by t
 | | **Time Period:** | The rule is active only during this [Time Period](#time-periods); otherwise it is skipped. In the Rules window, a clock icon marks it; hover it for the period's name. |
 | **Presets** | Preset rules | Sub-rules, tried in the listed order. Use **Add Preset Rule**, **Move Up** and **Move Down**. |
 | **More** | **Collect allowed connections** / **Collect blocked connections** | On by default. Untick to stop logging what this rule decides (see the note below). |
+| **Usages** | Usages list | Where the rule is used, grouped by **Programs**, **Groups** and the rule types (the rules that include it as a preset). Double-click an item, or press Enter, to open its edit dialog. |
 
 > [!NOTE]
 > *Logging exceptions:*
@@ -1024,20 +1031,24 @@ The **Connections** window is the connection log. Hover the **Reason** icon to s
 **Search /** filters the connections:
 
 - Space-separated words must *all* be found, case-insensitively. A leading `/` searches by regular expression.
-- It searches the program's file name and name, the process ID, the protocol, the local and remote IP addresses and ports (also by service names, e.g. `https`), the remote host name resolved by the program (see **Remote Host Name** below), the direction, the action and the reason with its rule or zone name.
+- It searches the program's file name and name, the process ID, the protocol, the local and remote IP addresses and ports (also by service names, e.g. `https`), the remote host name resolved by the program (see **Remote Host Name** below), the country's code, the direction, the action and the reason with its rule or zone name.
 - It does not search the local host names, the addresses' reverse (PTR) names and the time.
 
-The **Filters** button next to it filters them too; its icon changes while a filter is set:
+The buttons next to it filter them too:
 
-- **Last connections:** shows only the last ones: **All** (default), **100**, **500**, **1K**, **5K** or a custom count;
-- **Blocked**, **In**, **Alerted**, **Terminating Rule**: checked shows only the connections that are, unchecked only those that are not, partially checked (default) both;
-- **Clear Filters** resets them.
+- **Filters**; its icon changes while a filter is set:
+  - **Last connections:** shows only the last ones: **All** (default), **100**, **500**, **1K**, **5K** or a custom count;
+  - **Alerted**, **Terminating Rule**: checked shows only the connections that are, unchecked only those that are not, partially checked (default) both;
+  - **Clear Filters** resets them;
+- **Action**: **All** (default), **Allowed** or **Blocked**;
+- **Direction**: **All** (default), **Out** or **In**.
 
 | Columns | Notes |
 |---|---|
 | **Program**, **Process ID**, **Protocol** | — |
 | **Local Host Name**, **Local IP**, **Local Port** | **Local IP** is hidden by default. |
 | **Remote Host Name**, **Remote IP**, **Remote Port** | **Remote IP** is hidden by default. **Remote Host Name** is the name the program resolved: by the Windows DNS Client's answer to the process (not on Windows 7), else by the DNS Forwarder's answer; without them, the address's reverse (PTR) name. |
+| **Country** | The remote address's country: its flag, or its two-letter code when there is no flag (`ZZ`: unknown or private, see `country` in [Rule syntax](#rule-syntax)); the tool tip shows the code and the country's name. Needs the **Countries Downloader** task (see [Schedule tab](#schedule-tab)). **Search** finds it by the code. |
 | **Direction**, **Action**, **Reason**, **Time** | **Action** has an overlay for alerted connections; its tool tip is **Allowed**, **Blocked** or **Dropped** (blocked silently). |
 
 A **Host Name** column shows the address while the name isn't known. Its tool tip shows both the address and the name.
@@ -1106,7 +1117,7 @@ A traffic graph shows the live download and upload speed. There can be up to 8 g
 
 **Graphs ▸ Graphs** opens the **Graphs** window, which lists the graphs with their **Graph type**. Tick a graph to show it, untick it to close it. **Edit ▸ Add**, **Edit** and **Remove** add, edit and remove the graphs; **Traffic Graph** can't be removed. The window is password-protected and can't be docked.
 
-The **Edit Graph** dialog sets the graph's **Name:** (fixed for **Traffic Graph**) and its options (see the table below). **OK** and **Apply** (Ctrl+S) save them, **Default** resets them.
+The **Edit Graph** dialog sets the graph's **Name:** (fixed for **Traffic Graph**) and its options (see the table below). **OK** and **Apply** (Ctrl+S) save them. **Defaults** ▸ resets them to the defaults of a graph window (**Window**) or of a graph in the taskbar (**Taskbar**).
 
 A new installation adds a graph named **Taskbar**, shown in the taskbar: a line graph without the Y axis labels, with the speed at its left and a transparent background.
 
