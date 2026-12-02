@@ -214,13 +214,26 @@ Use Windows Settings ▸ Apps, or the Start-menu uninstall shortcut.
 | Icon | Meaning |
 |---|---|
 | *Teal* | Normal. |
-| *Red cross overlay* | Filtering is off, or the driver is not available. |
+| *Red cross overlay* | Filtering is off, or the driver is not available. Turn off **Show Disabled Icon** in **Options ▸ Interface ▸ Tray** to hide it. |
 | *Orange* | Internet or LAN traffic is blocked. |
 | *Red* | Internet and LAN traffic are blocked. |
 | *Black with red F* | All traffic is blocked, except broadcast while **Filter Local Addresses** is off. |
 | *Yellow triangle overlay* | A new program was alerted. It clears when you open Programs or the alert window. |
 
 The icons can be replaced by your own: see [Custom icons](https://github.com/tnodir/fort/wiki/Custom-icons).
+
+Hovering over the icon shows a popup with the state, instead of a tooltip:
+
+| Row | Shows |
+|---|---|
+| **Filter** | **Enabled** or **Disabled**: the **Filter Enabled** switch. |
+| **Driver** | **Installed** or **Not Installed**. |
+| **Filter Mode** | See [Filter modes](#filter-modes). |
+| **Block Traffic** | The global block mode. |
+| **Snooze Alerts** | **Enabled** or **Disabled**. |
+| **My IP** | The public IP address with its country and city, by [ip-api.com](https://ip-api.com). Shown only with **Show My IP** on in **Options ▸ Interface ▸ Tray** (off by default): the address is requested on showing the popup, at most once a minute. |
+
+Windows remembers whether the icon is shown on the taskbar or among the hidden icons by Fort's executable path: a copy in another folder, e.g. a portable one, has its own setting.
 
 Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 
@@ -639,7 +652,7 @@ Every new alert shows the *"New program detected!"* notification, plays the soun
 | **Collect New Programs** | **Options ▸ Options** | When off, **Ask to Connect**, **Block, if not allowed** and **Allow, if not blocked** modes don't add unknown programs to the list: they are just blocked or allowed by the mode, without alerts. **Auto-Learn** adds them anyway. |
 | **Auto-Show Alert Window for New Programs** | **Options ▸ Interface ▸ Programs** | When off, the Alert Program window doesn't open by itself; the alert marks, the notification and the sound remain. The button next to it picks the filter modes that show the notification, the sound and the window (see [Interface tab](#interface-tab)); the alert marks are set in any mode. A paused connection opens the window anyway. |
 | **Snooze Alerts** | tray menu, **Options ▸ Interface ▸ Programs** | Like turning off **Auto-Show Alert Window for New Programs**, but quick to switch back. |
-| **Use System Notifications for New Programs**, **Sound Alert** | **Options ▸ Interface ▸ Programs** | Turn off the notification or the sound. |
+| **Use System Notifications for New Programs**, **Sound Alert** | **Options ▸ Interface ▸ Programs** | Turn off the notification or the sound. The notification isn't shown while you are busy: a full-screen program or game, the presentation mode, the locked screen or the screen saver. |
 
 ### Wildcard paths
 
@@ -1001,6 +1014,7 @@ A program's and a process's speeds and totals are the sums of their connections'
 |---|---|
 | **Program**, **PID**, **Parent** | **PID** is hidden by default. **Parent** is the parent process, its path in the tooltip. |
 | **Protocol**, **Local Address**, **Local Port**, **Remote Address**, **Remote Port**, **Host Name** | Hidden by default. |
+| **Country** | The remote address's country, as in [Connections](#connections): its flag, the code and name in the tooltip. |
 | **Direction**, **Reason** | Hidden by default. Icons, as in [Connections](#connections): hover the **Reason** icon for its details. |
 | **DL Speed**, **UL Speed**, **DL Total**, **UL Total** | Download and upload, per second and in total. |
 | **Connections**, **Time** | The count of the connections, and when a connection was made. |
@@ -1026,7 +1040,7 @@ The right-click menu of a connection has:
 
 Open it from the tray: **Statistics ▸ Connections**.
 
-The **Connections** window is the connection log. Hover the **Reason** icon to see which step of [How Fort decides](#how-fort-decides) decided, and which **Rule:** or **Zone:**. It also shows **Loopback** for a loopback connection, **Inherited from:** with the parent program's path for a connection decided by the inherited settings (see [Rules inheritance](#rules-inheritance)), and **Injected Packets** for the packets another driver injected for the program (see [Which program](#how-fort-decides)).
+The **Connections** window is the connection log. Hover the **Reason** icon to see which step of [How Fort decides](#how-fort-decides) decided, and which **Rule:** or **Zone:**. The **Rule:** is the program's, Group's or Global Rule, also when one of its Preset Rules decided: the [Filter Simulator](#filter-simulator) shows the whole chain. It also shows **Loopback** for a loopback connection, **Inherited from:** with the parent program's path for a connection decided by the inherited settings (see [Rules inheritance](#rules-inheritance)), and **Injected Packets** for the packets another driver injected for the program (see [Which program](#how-fort-decides)).
 
 **Search /** filters the connections:
 
@@ -1101,7 +1115,7 @@ Click **Simulate** to see the **Result**:
 |---|---|
 | **Action:** | **Allowed**, **Blocked**, **Ask to Connect**, or **Ignored: other firewalls decide** (the Ignore mode). |
 | **Reason:** | The step of [How Fort decides](#how-fort-decides), as in **Connections**. |
-| **Rule:**, **Zone:** | The deciding Rule or Zone, if any. |
+| **Rule:**, **Zone:** | The deciding Rule or Zone, if any. A Rule decided by its Preset Rules shows the chain down to the one that decided, e.g. `Browser → Web → HTTPS`. |
 | **Program:** | The program entry found for the path, or **Not found**: then the Filter Mode decides. |
 
 The simulation uses the current options, programs, Rules, active Groups and the last downloaded Zones.
@@ -1258,10 +1272,11 @@ The backup is in My Fort's **File ▸ Backup** menu: see [Main window](#main-win
 | | **Auto-Clear alerts on window close** | Off |
 | | **Sound Alert** | On |
 | | **Snooze Alerts** | Off |
-| **Tray** | **Show Icon**, **Show Alert Icon**, **Animate Alert Icon** | On |
+| **Tray** | **Show Icon**, **Show Disabled Icon** (the red cross overlay), **Show Alert Icon**, **Animate Alert Icon** | On |
 | | **Maximum count of Groups in menu:** | 16 |
 | | **Event:** / **Action:** | The click actions |
 | | **Switch Window visibility** | Off |
+| | **Show My IP** (in the tray icon's popup, see [Tray icon](#tray-icon)) | Off |
 | **Action Confirmations** | **Operations from Tray Menu** | Off |
 | | **Quit** | On |
 
@@ -1307,7 +1322,7 @@ The DNS options work only with the service: without it, a warning over them says
 | Section | Option | Default | Notes |
 |---|---|---|---|
 | **DNS Forwarder** | **Filter DNS** | Off | Resolves the host names by the **Upstream DNS servers**. Before answering, adds the addresses of the names of the [Hosts Zones](#hosts-zones) used by the IP Addresses, Programs and Rules, and of the `host()` filters (see [Rule syntax](#rule-syntax)). The names of the **Block Zones** are not found. |
-| | **Upstream DNS servers:** | **Adapters' DNS servers** | One server per line (commas and spaces separate them too): addresses, e.g. `1.1.1.1`, or DNS over HTTPS URLs with the server's address, e.g. `https://dns.example/dns-query?ip=192.0.2.1`. Plain and DNS over HTTPS servers can't be mixed: a warning under the list says so. The list over it fills in the servers of a provider: Cloudflare, Cloudflare (with Malware Filter), Quad9, AdGuard, Foundation for Applied Privacy; it shows **Custom** for other servers. An empty list uses the network adapters' DNS servers. With servers listed, the local names are still resolved by the adapters' DNS servers, as the router knows them, e.g. a NAS's `nas.lan`: the single-label names, the names under `local`, `home.arpa`, `lan`, `home`, `internal`, `intranet`, `private`, `corp` and the adapters' DNS suffixes, and the reverse names of the private addresses. A server that is the forwarder itself (e.g. an adapter's `127.0.0.1`) makes a loop: the Service's log has a warning, and **Test** shows **Loop**. |
+| | **Upstream DNS servers:** | **Adapters' DNS servers** | One server per line (commas and spaces separate them too): addresses, e.g. `1.1.1.1`, or DNS over HTTPS URLs with the server's address, e.g. `https://dns.example/dns-query?ip=192.0.2.1`. Plain and DNS over HTTPS servers can't be mixed: a warning under the list says so. The list over it fills in the servers of a provider: Cloudflare, Cloudflare (with Malware Filter), Quad9, AdGuard, Foundation for Applied Privacy; it shows **Custom** for other servers. An empty list uses the network adapters' DNS servers. With servers listed, the local names are still resolved by the adapters' DNS servers, as the router knows them, e.g. a NAS's `nas.lan`: the single-label names, the names under `local`, `home.arpa`, `lan`, `home`, `internal`, `intranet`, `private`, `corp` and the adapters' DNS suffixes, and the reverse names of the private addresses. A local name the DNS servers don't find, e.g. a NAS's `nas` or `nas.local` that answers only by LLMNR or mDNS, is then resolved by them, as Windows does without Fort (Windows 8 and later; Windows 7 does it itself). A server that is the forwarder itself (e.g. an adapter's `127.0.0.1`) makes a loop: the Service's log has a warning, and **Test** shows **Loop**. |
 | | **Test** | — | Asks each saved server for `example.com` and checks that the system's DNS queries are sent to the DNS Forwarder; shows the results under the list: a line per server, then **System's DNS queries:** **Sent to the DNS Forwarder**, **Not sent to the DNS Forwarder** or **Testing...**. Works only with the Service. `dns test` of the [Command line](#command-line) tests the servers the same way, `dns report` then prints whether the system's queries are sent. |
 | | **Block ports 53 and 853 for other programs** | Off | While **Filter DNS** is on, blocks the connections of the programs other than Fort's Service to the DNS servers' port 53 (UDP and TCP), and to the DNS over TLS and over QUIC servers' port 853 (TCP and UDP), the LAN's servers too: the programs can't resolve the names past the DNS Forwarder. Loopback connections, e.g. to the forwarder on `127.0.0.1`, stay allowed. **Reason** shows **Block DNS port** or **Block DNS over TLS port**: see step 4 of [How Fort decides](#how-fort-decides). Turn it on after checking that the names are resolved with **Filter DNS** on: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. |
 | | **Block Zones:** | none | The names of the selected enabled Hosts Zones are not found, even if a `host()` filter lists them. An answer is blocked too when its canonical names or its HTTPS records' targets are in them. |
@@ -1613,7 +1628,7 @@ A relative `<file>` is resolved against the command's current folder. Give `back
 
 The `get` and `list` commands print an object per line, as `<key>=<value>` pairs separated by spaces, in alphabetical order. A Boolean is `0` or `1`; a text with spaces or quotes is quoted, its quotes doubled and its backslashes, line breaks and tabs escaped as `\\`, `\r`, `\n` and `\t`.
 
-- `simulate`: `app` (the program's number, 0 if not in the list), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `terminated` (decided by a Terminating Rule), `hostDependent` (the result may depend on the host names, without `host`), `hostName` (`none`, `matched`, `blocked` by a Block Zone, or `noForwarder`).
+- `simulate`: `app` (the program's number, 0 if not in the list), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `subRules` (the numbers of the `rule`'s Preset Rules down to the one that decided, separated by commas; empty if the `rule` decided by itself), `terminated` (decided by a Terminating Rule), `hostDependent` (the result may depend on the host names, without `host`), `hostName` (`none`, `matched`, `blocked` by a Block Zone, or `noForwarder`).
 - `conn list` and `pending list`: `alerted`, `blocked`, `dir` (`out` or `in`), `dropped`, `id`, `inherited`, `local` and `remote` (`<ip>:<port>`), `loopback`, `path`, `pid`, `proto` (the protocol's number), `reason`, `rule`, `terminated`, `time` (Unix time), `zone`.
 - `dns test`: `<server>: <result>`, e.g. `1.1.1.1: NOERROR 23 ms`. `<server>` is `adapters` when the list is empty: the network adapters' DNS servers are tested together. `<result>`: the answer's code (`NOERROR`, `SERVFAIL`, `REFUSED`…) and time, `error: <text>`, `timeout` (no answer in 5 seconds), `loop` (the server is the DNS Forwarder itself, e.g. an adapter's `127.0.0.1`) or `invalid server`. With an invalid server no server is asked, and only the invalid ones are printed.
 - `dns report`: `off` (**Filter DNS** is off), `started`, `checking` (started, the system's queries aren't known to reach it yet), `nrpt-error` (started, but the rule of the Name Resolution Policy Table can't be added: the system's queries don't reach it), `nrpt-ignored` (started, but the rule is overridden, e.g. by the Group Policy's rules, or the connections to port 53 of the loopback are blocked, e.g. by a VPN), `mixed-servers` (not started: the plain and DNS over HTTPS servers are mixed), `invalid-servers` (not started: the servers are invalid), `listen-error: <text>` (not started: port 53 of `127.0.0.1` can't be listened, e.g. another DNS server uses it; `<text>` is the system's error), `zones-error: <text>` (started, but the Hosts Zones' names database can't be opened or written) or `block-zones-error` (started, but no name is resolved: the names of an enabled Block Zone aren't loaded; `: <text>` may follow).
