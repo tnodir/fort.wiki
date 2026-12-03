@@ -1546,6 +1546,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | `zone del <zone-id>` | Removes the Zone. |
 | `dns test` | Tests the saved **Upstream DNS servers** of the [DNS tab](#dns-tab): asks each server for `example.com`, in parallel, and prints a line per server. Works only with the Service. |
 | `dns report` | Prints the DNS Forwarder's state: `off`, `started` or why it doesn't work. Works only with the Service. |
+| `report <file.zip>` | Creates the [report archive](#collecting-data-for-a-bug-report) and saves it to the file: the logs, the driver's events, the Windows Filtering Platform's state and the system's info. With the Service it is made by the Service, and the UI's logs are added to the file by the command itself. Without a running Service the command creates the whole report itself and doesn't use a running instance: so it ignores the password and **Disable command line management**; run it as Administrator to include the driver's and the filters' state. Takes up to a few minutes. |
 
 ### Programs, Rules, Groups and addresses
 
@@ -1940,6 +1941,7 @@ The zip contains:
 > - The logs contain programs' paths, and `wfpstate.xml` the filters of other programs. Check the files, if this matters to you.
 > - A "File not found" message from `xcopy` only means that folder doesn't exist, e.g. without the service.
 > - In portable mode, copy the `Data\logs` folder next to `FortFirewall.exe` instead.
+> - The same zip is made by `FortFirewall.exe -c report <file.zip>`, see [Command line](#command-line).
 > - Windows 7 has no `tar`: zip the `%TEMP%\FortReport` folder by its context menu ▸ **Send to ▸ Compressed (zipped) folder**.
 
 ---
