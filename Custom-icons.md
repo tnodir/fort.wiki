@@ -8,6 +8,12 @@ After adding the custom icons, restart the application, and Fort Firewall will d
 
 ![image](https://user-images.githubusercontent.com/77551811/237059665-091c7109-9bb7-49f5-b8a0-8787a53174f4.png)
 
+## Country flags
+
+The country flags are replaced the same way, by files named after [the existing ones](https://github.com/tnodir/fort/tree/master/src/assets/flags) (the country's two-letter code, e.g. "de.png") in the "flags" folder next to the "icons" folder. The "icons" folder must exist too, even if empty: the custom files are looked for only when it does.
+
+The "zz.png" flag is the icon of the Connections window's **Country** column header.
+
 ## Tray icons only
 
 A custom icon replaces the default one everywhere: e.g., "icons/fort.png" changes the tray icon and the windows' icons. To change only the tray icon, give your files other names than the existing ones and list them in the "icons.ini" file in the same "icons" folder:
