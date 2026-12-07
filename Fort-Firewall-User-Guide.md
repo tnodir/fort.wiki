@@ -1080,7 +1080,7 @@ The **Edit** button's menu, also the right-click menu, has:
 - **Clear All**, which removes only the found connections while searching or filtering;
 - **Find** (Ctrl+F), which focuses **Search**.
 
-The **List Options** button has **Auto scroll**.
+Next to the filter, the count of the shown connections (the found ones while searching or filtering). The **Auto scroll** check box keeps the newest connections in view.
 
 The two buttons with the Allowed and Blocked icons turn on or off the logging of the allowed and of the blocked connections, as in **Options**. An Alert icon next to them shows that only the connections of alerted programs or marked by the **Alert** action are logged. In the [Program Connections](#program-connections-window) window they are disabled, as the program's own logging options apply too.
 
