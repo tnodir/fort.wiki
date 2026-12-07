@@ -804,10 +804,13 @@ A Zone is a named address list, or a list of host names. Open it from the tray: 
 |---|---|
 | **Addresses from Inline Text** | Addresses typed into the dialog. |
 | **Addresses from Local File** | Put the file path in **URL:**. |
+| **Addresses from Local JSON File** | The addresses of a JSON file selected by the **JSON Filter:** (see [JSON Zones](#json-zones)): put the file path in **URL:**. |
 | **WindowsSpyBlocker** | Downloaded list. |
 | **FireHOL Level-1 (attacks)** | Downloaded list of attack sources. |
 | **TAS-IX Addresses** | Downloaded list. |
 | **NetAPI Honeypot Attackers (attacks)** | Downloaded list of attack sources. |
+| **GitHub Meta** | Downloaded JSON of GitHub's addresses; the filter `web, api, git` takes those of its web site, API and Git. |
+| **AWS IP Ranges** | Downloaded JSON of Amazon Web Services' addresses; the filter `prefixes.ip_prefix, ipv6_prefixes.ipv6_prefix` takes all of them. |
 | **Hosts from Inline Text** | Host names typed into the dialog (see [Hosts Zones](#hosts-zones)). |
 | **Hosts from Local File** | Host names from a file: put the file path in **URL:**. |
 | **Hosts with Subdomains from Local File** | Likewise, each name matches its subdomains too, as `.example.com`. |
@@ -815,7 +818,7 @@ A Zone is a named address list, or a list of host names. Open it from the tray: 
 | **OISD Big** | Downloaded list of ad and tracker host names, with their subdomains. |
 | **StevenBlack Hosts** | Downloaded `hosts` file of ad and malware host names, with their subdomains. |
 
-**Custom URL** overrides a source's **URL:** and **Form Data:**.
+**Custom URL** overrides a source's **URL:**, **Form Data:** and **JSON Filter:**.
 
 The **Edit Zone** dialog's **Usages** tab lists where the zone is used, grouped by **IP Addresses** (the [IP Addresses tab](#ip-addresses-tab)), **Programs** and the rule types. Double-click an item, or press Enter, to open it.
 
@@ -829,6 +832,18 @@ A Hosts Zone lists host names, one per line:
 - `ads*.example.com`: `*` in a label matches any characters of it.
 
 Names are case-insensitive. A Hosts Zone gets no addresses from the **Zones Downloader**: the Service's DNS Forwarder adds the addresses of its names from the DNS answers, each for the answer's time to live, if the Zone is used by the IP Addresses, a Program or a Rule. This needs **Filter DNS** in the [DNS tab](#dns-tab). A Hosts Zone selected in **Block Zones** there blocks its names instead.
+
+### JSON Zones
+
+A JSON Zone takes its addresses from the strings of a JSON document selected by the **JSON Filter:**. A selected string that isn't an address, a range or a subnet is skipped. The filter is a list of paths separated by commas:
+
+- a path's keys are separated by dots: `prefixes.ip_prefix`; `*` is any key;
+- a key applies to each item of an array;
+- the `[key=value]` conditions select the objects whose key has this value: `prefixes[service=EC2][region=eu-*].ip_prefix`. The value is case-insensitive, `*` matches any characters; a number is compared by its text;
+- a path ending at an array or an object takes all its strings, at any depth: `web` takes all the addresses of GitHub's web site;
+- an empty filter, or `*`, takes all the strings of the document.
+
+For example, `prefixes[service=EC2].ip_prefix` of **AWS IP Ranges** takes the IPv4 addresses of Amazon EC2 only. The filter of a downloaded source is changed by **Custom URL**.
 
 ### When addresses are loaded
 
@@ -1626,7 +1641,7 @@ A relative `<file>` is resolved against the command's current folder. Give `back
 | `prog` | `action=allow\|block\|kill\|ask`, `groups`, `inLimit=<id>`, `outLimit=<id>`, `inLimitEnabled`, `outLimitEnabled`, `applyParent`, `applyChild`, `applySpecChild`, `killChild`, `blockInbound`, `blockOutbound`, `lanOnly`, `parked`, `logStat`, `logAllowedConn`, `logBlockedConn`, `acceptZones`, `rejectZones` |
 | `rule` | `name`, `notes`, `type=app\|global-before\|global-after\|preset`, `enabled`, `trayMenu`, `action=allow\|block\|ask`, `exclusive`, `inlineZones`, `terminate`, `terminateAction=allow\|block\|ask\|drop`, `terminateAlert`, `logAllowedConn`, `logBlockedConn`, `period=<id>`, `periodEnabled`, `acceptZones`, `rejectZones` |
 | `group` | `name`, `notes`, `enabled`, `exclusive`, `period=<id>`, `periodEnabled`, `rule=<rule-name>` (empty removes it) |
-| `zone` | `source=text\|file\|host_text\|host_file\|winspyblock\|firehol_level1\|tasix` (text), `enabled` (1), `customUrl` (0), `url`, `formData` |
+| `zone` | `source=text\|file\|json_file\|host_text\|host_file\|domain_file\|domain_hosts_file\|winspyblock\|firehol_level1\|tasix\|netapi_attackers\|github_meta\|aws_ip_ranges\|oisd_big\|stevenblack_hosts` (text), `enabled` (1), `customUrl` (0), `url`, `formData`, `jsonFilter` |
 | `simulate` | `port` (443), `host` (the Host Name), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `service` (0), `profile=public\|private\|domain` (public) |
 
 ### Output
