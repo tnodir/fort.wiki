@@ -1076,7 +1076,8 @@ The **Edit** button's menu, also the right-click menu, has:
 - **Add Program** (Ctrl+N, or a double click): opens the Edit Program dialog for the connection's program;
 - **Copy as Filter** (Ctrl+Shift+C), **Copy** and **Lookup IP** (Ctrl+Shift+L);
 - **Filter Simulator**, which opens the [Filter Simulator](#filter-simulator) for this connection;
-- **Remove** (Del), which removes the row and all older rows. It is disabled while searching, filtering or sorting by another column than **Time**;
+- **Remove** (Del), which removes the selected rows;
+- **Remove Till This Row**, which removes the row and all older rows. It is disabled while searching, filtering or sorting by another column than **Time**;
 - **Clear All**, which removes only the found connections while searching or filtering;
 - **Find** (Ctrl+F), which focuses **Search**.
 
