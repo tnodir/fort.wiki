@@ -71,6 +71,7 @@ But if you block some program in WF, then it'll be blocked anyway, even if you a
 
 - The **Dark** theme works only with the **Fusion** style; the **System** theme stays light.
 - Qt 6.1 used and can not be updated.
+- DNS over HTTP/3 (the `h3://` DNS servers) isn't supported.
 
 ***
 
