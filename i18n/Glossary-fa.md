@@ -111,6 +111,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Upstream DNS servers | سرورهای DNS بالادستی |  |
 | DNS Client | کلاینت DNS |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | پروکسی |  |
+| Proxies | پروکسی‌ها |  |
+| Default Proxy | پروکسی پیش‌فرض |  |
+| No Proxy | بدون پروکسی |  |
+| Proxy UDP | پروکسی UDP |  |
+| Proxy Enabled | پروکسی فعال |  |
+| Relay | رله |  |
+
 ## Traffic
 
 | Term | Translation | Note |

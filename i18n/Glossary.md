@@ -134,6 +134,18 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | [Upstream DNS servers](Fort-Firewall-User-Guide#dns-tab) | The DNS servers resolving the names for the DNS Forwarder. |
 | [DNS Client](Fort-Firewall-User-Guide#dns-tab) | The Windows DNS client: the system's resolver, whose answers can be collected. |
 
+## Proxies
+
+| Term | Meaning |
+|---|---|
+| Proxy | A SOCKS5 or HTTP proxy server a program's connections are redirected to; the Program's choice of one; the tray menu's submenu choosing the Default Proxy. |
+| Proxies | The window listing the proxy servers. |
+| Default Proxy | The Program's choice of the proxy chosen in the tray menu's Proxy submenu. |
+| No Proxy | The Program's choice of no proxy: its connections go directly. |
+| Proxy UDP | The proxy's option redirecting the UDP traffic too (by a SOCKS5 proxy). |
+| Proxy Enabled | The Options' switch of the redirection to the proxies. |
+| Relay | Fort's local server passing the redirected connections to their proxies ("proxy relay"); its state is shown in the Proxies window. |
+
 ## Traffic
 
 | Term | Meaning |

@@ -111,6 +111,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Upstream DNS servers | خوادم DNS العليا |  |
 | DNS Client | عميل DNS |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | الوكيل |  |
+| Proxies | الوكلاء |  |
+| Default Proxy | الوكيل الافتراضي |  |
+| No Proxy | بلا وكيل |  |
+| Proxy UDP | وكيل UDP |  |
+| Proxy Enabled | تفعيل الوكيل |  |
+| Relay | المُرحِّل |  |
+
 ## Traffic
 
 | Term | Translation | Note |

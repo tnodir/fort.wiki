@@ -111,6 +111,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Upstream DNS servers | Servere DNS din amonte |  |
 | DNS Client | Client DNS |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | Proxy |  |
+| Proxies | Proxy-uri |  |
+| Default Proxy | Proxy implicit |  |
+| No Proxy | Fără proxy |  |
+| Proxy UDP | Proxy pentru UDP |  |
+| Proxy Enabled | Proxy activat |  |
+| Relay | Releu |  |
+
 ## Traffic
 
 | Term | Translation | Note |

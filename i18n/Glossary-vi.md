@@ -111,6 +111,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Upstream DNS servers | Máy chủ DNS thượng nguồn |  |
 | DNS Client | Máy khách DNS |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | Proxy |  |
+| Proxies | Các proxy |  |
+| Default Proxy | Proxy mặc định |  |
+| No Proxy | Không dùng proxy |  |
+| Proxy UDP | Proxy cho UDP |  |
+| Proxy Enabled | Đã bật proxy |  |
+| Relay | Bộ trung chuyển |  |
+
 ## Traffic
 
 | Term | Translation | Note |

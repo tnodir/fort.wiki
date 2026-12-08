@@ -112,6 +112,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Upstream DNS servers | Üst DNS Sunucuları |  |
 | DNS Client | DNS İstemcisi |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | Proxy |  |
+| Proxies | Proxy'ler |  |
+| Default Proxy | Varsayılan Proxy |  |
+| No Proxy | Proxy Yok |  |
+| Proxy UDP | UDP için Proxy |  |
+| Proxy Enabled | Proxy Etkin |  |
+| Relay | Aktarıcı |  |
+
 ## Traffic
 
 | Term | Translation | Note |

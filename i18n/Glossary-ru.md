@@ -111,6 +111,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Upstream DNS servers | Вышестоящие DNS-серверы |  |
 | DNS Client | DNS-клиент |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | Прокси |  |
+| Proxies | Прокси |  |
+| Default Proxy | Прокси по умолчанию |  |
+| No Proxy | Без прокси |  |
+| Proxy UDP | Проксировать UDP |  |
+| Proxy Enabled | Прокси включён |  |
+| Relay | Ретранслятор |  |
+
 ## Traffic
 
 | Term | Translation | Note |

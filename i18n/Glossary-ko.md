@@ -110,6 +110,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Upstream DNS servers | 업스트림 DNS 서버 |  |
 | DNS Client | DNS 클라이언트 |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | 프록시 |  |
+| Proxies | 프록시 |  |
+| Default Proxy | 기본 프록시 |  |
+| No Proxy | 프록시 없음 |  |
+| Proxy UDP | UDP 프록시 |  |
+| Proxy Enabled | 프록시 사용 |  |
+| Relay | 릴레이 |  |
+
 ## Traffic
 
 | Term | Translation | Note |

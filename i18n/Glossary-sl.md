@@ -111,6 +111,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Upstream DNS servers | Nadrejeni strežniki DNS |  |
 | DNS Client | Odjemalec DNS |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | Proxy |  |
+| Proxies | Proxyji |  |
+| Default Proxy | Privzeti proxy |  |
+| No Proxy | Brez proxyja |  |
+| Proxy UDP | Proxy za UDP |  |
+| Proxy Enabled | Proxy omogočen |  |
+| Relay | Rele |  |
+
 ## Traffic
 
 | Term | Translation | Note |

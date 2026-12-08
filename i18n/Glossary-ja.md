@@ -111,6 +111,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Upstream DNS servers | 上位 DNS サーバー |  |
 | DNS Client | DNS クライアント |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | プロキシ |  |
+| Proxies | プロキシ |  |
+| Default Proxy | デフォルトのプロキシ |  |
+| No Proxy | プロキシなし |  |
+| Proxy UDP | UDP をプロキシ経由にする |  |
+| Proxy Enabled | プロキシを有効にする |  |
+| Relay | リレー |  |
+
 ## Traffic
 
 | Term | Translation | Note |

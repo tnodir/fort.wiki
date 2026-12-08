@@ -111,6 +111,18 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Upstream DNS servers | 上游 DNS 服务器 |  |
 | DNS Client | DNS 客户端 |  |
 
+## Proxies
+
+| Term | Translation | Note |
+|---|---|---|
+| Proxy | 代理 |  |
+| Proxies | 代理 |  |
+| Default Proxy | 默认代理 |  |
+| No Proxy | 不使用代理 |  |
+| Proxy UDP | 代理 UDP |  |
+| Proxy Enabled | 代理已启用 |  |
+| Relay | 中继 |  |
+
 ## Traffic
 
 | Term | Translation | Note |
