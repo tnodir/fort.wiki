@@ -83,6 +83,18 @@ For a recommended installation with "Windows Service":
 
 ***
 
+### What is the `.exe.sig` file next to an installer in Releases?
+
+It is the installer's GnuPG signature. It isn't needed to install or run Fort Firewall: it only lets you check that the installer was built by the author and wasn't modified.
+
+To check it, import the public key [0xC45C857C.asc](https://github.com/tnodir/fort/blob/master/deploy/keys/0xC45C857C.asc) (fingerprint `BDD3 C1AF 7A4D C449 DFCE 7C91 15DC 0F6D C45C 857C`) and verify the installer by its signature, e.g.:
+```
+gpg --import 0xC45C857C.asc
+gpg --verify FortFirewall-3.21.8-windows10-x86_64.exe.sig FortFirewall-3.21.8-windows10-x86_64.exe
+```
+
+***
+
 ### What does the "Make trackable" button do in Services?
 
 Fort Firewall can't identify services running in a shared group process.
