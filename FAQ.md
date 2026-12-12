@@ -20,7 +20,7 @@ Or use [System Informer](https://systeminformer.io) program's "Firewall" tab to 
 
 The system's DNS queries go past Fort's DNS Forwarder: with "Filter DNS" working, the DNS Client ("Dnscache") sends them to the forwarder on `127.0.0.1`, a loopback connection, which is allowed without asking, and only Fort's Service connects to the upstream DNS servers.
 
-Check the warning at the bottom of the Options: DNS tab, or the `FortFirewall.exe -c dns report` command: e.g. the rule of the Name Resolution Policy Table is overridden by the Group Policy's rules, or the connections to port 53 of the loopback are blocked by a VPN. On Windows 7 the DNS Client ignores this rule: set the network adapters' DNS servers to `127.0.0.1`, see [Point the adapters' DNS servers to Fort](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#point-the-adapters-dns-servers-to-fort).
+Check the warning at the bottom of the Options: DNS tab, or the `FortFirewall.exe -c dns report` command: e.g. the rule of the Name Resolution Policy Table is overridden by the Group Policy's rules, **Redirect the system's DNS queries by an NRPT rule** is off and the adapters' DNS servers aren't set to `127.0.0.1` and `::1`, or the connections to port 53 of the loopback are blocked by a VPN. On Windows 7 the DNS Client ignores this rule: set the network adapters' DNS servers to `127.0.0.1`, see [Point the adapters' DNS servers to Fort](https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide#point-the-adapters-dns-servers-to-fort).
 
 ***
 
