@@ -80,6 +80,10 @@ It's more effective to use values list in one filter function, than several filt
 - "zones": `zones()` or `zones(RESULT)`, `zones(ACCEPTED)`, `zones(REJECTED)`
   Available when "Inline Zones" ticked on.
 - "area": predefined network areas `area(LOCALHOST, LAN, INET, INTERNET)`
+- "country": remote address's country by ISO 3166-1 alpha-2 codes `country(RU, KZ)`
+  `ZZ` is an address unknown to the countries' database, also a private one (use `area(LAN)` for the local network).
+  Needs the database downloaded by the "Countries Downloader" task in Options ▸ Schedule: without it no country matches (and `!country(...)` matches any address).
+  Its next filter's name is "port" by default: `country(FR, KZ):443`.
 - "profile": network interface's profile `profile(PUBLIC)`, `profile(PRIVATE)`, `profile(DOMAIN)`
   One value per function: use several filters (lines) for several profiles.
 - "act" or "action": `action(ALLOW)`, `action(BLOCK)`, `action(ASK)`, `action(DROP)`
