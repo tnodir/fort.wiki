@@ -113,6 +113,9 @@ zone update
 zone add <zone-name> <file-path> [<key>=<value>...]
 zone del <zone-id>
 dns test|report
+proxy add <proxy-name> <host> <port> [<key>=<value>...]
+proxy del <proxy-id>
+proxy report
 ui tree|get|click|hover|drag|type|key|cells|select|wait|grab ...
 ```
 
