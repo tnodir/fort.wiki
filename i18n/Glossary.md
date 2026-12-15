@@ -140,7 +140,7 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 |---|---|
 | Proxy | A SOCKS5 or HTTP proxy server a program's connections are redirected to; the Program's choice of one. |
 | Proxies | The window listing the proxy servers. |
-| Default Proxy | The tray menu's submenu choosing the proxy of the Programs set to it; the Program's choice of that proxy. |
+| Default Proxy | The proxy of the Programs set to it, chosen by the tray menu's submenu of this name or the Proxies window's "Set as Default Proxy" ("Reset Default Proxy" turns it off) and marked in the Proxies list; the Program's choice of that proxy. |
 | No Proxy | The Program's choice of no proxy: its connections go directly. |
 | Proxy UDP | The proxy's option redirecting the UDP traffic too (by a SOCKS5 proxy). |
 | Proxy Enabled | The Options' switch of the redirection to the proxies. |
