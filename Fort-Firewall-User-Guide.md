@@ -1592,6 +1592,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | `period del <period-id>` | Removes the Time Period. |
 | `proxy add <proxy-name> <host> <port> [<key>=<value>...]` | Adds a Proxy and prints its number. |
 | `proxy del <proxy-id>` | Removes the Proxy, also from the programs using it. |
+| `proxy default <proxy-id>\|off` | Sets the Default Proxy, used by the programs set to it, as the tray menu's **Default Proxy** does; `off` turns it off. |
 | `proxy report` | Prints the proxy relay's state: `stopped`, `running`, `running-with-errors` or `error`, then its details. Not on Windows 7. |
 | `addr get-text\|set-text <list> <file>` | Saves a list of **Options ▸ IP Addresses** to a file, or replaces it by the file's text. `<list>`: `local-net` (**Local Network Addresses**), `allow-inet` (**Allow Addresses**) or `block-inet` (**Block Addresses**). An empty file clears the list. |
 | `addr get-zones <list>` | Prints the numbers of the list's Zones, e.g. `1,3`. |
@@ -1666,7 +1667,7 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 |:-:|---|
 | 0 | Success. |
 | 70 + n | A `report` result: n is the value's position in the command's list, e.g. allow = 70, block = 71, kill = 72, ask = 73; for `rule report`, on = 70, off = 71; for `dns report`, off = 70, started = 71, checking = 72, nrpt-error = 73, queries-not-received = 74, mixed-servers = 75, invalid-servers = 76, listen-error = 77, zones-error = 78, block-zones-error = 79, block-zones-not-updated = 80, unsupported-servers = 81, no-adapters-servers = 82; for `proxy report`, stopped = 70, running = 71, running-with-errors = 72, error = 73. |
-| 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`, `get-rules`, `set-rules`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `zone del`: no Zone with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `proxy del`: no Proxy with that ID. `pending`: no paused connection with that ID. `dns test`: not every server answered `NOERROR`. |
+| 99 | Not found: `prog report`, `get`, `set`, `get-filters`, `set-filters`, `get-rules`, `set-rules`: the program is not in the list; `traffic get`: no statistics of the program. `group`: no Group with that ID. `zone del`: no Zone with that ID. `rule`: no Rule with that name, or several. `period del`: no Time Period with that ID. `proxy del`, `proxy default`: no Proxy with that ID. `pending`: no paused connection with that ID. `dns test`: not every server answered `NOERROR`. |
 | 2 | Any other failure, e.g. `prog del` for a program that is not in the list, an invalid rule text for `rule set-text`, or `rule add` of an existing name. |
 
 ### Other switches
