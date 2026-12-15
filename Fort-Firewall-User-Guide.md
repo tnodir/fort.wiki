@@ -374,11 +374,13 @@ The packets the System sends on its own stay the System's.
 | 17 | The Rules of the program's active Groups, then its Network Filters, then its own Rules (see note 7) | [Rules](#rules), [Network Filters](#network-filters-tab), [Rules tab](#rules-tab) | **Rule**, **Program's Network Filter** |
 | 18 | **Global Rules, applied after App Rules** | **Rules** | **Global Rule after App Rules** |
 | 19 | Nothing decided: the program is allowed, or asked if its action is **Ask** (see note 9) | — | **Program** |
+| 20 | *Proxied programs:* an allowed or asked connection that can't go through the program's proxy is blocked; the relay's connection to the proxy is allowed when the program's connection is (see note 12) | [Proxies](#proxies) | **Not proxied**, **Proxy**, **Proxy relay of unknown program** |
 
 *Notes*
 
 1. *Loopback and broadcast:* they are allowed unless **Filter Local Addresses** is on.
    - While **Filter DNS** is on, the DNS queries to Fort's forwarder (`127.0.0.1` or `::1`, port 53) are allowed even with **Filter Local Addresses** on.
+   - While **Proxy Enabled** is on, the proxy relay accepts the programs' redirected connections on the loopback even with **Filter Local Addresses** on.
    - **Block All Traffic** blocks loopback, but *not* broadcast. To block broadcast too, turn on **Filter Local Addresses**.
    - The LAN block modes block broadcast.
 2. *Internet:* in the **Block Traffic** modes, "Internet" means any address not in **Local Network Addresses**.
@@ -394,16 +396,23 @@ The packets the System sends on its own stay the System's.
    - The program's own Rules run in their listed order, after its Network Filters. The first rule that decides wins.
    - A rule with a **Terminating Rule** always decides: if nothing else matched, the terminating action applies, and the later checks of steps 17–18 are skipped. E.g. a Group's Rule with a Terminating Rule leaves the program's Network Filters and Rules unused.
    - The program's own **Terminating Rule** is checked last, after its Network Filters and Rules.
-8. *Allow Addresses:* an allowed address skips the later steps, but an unknown program is still added to the list. Both lists apply to LAN addresses only while **Filter Local Network** is on.
+8. *Allow Addresses:* an allowed address skips the later steps but step 20, and an unknown program is still added to the list. Both lists apply to LAN addresses only while **Filter Local Network** is on.
 9. *Ask:* a connection decided by the **Ask** action of the program, a Rule or a filter, or by the **Ask to Connect** mode, is paused till your decision. See [Ask to Connect](#ask-to-connect).
 10. *DNS ports:* only while **Filter DNS** is on, for UDP and TCP (port 853: DNS over TLS and over QUIC), the LAN's servers too. Fort's Service, whose DNS Forwarder asks the upstream servers, and loopback connections, e.g. to the forwarder on `127.0.0.1`, are not blocked. See the [DNS tab](#dns-tab).
 11. *Fort Firewall's Service:* its DNS Forwarder must reach the upstream servers, so it is allowed only while **Filter DNS** is on and Fort runs as a service. Unknown, it is added to the list as the other new programs are, but allowed and without an alert. Otherwise, e.g. with **Filter DNS** off or without the service, Fort's process is filtered as the other programs.
     The DNS over HTTP/3 queries are sent by the System (see the [DNS tab](#dns-tab)): its outbound UDP connections to port 443 of the configured `h3://` servers' addresses are allowed too, while the DNS Forwarder is on or a **Test** of such servers runs, whatever the System's own action is.
+12. *Proxies:* only while **Proxy Enabled** is on. See [How proxied connections work](#how-proxied-connections-work).
+    - A program's connection redirected to its proxy is decided by its original address, by the steps above. A blocked one keeps its reason.
+    - An allowed connection of a program with a proxy is then blocked with **Not proxied**, unless it goes through the program's proxy or the proxy doesn't take it (inbound, loopback, LAN without **Proxy local addresses**, the addresses the proxy's Zones skip): e.g. QUIC, UDP with an HTTP proxy or **Proxy UDP** off, ICMP, a connection redirected by another program, or one whose proxy the program no longer has. An asked one that can't go through the proxy is blocked at once, without asking.
+    - Step 6 doesn't allow the proxied connections and the relay's ones: they go on to the program's steps. A LAN connection step 6 allows is still blocked with **Not proxied** when the program's proxy has **Proxy local addresses** on.
+    - The relay's connection to the proxy is decided as the program's, by its steps; when allowed or asked, it is allowed with **Proxy**, and a VPN's block can't cut it (the program's own connection to the relay is the one asked). Once allowed, it stays allowed till it closes, even after **Block All Traffic**.
+    - **Proxy relay of unknown program**: the relay's connection to the proxy whose program has exited is blocked before step 8, not decided by the rules of Fort's service.
+    - *Allow Addresses* (step 7) skip the program's steps, not this one: a proxied program's connection to an allowed address is still blocked with **Not proxied** when it can't go through the proxy, the relay's connection to a proxy at an allowed address is allowed with **Proxy**, and the relay's connection of an exited program is blocked with **Proxy relay of unknown program**.
 
 > [!IMPORTANT]
 > - *LAN traffic is not filtered by default.* Step 6 allows it before programs, Groups and Rules are checked, and it is not speed-limited. `127.0.0.0/8` and `255.255.255.255` are in the default LAN list too.
 > - A Global Rule applied before App Rules can override a program's **Block**.
-> - An allowed program can still be blocked by steps 12–18.
+> - An allowed program can still be blocked by steps 12–18 and 20.
 
 ---
 
@@ -1052,7 +1061,7 @@ The programs set to **Default (…)** use the Default Proxy, so one switch moves
 - The connection is filtered by its original address, as any other: a blocked one never reaches the proxy. [Ask to Connect](#ask-to-connect) asks about it as about any other.
 - In [Connections](#connections), the program's connection has **Proxied** in its **Reason**'s tool tip; the relay's connection to the proxy is shown under the program with the **Proxy** reason. Its traffic is counted for the program, and the program's [Speed Limits](#speed-limits) apply to it.
 - These connections are never proxied and go directly: the incoming ones, the loopback ones, those of Fort's service, those to the LAN without **Proxy local addresses**, and those to the addresses the proxy's Zones skip.
-- A proxied program never connects directly by mistake: a connection that can't go through its proxy is blocked with the **Not proxied** reason, whose tool tip tells why. Such are: UDP with an HTTP proxy or with **Proxy UDP** off; QUIC (UDP port 443), so the browsers fall back to TCP; the other protocols, e.g. ICMP, except to the LAN without **Proxy local addresses**; a connection redirected by another program (a VPN client, Proxifier); a connection while the relay isn't listening, or when the driver's redirect failed (see the System event log). Ask to Connect blocks such a connection at once, without asking.
+- A proxied program never connects directly by mistake: a connection that can't go through its proxy is blocked with the **Not proxied** reason, whose tool tip tells why (step 20 of [How Fort decides](#how-fort-decides)). Such are: UDP with an HTTP proxy or with **Proxy UDP** off; QUIC (UDP port 443), so the browsers fall back to TCP; the other protocols, e.g. ICMP, except to the LAN without **Proxy local addresses**; a connection redirected by another program (a VPN client, Proxifier); a connection while the relay isn't listening, or when the driver's redirect failed (see the System event log). Ask to Connect blocks such a connection at once, without asking.
 - Changing or removing a program's proxy, or turning **Proxy Enabled** off, cuts the program's proxied connections; changing a proxy's server cuts its connections.
 - A SOCKS5 proxy refusing UDP: the **State** shows **UDP is not supported**, and the program's UDP datagrams are dropped, though its connections look allowed. Clear **Proxy UDP** to block them instead.
 - A SOCKS5 proxy's UDP needs a control connection of the relay, made as Fort's service's own: in the Block [filter mode](#filter-modes), allow Fort's service to reach a remote proxy.
