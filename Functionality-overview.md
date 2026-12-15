@@ -115,6 +115,7 @@ zone del <zone-id>
 dns test|report
 proxy add <proxy-name> <host> <port> [<key>=<value>...]
 proxy del <proxy-id>
+proxy default <proxy-id>|off
 proxy report
 ui tree|get|click|hover|drag|type|key|cells|select|wait|grab ...
 ```

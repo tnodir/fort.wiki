@@ -1592,7 +1592,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | `period del <period-id>` | Removes the Time Period. |
 | `proxy add <proxy-name> <host> <port> [<key>=<value>...]` | Adds a Proxy and prints its number. |
 | `proxy del <proxy-id>` | Removes the Proxy, also from the programs using it. |
-| `proxy default <proxy-id>\|off` | Sets the Default Proxy, used by the programs set to it, as the tray menu's **Default Proxy** does; `off` turns it off. |
+| `proxy default <proxy-id>\|off` | Sets the Default Proxy, used by the programs set to it, as the tray menu's **Default Proxy** and the **Proxies** window's **Set as Default Proxy** do; `off` turns it off. |
 | `proxy report` | Prints the proxy relay's state: `stopped`, `running`, `running-with-errors` or `error`, then its details. Not on Windows 7. |
 | `addr get-text\|set-text <list> <file>` | Saves a list of **Options ▸ IP Addresses** to a file, or replaces it by the file's text. `<list>`: `local-net` (**Local Network Addresses**), `allow-inet` (**Allow Addresses**) or `block-inet` (**Block Addresses**). An empty file clears the list. |
 | `addr get-zones <list>` | Prints the numbers of the list's Zones, e.g. `1,3`. |
