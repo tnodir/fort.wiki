@@ -27,6 +27,7 @@ Fort uses its own Windows Filtering Platform (WFP) driver; it does not configure
 - [Time Periods](#time-periods)
 - [Zones](#zones)
 - [Rules](#rules)
+- [Proxies](#proxies)
 - [Traffic, connections and Filter Simulator](#traffic-connections-and-filter-simulator)
 
 *Reference*
@@ -249,13 +250,14 @@ Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 | Item | Description |
 |---|---|
 | **My Fort**, **Programs** | Open these windows. |
-| **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods** and **Services** windows. |
+| **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Proxies** and **Services** windows. |
 | **Statistics** ▸ | The **Traffic**, **Activity**, **Connections** and **Filter Simulator** windows. |
 | **Graphs** ▸ | **Traffic Graph** and the other graphs: each item shows or hides its graph. **Graphs** opens the [Graphs](#traffic-graphs) window. |
 | **Filter Enabled** | The master switch for *network* filtering. |
 | **Snooze Alerts** | Stops the alert window from opening automatically. |
 | **Block Traffic** ▸ | The global block modes. |
 | **Filter Mode** ▸ | See [Filter modes](#filter-modes). |
+| **Default Proxy** ▸ | **Off** or a proxy: see [Default Proxy](#default-proxy). Shown while proxies exist. |
 | Group and Rule items | Toggle Groups, and Rules that have **Tray Menu** set. |
 | **Quit** | Closes the UI. |
 
@@ -554,6 +556,7 @@ Available only when the action is **Allow** or **Ask**.
 | **Block:** **In** / **Out** | Block incoming / outgoing connections. |
 | **Block:** **Internet** | Allow the LAN only. |
 | **Zones** | See [Zones](#zones). |
+| Proxy | **No Proxy**, **Default (…)** or a proxy: see [Proxies](#proxies). The button next to it opens the **Proxies** window. |
 | Filters list | The program's own filters, checked one by one *before* its [Rules](#rules-tab). **Add Filter** / **Edit** open the [filter dialog](#filter-dialog); **Move Up** / **Move Down** set the order. The first matching filter decides. **Add Filter** in the [Program Connections](#program-connections-window) window fills the dialog from a connection. |
 
 > [!NOTE]
@@ -870,6 +873,7 @@ The zone selector has three states:
 | **Edit Program ▸ Network Filters** | A rejected zone is blocked. An accepted zone is allowed right away, skipping the program's Rules. Once accepted zones are set, all other addresses are blocked. |
 | **Edit Rule** | Without **Inline Zones**: the rule matches if its zones match *or* its text matches. With **Inline Zones**: zones are tested only through the `zones` filter. |
 | **Options ▸ IP Addresses** | Treat as LAN, or block for all programs. |
+| **Edit Proxy** | Proxy only to the accepted zones, if any is accepted, and not to the rejected ones; the other addresses go directly. |
 
 > [!WARNING]
 > - *Zones and rule text are combined with OR, not AND.* For example, an Allow Rule with an accepted zone and the text `tcp(443)` allows *any* port to that zone, plus TCP 443 to any address. To require both, turn on **Inline Zones** and write `zones:tcp(443)`.
@@ -991,6 +995,69 @@ udp(53)
 > - In **Connections**, right-click a row and choose **Copy as Filter** to get rule text for that connection. For more examples, see the [Rules wiki page](https://github.com/tnodir/fort/wiki/Rules).
 > - To check a rule, describe a connection in the [Filter Simulator](#filter-simulator): it shows the deciding **Rule:**.
 > - To edit a rule's text in a file, use `-c rule get-text` and `-c rule set-text`. See [Command line](#command-line).
+
+---
+
+## Proxies
+
+A Proxy redirects a program's outbound TCP and UDP connections through a SOCKS5 or HTTP proxy server. Open the **Proxies** window from the tray: **Options ▸ Proxies**, or by the button next to the program's proxy in **Edit Program ▸ Network Filters**. Up to 32 proxies. Not on Windows 7.
+
+To proxy a program:
+
+1. Add the proxy in the **Proxies** window, and press **Check** in its dialog.
+2. Turn on **Proxy Enabled** in **Options ▸ Options**.
+3. Choose the proxy in **Edit Program ▸ Network Filters**: a proxy by its name, **Default (…)** for the [Default Proxy](#default-proxy), or **No Proxy** (the default).
+
+### Proxies window
+
+| Column | Meaning |
+|---|---|
+| **Proxy** | The name. The Default Proxy has a link icon; its tool tip says **Default Proxy**. |
+| **Type** | **SOCKS5** or **HTTP**. |
+| **Address** | The host and port. An error icon: the host name is not resolved. |
+| **State** | The relay's open connections through the proxy, **TCP: n, UDP: n**; **Error: …** after a failed connection to the proxy; **UDP is not supported** when the SOCKS5 proxy refuses UDP. The tool tip adds the last error and its time. |
+| **Change Time** | When the proxy was last saved. |
+
+Above the list, the state of the relay, Fort's local server passing the programs' connections to their proxies: **Relay is running**, **Relay is stopped**, **Relay is running with errors. Not listening: …** (e.g. UDP IPv6), or **Relay error**; the error icon's tool tip shows the error. A new relay error also shows a tray message, which opens this window.
+
+The **Edit** menu (also on right-click):
+
+| Item | Description |
+|---|---|
+| **Add** / **Edit** / **Remove** | Open the [Edit Proxy dialog](#edit-proxy-dialog), or remove the selected proxy. The programs of a removed proxy connect directly. |
+| **Set as Default Proxy** | Makes the selected proxy the [Default Proxy](#default-proxy). |
+| **Reset Default Proxy** | Turns the Default Proxy off. |
+
+### Edit Proxy dialog
+
+| Field | Meaning |
+|---|---|
+| **Name:** | The name shown in the lists. |
+| **Type:** | **SOCKS5** (default) or **HTTP** (by `CONNECT`). |
+| **Host:** / **Port:** | The proxy server. Fort resolves a host name, and again every 10 minutes. |
+| **User Name:** / **Password:** | Optional authentication: SOCKS5's user name and password, or HTTP's Basic. *The password is stored as plain text.* |
+| **Proxy local addresses** | Off (default): the connections to the LAN, the **Local Network Addresses** of the [IP Addresses tab](#ip-addresses-tab), go directly. On: they are proxied too. |
+| Zones | Proxy only to the accepted Zones, if any is accepted, and not to the rejected ones; the other addresses go directly. See [Where Zones are used](#where-zones-are-used). The addresses of a [Hosts Zone](#hosts-zones) are known from the DNS Forwarder only. |
+| **Proxy UDP** | On (default), SOCKS5 only: the UDP connections are proxied too, by SOCKS5's `UDP ASSOCIATE`. Off, or with an HTTP proxy: the program's UDP connections are blocked. |
+| **Notes:** | Free text. |
+| **Check** | Connects to the proxy by the dialog's fields, saved or not: SOCKS5's greeting and authentication (with **Proxy UDP**, its `UDP ASSOCIATE` too), or HTTP's `CONNECT example.com:443`. Shows **Proxy is working** or the error; gives up after 30 seconds. |
+
+### Default Proxy
+
+The programs set to **Default (…)** use the Default Proxy, so one switch moves them all to another proxy. Choose it by the tray menu's **Default Proxy** submenu (shown while proxies exist), the window's **Set as Default Proxy**, or `proxy default` (see [Command line](#command-line)). While it is **Off** (the default; also **Reset Default Proxy**, `proxy default off`, or the removal of the Default Proxy), these programs connect directly.
+
+### How proxied connections work
+
+- Fort's driver redirects the program's connection to the relay, on the loopback address, which connects to the proxy. The relay runs in Fort's service, or in the UI process without the service.
+- The connection is filtered by its original address, as any other: a blocked one never reaches the proxy. [Ask to Connect](#ask-to-connect) asks about it as about any other.
+- In [Connections](#connections), the program's connection has **Proxied** in its **Reason**'s tool tip; the relay's connection to the proxy is shown under the program with the **Proxy** reason. Its traffic is counted for the program, and the program's [Speed Limits](#speed-limits) apply to it.
+- These connections are never proxied and go directly: the incoming ones, the loopback ones, those of Fort's service, those to the LAN without **Proxy local addresses**, and those to the addresses the proxy's Zones skip.
+- A proxied program never connects directly by mistake: a connection that can't go through its proxy is blocked with the **Not proxied** reason, whose tool tip tells why. Such are: UDP with an HTTP proxy or with **Proxy UDP** off; QUIC (UDP port 443), so the browsers fall back to TCP; the other protocols, e.g. ICMP, except to the LAN without **Proxy local addresses**; a connection redirected by another program (a VPN client, Proxifier); a connection while the relay isn't listening, or when the driver's redirect failed (see the System event log). Ask to Connect blocks such a connection at once, without asking.
+- Changing or removing a program's proxy, or turning **Proxy Enabled** off, cuts the program's proxied connections; changing a proxy's server cuts its connections.
+- A SOCKS5 proxy refusing UDP: the **State** shows **UDP is not supported**, and the program's UDP datagrams are dropped, though its connections look allowed. Clear **Proxy UDP** to block them instead.
+- A SOCKS5 proxy's UDP needs a control connection of the relay, made as Fort's service's own: in the Block [filter mode](#filter-modes), allow Fort's service to reach a remote proxy.
+- The relay passes the address only, not the host name: the names are resolved locally. To keep the DNS queries private, use the DNS Forwarder with DNS over HTTPS (see the [DNS tab](#dns-tab)).
+- The proxies are managed from the command line too: `proxy add`, `proxy del`, `proxy default`, `proxy report`, and the `prog` command's `proxy` key. See [Command line](#command-line).
 
 ---
 
@@ -1241,6 +1308,7 @@ The backup is in My Fort's **File ▸ Backup** menu: see [Main window](#main-win
 | **Filter Mode:** | **Auto-Learn** | See [Filter modes](#filter-modes). |
 | **Block traffic for disabled Groups** | On | See [Groups](#groups). |
 | **Speed Limiter Enabled** | On | See [Speed Limits](#speed-limits). |
+| **Proxy Enabled** | Off | Redirects the programs' connections to their proxies. See [Proxies](#proxies). Unavailable on Windows 7. |
 | **Filter Off duration:** | **Disabled** | Turns filtering back on this long after you turn it off. |
 | **Auto-learn duration:** | 1 minute | The length of Auto-Learn. |
 | **Ask to Connect timeout:** | 30 seconds | How long a paused connection waits for your decision before it is blocked. See [Ask to Connect](#ask-to-connect). |
