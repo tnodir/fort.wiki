@@ -138,9 +138,9 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 
 | Term | Meaning |
 |---|---|
-| Proxy | A SOCKS5 or HTTP proxy server a program's connections are redirected to; the Program's choice of one; the tray menu's submenu choosing the Default Proxy. |
+| Proxy | A SOCKS5 or HTTP proxy server a program's connections are redirected to; the Program's choice of one. |
 | Proxies | The window listing the proxy servers. |
-| Default Proxy | The Program's choice of the proxy chosen in the tray menu's Proxy submenu. |
+| Default Proxy | The tray menu's submenu choosing the proxy of the Programs set to it; the Program's choice of that proxy. |
 | No Proxy | The Program's choice of no proxy: its connections go directly. |
 | Proxy UDP | The proxy's option redirecting the UDP traffic too (by a SOCKS5 proxy). |
 | Proxy Enabled | The Options' switch of the redirection to the proxies. |
