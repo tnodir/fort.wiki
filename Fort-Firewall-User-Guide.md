@@ -1346,7 +1346,7 @@ The backup is in My Fort's **File ▸ Backup** menu: see [Main window](#main-win
 | **Password:** | none | See [Security](#security). |
 | **Collect New Programs** | On | Adds unknown programs in Ask to Connect, Block and Allow modes. |
 | **Remove learnt programs on Auto-Learn Off** | Off | Deletes still-alerted programs when Auto-Learn ends. |
-| **Purge Obsolete only on mounted drives** | Off | Skips unmounted drives when purging. |
+| **Purge Obsolete only on mounted drives** | On | Skips unmounted drives when purging. |
 | **Keep current version** | Off | See [Updating](#updating). |
 | **Auto-download new version** | Off | See [Updating](#updating). |
 | **Auto-install after download** | Off | See [Updating](#updating). |
@@ -1376,7 +1376,7 @@ The backup is in My Fort's **File ▸ Backup** menu: see [Main window](#main-win
 | **My Fort** | **Auto-Show Window** (when the tray icon is hidden) | On |
 | | **Show Splash screen on startup** | On |
 | | **Show the current state in the windows' icons** (the Filter Mode, alerts, as the tray icon) | Off |
-| **Programs** | **Use System Notifications for New Programs** | On |
+| **Programs** | **Use System Notifications for New Programs** | Off |
 | | **Auto-Show Alert Window for New Programs** | On (see below) |
 | | **Alert Window is Always on top** | On |
 | | **Auto-focus Alert Window** | Off |
@@ -1568,7 +1568,7 @@ How these interact:
 | **Fort Firewall Update Checker** | Off, daily |
 | **Zones Downloader** | Off, daily |
 | **Purge Obsolete Programs** | Off, daily |
-| **Countries Downloader** | Off, daily. Downloads the IP to Country Lite database by [DB-IP](https://db-ip.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) for the `country` filter. |
+| **Countries Downloader** | On, every 7 days. Downloads the IP to Country Lite database by [DB-IP](https://db-ip.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) for the `country` filter. |
 
 To configure a task:
 
