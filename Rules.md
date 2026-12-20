@@ -84,6 +84,11 @@ It's more effective to use values list in one filter function, than several filt
   `ZZ` is an address unknown to the countries' database, also a private one (use `area(LAN)` for the local network).
   Needs the database downloaded by the "Countries Downloader" task in Options ▸ Schedule: without it no country matches (and `!country(...)` matches any address).
   Its next filter's name is "port" by default: `country(FR, KZ):443`.
+- "path": path of the process of the connection itself `path(**\ssh.exe, **\tools\**)`
+  For a child process of a Program with "Apply to child processes" it is the child's own path, for a `svchost` service it is `\svchost\<name>`.
+  Masks as in the wildcard Programs: `*` within a folder, `**` across folders; no `^` prefix and no environment variables. Case-insensitive, `/` is the same as `\`.
+  A value with spaces or the Rule text's symbols (`:`, `,`, brackets, `#`…) is put in quotes, inside the filter's brackets only and without escaping: `path("C:\Program Files (x86)\App\*.exe", **\ssh.exe)`.
+  The "Process Path" field of the filters dialog is inserted as is: type the quotes by hand.
 - "profile": network interface's profile `profile(PUBLIC)`, `profile(PRIVATE)`, `profile(DOMAIN)`
   One value per function: use several filters (lines) for several profiles.
 - "act" or "action": `action(ALLOW)`, `action(BLOCK)`, `action(ASK)`, `action(DROP)`
