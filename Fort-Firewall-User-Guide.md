@@ -1103,8 +1103,11 @@ Open it from the tray: **Statistics ▸ Activity**. It is docked into [My Fort](
 The **Activity** window shows the live allowed connections with their speeds, as a tree:
 
 - the programs: by their names, in bold;
-- their processes: **Process <PID>**, or the executable's name and PID for another executable of a [wildcard](#wildcard-paths) program;
-- the processes' connections: by the remote host's name or address and port, with the protocol in parentheses, if not TCP, and the direction's arrow icon. A name in *italics* is the address's reverse (PTR) name: the name the program resolved isn't known, e.g. for a connection made before the service started.
+- their processes: **Process <PID>**, or the executable's name and PID for another executable of a [wildcard](#wildcard-paths) program. A `svchost.exe` process is named by the Windows services it runs, e.g. `Dnscache, NlaSvc (1234)`;
+- the processes' connections: by the remote host's name or address and port, with the protocol in parentheses, if not TCP, and the direction's arrow icon. A name in *italics* is the address's reverse (PTR) name: the name the program resolved isn't known, e.g. for a connection made before the service started;
+- the processes' listening TCP sockets, as inbound rows named **Listen** with the local port, after the connections.
+
+The grid lines separate the rows and columns.
 
 A program's and a process's speeds and totals are the sums of their connections'. The values are updated twice a second.
 
@@ -1112,19 +1115,24 @@ A program's and a process's speeds and totals are the sums of their connections'
 |---|---|
 | **Program**, **PID**, **Parent** | **PID** is hidden by default. **Parent** is the parent process, its path in the tooltip. |
 | **Protocol**, **Local Address**, **Local Port**, **Remote Address**, **Remote Port**, **Host Name** | Hidden by default. |
-| **Country** | The remote address's country, as in [Connections](#connections): its flag, the code and name in the tooltip. |
+| **Country** | The remote address's country, as in [Connections](#connections): its flag, the code and name in the tooltip; the **Loopback** or **LAN** icon instead of the flag for a loopback or a LAN address. |
 | **Direction**, **Reason** | Hidden by default. Icons, as in [Connections](#connections): hover the **Reason** icon for its details. |
 | **DL Speed**, **UL Speed**, **DL Total**, **UL Total** | Download and upload, per second and in total. |
 | **Connections**, **Time** | The count of the connections, and when a connection was made. |
 
-Right-click the header to show or hide the columns, and click a column's header to sort by it. The new rows are inserted by the current sort, but the changed values don't move the rows.
+Right-click the header to show or hide the columns, or to **Resize column to contents** and **Resize all columns to contents**, and click a column's header to sort by it. The new rows are inserted by the current sort, but the changed values don't move the rows.
 
-**Search /** filters the connections as the [Connections](#connections) search does; only the programs and processes with found connections are shown. **Find** (Ctrl+F) focuses it.
+**Search /** filters the connections as the [Connections](#connections) search does; only the programs and processes with found connections are shown. A `svchost.exe` process is found by its services' names too. **Find** (Ctrl+F) focuses it.
 
-**Expand All** expands all the programs and processes, the new ones too, as they appear. Off, they are shown collapsed.
+The check boxes:
 
-The right-click menu of a connection has:
+- **Group by Programs** (on by default): the processes are shown under their programs. Off: the processes are at the top, in bold, named by their paths, so sorting by **PID** orders all of them;
+- **All Processes** (off by default): shows the processes without connections or listening sockets too, e.g. to find a process and add its program. Off: only the processes with connections or listening sockets;
+- **Expand All**: expands all the programs and processes, the new ones too, as they appear. Off, they are shown collapsed.
 
+The right-click menu has:
+
+- **Add Program**: opens the Edit Program dialog for the current row's program or process, also for a process without connections;
 - **Copy as Filter** (Ctrl+Shift+C): the selected connections;
 - **Lookup IP** (Ctrl+Shift+L): the remote address;
 - **Filter Simulator**: opens the [Filter Simulator](#filter-simulator) for this connection.
