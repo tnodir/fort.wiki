@@ -1157,7 +1157,8 @@ The **Connections** window is the connection log. Hover the **Reason** icon to s
 The buttons next to it filter them too:
 
 - **Filters**; its icon changes while a filter is set:
-  - **Last connections:** shows only the last ones: **All** (default), **100**, **500**, **1K**, **5K** or a custom count;
+  - **Last connections:** shows only the last ones: **All** (default), **100**, **500**, **1K**, **5K** or a custom count. While searching or filtering, the log is looked through backwards, in batches, till that many found connections are collected or its oldest one is reached; **searching...** is shown meanwhile. **All** keeps up to 100000 found connections;
+  - the program's name, a check box shown after **Filter by Program** of the Edit menu (see below): checked shows only that program's connections;
   - **Alerted**, **Terminating Rule**: checked shows only the connections that are, unchecked only those that are not, partially checked (default) both;
   - **Clear Filters** resets them;
 - **Action**: **All** (default), **Allowed** or **Blocked**;
@@ -1168,17 +1169,19 @@ The buttons next to it filter them too:
 | **Program**, **Process ID**, **Protocol** | — |
 | **Local Host Name**, **Local IP**, **Local Port** | **Local IP** is hidden by default. |
 | **Remote Host Name**, **Remote IP**, **Remote Port** | **Remote IP** is hidden by default. **Remote Host Name** is the name the program resolved: by the Windows DNS Client's answer to the process (not on Windows 7), else by the DNS Forwarder's answer; without them, the address's reverse (PTR) name. |
-| **Country** | The remote address's country: its flag, or its two-letter code when there is no flag (`ZZ`: unknown or private, see `country` in [Rule syntax](#rule-syntax)); the tool tip shows the code and the country's name. Needs the **Countries Downloader** task (see [Schedule tab](#schedule-tab)). **Search** finds it by the code. |
+| **Country** | The remote address's country: its flag, or its two-letter code when there is no flag (`ZZ`: unknown or private, see `country` in [Rule syntax](#rule-syntax)); the tool tip shows the code and the country's name. Instead of the flag, a loopback address shows the **Loopback** icon and a LAN one the **LAN** icon. Needs the **Countries Downloader** task (see [Schedule tab](#schedule-tab)). **Search** finds it by the code. |
 | **Direction**, **Action**, **Reason**, **Time** | **Action** has an overlay for alerted connections; its tool tip is **Allowed**, **Blocked** or **Dropped** (blocked silently). |
 
 A **Host Name** column shows the address while the name isn't known. Its tool tip shows both the address and the name.
 
-Click a column's header to sort by it; by default, the newest connections are on top. While searching, filtering or sorting by another column than **Time**, only the last 5000 connections are looked through.
+Click a column's header to sort by it; by default, the newest connections are on top. Right-click the header to show or hide the columns, or to **Resize column to contents** and **Resize all columns to contents**; the same menu is in the other lists and tables. A removed **Rule:** or **Zone:** is shown by its id.
 
 The **Edit** button's menu, also the right-click menu, has:
 
 - **Add Filter** (Ctrl+Shift+N): opens the [filter dialog](#filter-dialog) filled from the selected connection, to add it to the program's **Network Filters**;
 - **Add Program** (Ctrl+N, or a double click): opens the Edit Program dialog for the connection's program;
+- **Filter by Program**: adds the current connection's program to the **Filters** menu, so only its connections are shown. **Clear Filters** resets it;
+- **Remove Program's Connections**: removes all the logged connections of the current connection's program, after a confirmation;
 - **Copy as Filter** (Ctrl+Shift+C), **Copy** and **Lookup IP** (Ctrl+Shift+L);
 - **Filter Simulator**, which opens the [Filter Simulator](#filter-simulator) for this connection;
 - **Remove** (Del), which removes the selected rows;
