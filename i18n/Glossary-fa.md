@@ -120,6 +120,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Default Proxy | پروکسی پیش‌فرض |  |
 | No Proxy | بدون پروکسی |  |
 | Proxy UDP | پروکسی UDP |  |
+| Proxy IPv6 | پروکسی IPv6 |  |
+| Proxy DNS | پروکسی DNS |  |
+| Filter Localhost | فیلتر کردن میزبان محلی |  |
 | Proxy Enabled | پروکسی فعال |  |
 | Relay | رله |  |
 
@@ -133,6 +136,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Graph | نمودار |  |
 | Graphs | نمودارها |  |
 | Activity | فعالیت |  |
+| Group by Programs | گروه‌بندی بر اساس برنامه‌ها |  |
+| All Processes | همه فرایندها |  |
 | Quota Alert | هشدار سهمیه |  |
 
 ## Application

@@ -120,6 +120,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Default Proxy | الوكيل الافتراضي |  |
 | No Proxy | بلا وكيل |  |
 | Proxy UDP | وكيل UDP |  |
+| Proxy IPv6 | وكيل IPv6 |  |
+| Proxy DNS | وكيل DNS |  |
+| Filter Localhost | تفعيل المرشّح للمضيف المحلي |  |
 | Proxy Enabled | تفعيل الوكيل |  |
 | Relay | المُرحِّل |  |
 
@@ -133,6 +136,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Graph | المخطط |  |
 | Graphs | المخططات |  |
 | Activity | النشاط |  |
+| Group by Programs | تجميع حسب البرامج |  |
+| All Processes | كل العمليات |  |
 | Quota Alert | تنبيه حصة الاستهلاك |  |
 
 ## Application

@@ -120,6 +120,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Default Proxy | Proxy implicit |  |
 | No Proxy | Fără proxy |  |
 | Proxy UDP | Proxy pentru UDP |  |
+| Proxy IPv6 | Proxy pentru IPv6 |  |
+| Proxy DNS | Proxy pentru DNS |  |
+| Filter Localhost | Filtrează Localhost |  |
 | Proxy Enabled | Proxy activat |  |
 | Relay | Releu |  |
 
@@ -133,6 +136,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Graph | Grafic |  |
 | Graphs | Grafice |  |
 | Activity | Activitate |  |
+| Group by Programs | Grupare după programe |  |
+| All Processes | Toate procesele |  |
 | Quota Alert | Alertă de cotă |  |
 
 ## Application

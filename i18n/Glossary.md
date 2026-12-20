@@ -143,6 +143,9 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | Default Proxy | The proxy of the Programs set to it, chosen by the tray menu's submenu of this name or the Proxies window's "Set as Default Proxy" ("Reset Default Proxy" turns it off) and marked in the Proxies list; the Program's choice of that proxy. |
 | No Proxy | The Program's choice of no proxy: its connections go directly. |
 | Proxy UDP | The proxy's option redirecting the UDP traffic too (by a SOCKS5 proxy). |
+| Proxy IPv6 | The proxy's option redirecting the IPv6 traffic too; off, the IPv6 connections are blocked at once and the program falls back to IPv4. |
+| Proxy DNS | The proxy's option sending the Programs' DNS queries through the proxy (by TCP) to the DNS Forwarder's upstream DNS servers. |
+| Filter Localhost | The proxy's option filtering the Programs' connections to the Localhost by their rules, as "Filter Local Addresses" does. |
 | Proxy Enabled | The Options' switch of the redirection to the proxies. |
 | Relay | Fort's local server passing the redirected connections to their proxies ("proxy relay"); its state is shown in the Proxies window. |
 
@@ -156,6 +159,8 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | Graph | One of the traffic graphs: the Traffic Graph or an extra one, in a window or in the taskbar. |
 | Graphs | The window listing the graphs; the tray menu's submenu of them. |
 | Activity | The window of the running processes and their allowed connections with the current speeds. |
+| Group by Programs | The Activity window's option showing the processes under their Programs; off, they are at the top. |
+| All Processes | The Activity window's option showing the processes without connections too. |
 | [Quota Alert](Fort-Firewall-User-Guide#statistics-tab) | The message on exceeding the day's or month's traffic quota. |
 
 ## Application

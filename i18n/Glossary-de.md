@@ -120,6 +120,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_de.ts`
 | Default Proxy | Standard-Proxy |  |
 | No Proxy | Kein Proxy |  |
 | Proxy UDP | Proxy für UDP |  |
+| Proxy IPv6 | Proxy für IPv6 |  |
+| Proxy DNS | DNS über Proxy |  |
+| Filter Localhost | Localhost filtern |  |
 | Proxy Enabled | Proxy aktiviert |  |
 | Relay | Relay |  |
 
@@ -133,6 +136,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_de.ts`
 | Graph | Diagramm |  |
 | Graphs | Diagramme |  |
 | Activity | Aktivität |  |
+| Group by Programs | Nach Programmen gruppieren |  |
+| All Processes | Alle Prozesse |  |
 | Quota Alert | Kontingentalarm |  |
 
 ## Application

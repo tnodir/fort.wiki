@@ -120,6 +120,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Default Proxy | デフォルトのプロキシ |  |
 | No Proxy | プロキシなし |  |
 | Proxy UDP | UDP をプロキシ経由にする |  |
+| Proxy IPv6 | IPv6 をプロキシ経由にする |  |
+| Proxy DNS | DNS をプロキシ |  |
+| Filter Localhost | Localhost のフィルタリング |  |
 | Proxy Enabled | プロキシを有効にする |  |
 | Relay | リレー |  |
 
@@ -133,6 +136,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Graph | グラフ |  |
 | Graphs | グラフ一覧 | The plural is the same word: «一覧» (a list) tells the window from a graph. |
 | Activity | アクティビティ |  |
+| Group by Programs | プログラムでグループ化 |  |
+| All Processes | すべてのプロセス |  |
 | Quota Alert | 制限警告 |  |
 
 ## Application

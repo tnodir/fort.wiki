@@ -120,6 +120,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Default Proxy | Прокси по умолчанию |  |
 | No Proxy | Без прокси |  |
 | Proxy UDP | Проксировать UDP |  |
+| Proxy IPv6 | Проксировать IPv6 |  |
+| Proxy DNS | Проксировать DNS |  |
+| Filter Localhost | Фильтр локального хоста |  |
 | Proxy Enabled | Прокси включён |  |
 | Relay | Ретранслятор |  |
 
@@ -133,6 +136,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Graph | График |  |
 | Graphs | Графики |  |
 | Activity | Активность |  |
+| Group by Programs | Группировать по программам |  |
+| All Processes | Все процессы |  |
 | Quota Alert | Предупреждение о квоте трафика |  |
 
 ## Application

@@ -119,6 +119,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Default Proxy | 기본 프록시 |  |
 | No Proxy | 프록시 없음 |  |
 | Proxy UDP | UDP 프록시 |  |
+| Proxy IPv6 | IPv6 프록시 |  |
+| Proxy DNS | DNS 프록시 |  |
+| Filter Localhost | 로컬 호스트 필터링 |  |
 | Proxy Enabled | 프록시 사용 |  |
 | Relay | 릴레이 |  |
 
@@ -132,6 +135,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Graph | 그래프 |  |
 | Graphs | 그래프 목록 | The plural is the same word: «목록» (a list) tells the window from a graph. |
 | Activity | 활동 |  |
+| Group by Programs | 프로그램별 그룹화 |  |
+| All Processes | 모든 프로세스 |  |
 | Quota Alert | 할당량 경보 |  |
 
 ## Application

@@ -120,6 +120,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Default Proxy | Proxy mặc định |  |
 | No Proxy | Không dùng proxy |  |
 | Proxy UDP | Proxy cho UDP |  |
+| Proxy IPv6 | Proxy cho IPv6 |  |
+| Proxy DNS | Proxy DNS |  |
+| Filter Localhost | Lọc Localhost |  |
 | Proxy Enabled | Đã bật proxy |  |
 | Relay | Bộ trung chuyển |  |
 
@@ -133,6 +136,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Graph | Biểu đồ |  |
 | Graphs | Các biểu đồ |  |
 | Activity | Hoạt động |  |
+| Group by Programs | Nhóm theo chương trình |  |
+| All Processes | Tất cả tiến trình |  |
 | Quota Alert | Cảnh báo hạn mức |  |
 
 ## Application

@@ -121,6 +121,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Default Proxy | Varsayılan Proxy |  |
 | No Proxy | Proxy Yok |  |
 | Proxy UDP | UDP için Proxy |  |
+| Proxy IPv6 | IPv6 için Proxy |  |
+| Proxy DNS | DNS'i Proxy'le |  |
+| Filter Localhost | Localhost'u Filtrele |  |
 | Proxy Enabled | Proxy Etkin |  |
 | Relay | Aktarıcı |  |
 
@@ -134,6 +137,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Graph | Tablo |  |
 | Graphs | Tablolar | As in «Trafik Tablosu». |
 | Activity | Etkinlik |  |
+| Group by Programs | Programlara göre grupla |  |
+| All Processes | Tüm İşlemler |  |
 | Quota Alert | Kota Alarmı |  |
 
 ## Application

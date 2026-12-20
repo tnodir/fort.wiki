@@ -120,6 +120,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Default Proxy | 默认代理 |  |
 | No Proxy | 不使用代理 |  |
 | Proxy UDP | 代理 UDP |  |
+| Proxy IPv6 | 代理 IPv6 |  |
+| Proxy DNS | 代理 DNS |  |
+| Filter Localhost | 过滤本地主机 |  |
 | Proxy Enabled | 代理已启用 |  |
 | Relay | 中继 |  |
 
@@ -133,6 +136,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Graph | 图表 |  |
 | Graphs | 图表 | The plural is the same word. |
 | Activity | 活动 |  |
+| Group by Programs | 按应用程序分组 |  |
+| All Processes | 所有进程 |  |
 | Quota Alert | 配额提示 |  |
 
 ## Application

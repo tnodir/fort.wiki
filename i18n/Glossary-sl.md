@@ -120,6 +120,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Default Proxy | Privzeti proxy |  |
 | No Proxy | Brez proxyja |  |
 | Proxy UDP | Proxy za UDP |  |
+| Proxy IPv6 | Proxy za IPv6 |  |
+| Proxy DNS | Proxy za DNS |  |
+| Filter Localhost | Filtriraj Localhost |  |
 | Proxy Enabled | Proxy omogočen |  |
 | Relay | Rele |  |
 
@@ -133,6 +136,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Graph | Graf |  |
 | Graphs | Grafi |  |
 | Activity | Dejavnost |  |
+| Group by Programs | Združi po programih |  |
+| All Processes | Vsi procesi |  |
 | Quota Alert | Opozorilo o kvoti |  |
 
 ## Application
