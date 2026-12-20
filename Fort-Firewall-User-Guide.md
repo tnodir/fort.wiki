@@ -971,6 +971,7 @@ Unnamed values:
 | `zones` | The rule's zones: no value or `result`, `accepted`, `rejected`. Needs **Inline Zones**. |
 | `host` | Remote addresses of host names, as in [Hosts Zones](#hosts-zones): `example.com`, `*.example.com`. Matches the addresses from the DNS answers of these names; needs **Filter DNS** in the [DNS tab](#dns-tab). |
 | `country` | The remote address's country: ISO 3166-1 alpha-2 codes, e.g. `ru`, `kz`; `zz` is an address unknown to the countries' database, also a private one (use `area(lan)` for the local network). Needs the database downloaded by the **Countries Downloader** task in the [Schedule tab](#schedule-tab): without it no country matches (and `!country(...)` matches any address). The country is looked up by a GeoIP database, updated monthly: it may be wrong for CDN, anycast and VPN addresses. |
+| `path` | The path of the connection's own process, not of its program: a child process of a program with [Rules inheritance](#rules-inheritance) matches by its own image, a `svchost.exe` service by `\svchost\<service name>`. A value is an exact path, a prefix (`C:\tools\**`) or a wildcard pattern as in the program's path (`*` within a folder, `**` across folders, `?` one character); `^` before a value makes it a pattern. A value with a drive's `:`, spaces, brackets or commas is quoted: `path("C:\Program Files\App\*.exe", **\ssh.exe)`. Not case sensitive; no environment variables. |
 | `icmp_type`, `icmp_code` | ICMP type and code. |
 | `act` (`action`) | `allow`, `block`, `ask`, `drop` for this line. One value. |
 | `opt` (`option`) | `log`, `nolog`, `alert`. `log` overrides the rule's unticked logging checkbox. |
@@ -992,6 +993,9 @@ host(example.com, *.example.com):443
 
 # Block HTTPS to these countries
 country(fr, kz):443:act(block)
+
+# Block the processes run from a folder, whatever their program
+path("C:\tools\**"):act(block)
 
 # Always block this address, whatever the rule's action
 1.2.3.4:act(block)
