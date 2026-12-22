@@ -297,8 +297,11 @@ The tray menu's items keep their hot keys in My Fort, and the windows opened fro
 **File ▸ Backup** ▸ has these choices; they are disabled while the password is required:
 
 > [!WARNING]
-> - **Export** saves the configuration, settings and statistics to a folder.
-> - **Import** *replaces* all options and programs with the backup. All the windows are closed, My Fort too, and restored by the backup's settings.
+> - **Export** saves the options, Programs, Rules, Zones, Groups, Speed Limits, Time Periods, Proxies and the traffic statistics to a folder, but not the Connections and Activity logs.
+>   - Of a Zone from a local file, only the file's path is saved: copy the file yourself. The downloaded Zones are downloaded again if needed.
+>   - On another computer, check the programs' paths, e.g. the ones with the user's name.
+>   - The Proxies' passwords are saved as plain text: keep the folder private.
+> - **Import** *replaces* all of these with the backup. All the windows are closed, My Fort too, and restored by the backup's settings.
 > - **Import new programs** only adds programs whose path is not yet in the list, and leaves existing entries unchanged.
 >   - The added programs keep basic flags, such as the Allow/Block action, and are marked as alerts.
 >   - They lose their Groups, Zones, Rule, Speed Limits and custom icon. Review and reassign those.
@@ -1662,7 +1665,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | `conf get` | Prints the [options' keys](#keys) and values. |
 | `conf set <key>=<value>...` | Changes the options. |
 | `conf update-driver` | Resends the configuration to the driver. |
-| `backup export\|import <folder>` | Configuration, settings and statistics. |
+| `backup export\|import <folder>` | Saves the options, Programs, Rules, Zones and the rest to the folder, or *replaces* them with the backup, as My Fort's [**File ▸ Backup**](#main-window). |
 | `zone update` | Runs the Zones Downloader. |
 | `zone add <zone-name> <file> [<key>=<value>...]` | Adds a Zone with the file's text and prints its number. The file may be empty, e.g. for a downloaded list. |
 | `zone del <zone-id>` | Removes the Zone. |
