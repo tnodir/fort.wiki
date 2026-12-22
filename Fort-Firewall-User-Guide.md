@@ -1158,7 +1158,7 @@ The **Connections** window is the connection log. Hover the **Reason** icon to s
 **Search /** filters the connections:
 
 - Space-separated words must *all* be found, case-insensitively. A leading `/` searches by regular expression.
-- It searches the program's file name and name, the process ID, the protocol, the local and remote IP addresses and ports (also by service names, e.g. `https`), the remote host name resolved by the program (see **Remote Host Name** below), the country's code, the direction, the action and the reason with its rule or zone name.
+- It searches the program's file name, path and name, the process ID, the protocol, the local and remote IP addresses and ports (also by service names, e.g. `https`), the remote host name resolved by the program (see **Remote Host Name** below), the country's code, the direction, the action and the reason with its rule or zone name.
 - It does not search the local host names, the addresses' reverse (PTR) names and the time.
 
 The buttons next to it filter them too:
@@ -1173,7 +1173,8 @@ The buttons next to it filter them too:
 
 | Columns | Notes |
 |---|---|
-| **Program**, **Process ID**, **Protocol** | — |
+| **Program**, **File Name**, **File Path** | **File Name** and **File Path** are hidden by default: they tell apart the programs with the same name. |
+| **Process ID**, **Protocol** | — |
 | **Local Host Name**, **Local IP**, **Local Port** | **Local IP** is hidden by default. |
 | **Remote Host Name**, **Remote IP**, **Remote Port** | **Remote IP** is hidden by default. **Remote Host Name** is the name the program resolved: by the Windows DNS Client's answer to the process (not on Windows 7), else by the DNS Forwarder's answer; without them, the address's reverse (PTR) name. |
 | **Country** | The remote address's country: its flag, or its two-letter code when there is no flag (`ZZ`: unknown or private, see `country` in [Rule syntax](#rule-syntax)); the tool tip shows the code and the country's name. Instead of the flag, a loopback address shows the **Loopback** icon and a LAN one the **LAN** icon. Needs the **Countries Downloader** task (see [Schedule tab](#schedule-tab)). **Search** finds it by the code. |
