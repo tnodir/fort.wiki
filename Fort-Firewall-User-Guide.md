@@ -1675,7 +1675,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | Command | Description |
 |---|---|
 | `prog allow\|block\|kill\|ask\|add\|del\|report <path>` | A program. `add` opens Edit Program, without the Programs window. |
-| `prog get <path>` | Prints the program's fields and its `id`. |
+| `prog get <path>` | Prints the program's fields, its `id` and path. |
 | `prog set <path> <key>=<value>...` | Changes the program's fields. The program must be in the list: `prog allow`, `block` or `ask` adds it. |
 | `prog get-filters\|set-filters <path> <file>` | Saves the program's Network Filters to a file, or replaces them by the file's text. An empty file clears them. |
 | `prog get-rules\|set-rules <path> <file>` | Saves the names of the program's [Rules](#rules-tab) to a file, one per line, or replaces them by the file's ones: App or Preset Rules, without repeats, at most 32. An empty file clears them. |
