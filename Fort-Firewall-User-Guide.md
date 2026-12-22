@@ -1769,7 +1769,7 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 
 - `simulate`: `app` (the program's number, 0 if not in the list), `proxied` (it would go through the proxy), `proxy` (the number of the program's Proxy, 0 if none; also when the connection isn't proxied), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `subRules` (the numbers of the `rule`'s Preset Rules down to the one that decided, separated by commas; empty if the `rule` decided by itself), `terminated` (decided by a Terminating Rule), `hostDependent` (the result may depend on the host names, without `host`), `hostName` (`none`, `matched`, `blocked` by a Block Zone, or `noForwarder`).
 - `prog list`, `rule list`, `group list`, `proxy list` and `zone list`: the command's [keys](#keys) and `id`. An empty list prints nothing and succeeds. Also:
-  - `prog list`: `path`, in lower case except the drive's letter; the first line only of a program of several paths. The other `prog` commands accept it (without the quotes and escaping).
+  - `prog list`: `path`, in lower case except the drive's letter; the first line only of a program of several paths (all lines in the [JSON](#json-output)). The other `prog` commands accept it (without the quotes and escaping).
   - `proxy get`, `proxy list`: `name`, `host`, `port` and `default` (it is the Default Proxy); the `password` is never printed.
   - `zone get`, `zone list`: `name`.
 - `conn list` and `pending list`: `alerted`, `blocked`, `country` (the remote address's two-letter code, empty if unknown), `dir` (`out` or `in`), `dropped`, `host` (the remote host's name, empty if unknown), `id`, `inherited`, `injected` (the packets injected by another driver for the program), `local` and `remote` (`<ip>:<port>`), `localNet` (to or from the **Local Network Addresses**), `loopback`, `path`, `pid`, `proto` (the protocol's number), `proxied` (redirected to the proxy relay), `proxy` (the Proxy's number, 0 if none; also when the program's connection isn't proxied), `proxyRelay` (the relay's connection to the proxy), `reason`, `rule`, `terminated`, `time` (Unix time), `zone`.
@@ -1788,7 +1788,7 @@ With `--json` these commands print JSON instead of the text: `prog get`, `prog l
 
 Some fields are only in the JSON:
 
-- `prog get`, `prog list`: `filters` (the text of the Network Filters) and `rules` (the numbers of the program's Rules, in their order).
+- `prog get`, `prog list`: `filters` (the text of the Network Filters), `rules` (the numbers of the program's Rules, in their order) and, in `path`, all lines of a program of several paths, separated by `\n`. The other `prog` commands accept them all or the first one, which identifies the program.
 - `rule get`, `rule list`: `text`.
 - `zone get`, `zone list`: `addressCount`, `lastRun` and `lastSuccess` (the last download and the last successful one, Unix time, 0 if none), and `text`, the inline text, only of a Zone without a URL or a file.
 
