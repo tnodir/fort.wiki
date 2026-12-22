@@ -1213,7 +1213,8 @@ The **Filter Simulator** shows what Fort would decide on a connection, without m
 
 | **Connection** | Description |
 |---|---|
-| **Program Path:** | The program's executable. The button next to it selects a file. |
+| **Program Path:** | The executable of the connection's process. The button next to it selects a file. |
+| **Inherited From:** | The path of the program whose settings the process inherits (see [Rules inheritance](#rules-inheritance)), optional: that program's settings decide, while the `path` filters check the **Program Path:**. From **Connections**, it is filled in for an inherited connection. |
 | **Direction:** | **Inbound** or **Outbound**. |
 | **Protocol:** | A number, or a named one from the list: `TCP`, `UDP`, `ICMP`, `ICMPv6`, `IGMP`, `GRE`, `ESP`, `AH`, `SCTP`. |
 | **Remote IP:**, **Port:** | The remote address and port. An IPv6 address may be written in `[ ]`. |
@@ -1227,15 +1228,15 @@ Click **Simulate** to see the **Result**:
 
 | **Result** | Description |
 |---|---|
-| **Action:** | **Allowed**, **Blocked**, **Ask to Connect**, or **Ignored: other firewalls decide** (the Ignore mode). |
+| **Action:** | **Allowed**, **Blocked**, **Ask to Connect**, or **Ignored: other firewalls decide** (the Ignore mode). With a [Proxy](#proxies) of the program, also **Proxy: <name>**, or **Direct**, when the proxy's networks or Zones skip the address. |
 | **Reason:** | The step of [How Fort decides](#how-fort-decides), as in **Connections**. |
 | **Rule:**, **Zone:** | The deciding Rule or Zone, if any. A Rule decided by its Preset Rules shows the chain down to the one that decided, e.g. `Browser → Web → HTTPS`. |
-| **Program:** | The program entry found for the path, or **Not found**: then the Filter Mode decides. |
+| **Program:** | The program entry found for the **Inherited From:** path, or without it for the **Program Path:**, or **Not found**: then the Filter Mode decides. |
 
 The simulation uses the current options, programs, Rules, active Groups and the last downloaded Zones.
 
 > [!NOTE]
-> - *The program is checked by its path only:* the settings propagated from a parent process (see [Rules inheritance](#rules-inheritance)) aren't taken into account.
+> - *The program is checked by its path only:* the settings propagated from a parent process (see [Rules inheritance](#rules-inheritance)) aren't found by themselves, enter the parent program in **Inherited From:**.
 > - *The addresses of the host names aren't known:* the driver gets them from the DNS Forwarder's answers. When the result depends on them, a note under it says so: enter the **Host Name** to simulate them. With a name, its answer's canonical names and HTTPS records' targets aren't taken into account, and without the DNS Forwarder receiving the system's queries the names have no addresses.
 > - Nothing is logged, and no program is added to the list.
 
