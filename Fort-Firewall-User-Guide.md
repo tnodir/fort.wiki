@@ -1748,7 +1748,7 @@ A relative `<file>` is resolved against the command's current folder. Give `back
 | `group` | `name`, `notes`, `enabled`, `exclusive`, `period=<id>`, `periodEnabled`, `rule=<rule-name>` (empty removes it) |
 | `proxy` | `type=socks5\|http` (socks5), `userName`, `password`, `proxyLocals` (0; proxy the local addresses too), `filterLocalhost` (0), `proxyIPv6` (1), `proxyUdp` (1; SOCKS5 only), `proxyDns` (0), `acceptZones`, `rejectZones`, `notes`; see the [Edit Proxy dialog](#edit-proxy-dialog) |
 | `zone` | `source=text\|file\|json_file\|host_text\|host_file\|domain_file\|domain_hosts_file\|winspyblock\|firehol_level1\|tasix\|netapi_attackers\|github_meta\|aws_ip_ranges\|oisd_big\|stevenblack_hosts` (text), `enabled` (1), `customUrl` (0), `url`, `formData`, `jsonFilter` |
-| `simulate` | `port` (443), `host` (the Host Name), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `service` (0), `profile=public\|private\|domain` (public) |
+| `simulate` | `port` (443), `host` (the Host Name), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `dnsForwarder` (0), `inherit=<path>` (the program whose settings are inherited), `profile=public\|private\|domain` (public) |
 
 ### Output
 
