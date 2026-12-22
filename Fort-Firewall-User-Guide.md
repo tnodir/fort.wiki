@@ -1744,7 +1744,7 @@ For UI tests and scripts: the commands inspect and use the controls of the open 
 
 `click`, `hover`, `drag`, `type`, `key` and `select` succeed once the input is accepted: it is processed after the command, so check its effect by `ui wait`. They fail on a hidden or disabled control and on a window blocked by a dialog: *"Blocked by the modal window: <path>"* names the dialog. A too large output (over 1 MB compressed, e.g. a big table or window) fails with *"Too large result"*, as of any command: limit `cells` by `rows`, grab a smaller control.
 
-A relative `<file>` is resolved against the command's current folder. Give `backup` a full `<folder>` path.
+A relative `<file>` or `<folder>` is resolved against the command's current folder.
 
 ### Keys
 
