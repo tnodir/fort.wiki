@@ -1665,6 +1665,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | `zone update` | Runs the Zones Downloader. |
 | `zone add <zone-name> <file> [<key>=<value>...]` | Adds a Zone with the file's text and prints its number. The file may be empty, e.g. for a downloaded list. |
 | `zone del <zone-id>` | Removes the Zone. |
+| `zone list` | Prints the Zones' fields, without their texts, and `id`s. |
 | `dns test` | Tests the saved **Upstream DNS servers** of the [DNS tab](#dns-tab): asks each server for `example.com`, in parallel, and prints a line per server. Works only with the Service. |
 | `dns report` | Prints the DNS Forwarder's state: `off`, `started` or why it doesn't work. Works only with the Service. |
 | `report <file.zip>` | Creates the [report archive](#collecting-data-for-a-bug-report) and saves it to the file: the logs, the driver's events, the Windows Filtering Platform's state and the system's info. With the Service it is made by the Service, and the UI's logs are added to the file by the command itself. Without a running Service the command creates the whole report itself and doesn't use a running instance: so it ignores the password and **Disable command line management**; run it as Administrator to include the driver's and the filters' state. Takes up to a few minutes. |
@@ -1678,22 +1679,26 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | `prog set <path> <key>=<value>...` | Changes the program's fields. The program must be in the list: `prog allow`, `block` or `ask` adds it. |
 | `prog get-filters\|set-filters <path> <file>` | Saves the program's Network Filters to a file, or replaces them by the file's text. An empty file clears them. |
 | `prog get-rules\|set-rules <path> <file>` | Saves the names of the program's [Rules](#rules-tab) to a file, one per line, or replaces them by the file's ones: App or Preset Rules, without repeats, at most 32. An empty file clears them. |
+| `prog list` | Prints the fields of all programs of the list, their `id`s and paths. |
 | `rule on\|off\|report <rule-name>` | Enables or disables a Rule, by its exact name (case-sensitive). |
 | `rule get <rule-name>` | Prints the Rule's fields, without its text, and its `id`. |
 | `rule add <rule-name> <file> [<key>=<value>...]` | Adds a Rule with the file's text. The file may be empty. |
 | `rule set <rule-name> <key>=<value>...` | Changes the Rule's fields. |
 | `rule del <rule-name>` | Removes the Rule. |
 | `rule get-text\|set-text <rule-name> <file>` | Saves the Rule's text to a file, or replaces it by the file's text. The text is checked first. |
+| `rule list` | Prints the fields of all Rules, without their texts, and their `id`s. |
 | `group on\|off\|report <group-id>` | A Group, by the number shown in the Groups window. |
 | `group add <group-name> [<key>=<value>...]` | Adds a Group and prints its number. |
 | `group set <group-id> <key>=<value>...` | Changes the Group's fields. |
 | `group del <group-id>` | Removes the Group. |
+| `group list` | Prints the Groups' fields and `id`s. |
 | `period add <period-name> <intervals> [enabled=0\|1] [notes=<text>]` | Adds a Time Period and prints its number. |
 | `period del <period-id>` | Removes the Time Period. |
 | `proxy add <proxy-name> <host> <port> [<key>=<value>...]` | Adds a Proxy and prints its number. |
 | `proxy del <proxy-id>` | Removes the Proxy, also from the programs using it. |
 | `proxy default <proxy-id>\|off` | Sets the Default Proxy, used by the programs set to it, as the tray menu's **Default Proxy** and the **Proxies** window's **Set as Default Proxy** do; `off` turns it off. |
 | `proxy report` | Prints the proxy relay's state: `stopped`, `running`, `running-with-errors` or `error`, then its details. Not on Windows 7. |
+| `proxy list` | Prints the Proxies' fields, without the passwords, and `id`s. |
 | `addr get-text\|set-text <list> <file>` | Saves a list of **Options ▸ IP Addresses** to a file, or replaces it by the file's text. `<list>`: `local-net` (**Local Network Addresses**), `allow-inet` (**Allow Addresses**) or `block-inet` (**Block Addresses**). An empty file clears the list. |
 | `addr get-zones <list>` | Prints the numbers of the list's Zones, e.g. `1,3`. |
 | `addr set-zones <list> [<zone-id>,...]` | Sets the list's Zones; without the numbers, clears them. |
@@ -1733,7 +1738,7 @@ For UI tests and scripts: the commands inspect and use the controls of the open 
 
 `tree`, `get` and `cells` print a text's backslashes, line breaks and tabs as `\\`, `\r`, `\n` and `\t`, also without spaces, e.g. `plainText=C:\\Windows`; `wait` compares its value with the text so escaped. `tree` and `get` quote a text with spaces or quotes, as the other commands' [output](#output).
 
-`click`, `hover`, `drag`, `type`, `key` and `select` succeed once the input is accepted: it is processed after the command, so check its effect by `ui wait`. They fail on a hidden or disabled control and on a window blocked by a dialog: *"Blocked by the modal window: <path>"* names the dialog. A too large output (over 1 MB compressed, e.g. a big table or window) fails with *"No result from the running instance"*: limit `cells` by `rows`, grab a smaller control.
+`click`, `hover`, `drag`, `type`, `key` and `select` succeed once the input is accepted: it is processed after the command, so check its effect by `ui wait`. They fail on a hidden or disabled control and on a window blocked by a dialog: *"Blocked by the modal window: <path>"* names the dialog. A too large output (over 1 MB compressed, e.g. a big table or window) fails with *"Too large result"*, as of any command: limit `cells` by `rows`, grab a smaller control.
 
 A relative `<file>` is resolved against the command's current folder. Give `backup` a full `<folder>` path.
 
@@ -1756,6 +1761,10 @@ A relative `<file>` is resolved against the command's current folder. Give `back
 The `get` and `list` commands print an object per line, as `<key>=<value>` pairs separated by spaces, in alphabetical order. A Boolean is `0` or `1`; a text with spaces or quotes is quoted, its quotes doubled and its backslashes, line breaks and tabs escaped as `\\`, `\r`, `\n` and `\t`.
 
 - `simulate`: `app` (the program's number, 0 if not in the list), `proxied` (it would go through the proxy), `proxy` (the number of the program's Proxy, 0 if none; also when the connection isn't proxied), `reason`, `result` (`allowed`, `blocked`, `ask` or `ignored`), `rule` and `zone` (their numbers, 0 if none), `subRules` (the numbers of the `rule`'s Preset Rules down to the one that decided, separated by commas; empty if the `rule` decided by itself), `terminated` (decided by a Terminating Rule), `hostDependent` (the result may depend on the host names, without `host`), `hostName` (`none`, `matched`, `blocked` by a Block Zone, or `noForwarder`).
+- `prog list`, `rule list`, `group list`, `proxy list` and `zone list`: the command's [keys](#keys) and `id`. An empty list prints nothing and succeeds. Also:
+  - `prog list`: `path`, in lower case except the drive's letter; the first line only of a program of several paths. The other `prog` commands accept it (without the quotes and escaping).
+  - `proxy list`: `name`, `host`, `port` and `default` (it is the Default Proxy); the `password` is never printed.
+  - `zone list`: `name`.
 - `conn list` and `pending list`: `alerted`, `blocked`, `country` (the remote address's two-letter code, empty if unknown), `dir` (`out` or `in`), `dropped`, `host` (the remote host's name, empty if unknown), `id`, `inherited`, `injected` (the packets injected by another driver for the program), `local` and `remote` (`<ip>:<port>`), `localNet` (to or from the **Local Network Addresses**), `loopback`, `path`, `pid`, `proto` (the protocol's number), `proxied` (redirected to the proxy relay), `proxy` (the Proxy's number, 0 if none; also when the program's connection isn't proxied), `proxyRelay` (the relay's connection to the proxy), `reason`, `rule`, `terminated`, `time` (Unix time), `zone`.
 - `dns test`: `<server>: <result>`, e.g. `1.1.1.1: NOERROR 23 ms`. `<server>` is `adapters` when the list is empty: the network adapters' DNS servers are tested together. `<result>`: the answer's code (`NOERROR`, `SERVFAIL`, `REFUSED`…) and time, `error: <text>`, `timeout` (no answer in 5 seconds), `loop` (the server is the DNS Forwarder itself, e.g. a listed `127.0.0.1`), `invalid server`, `mixed protocols` (the servers of different protocols are mixed) or `unsupported protocol` (this Windows version doesn't support DNS over HTTP/3). With an invalid server no server is asked, and only the invalid ones are printed; with mixed or unsupported protocols no server is asked either.
 - `dns report`: `off` (**Filter DNS** is off), `started`, `checking` (started, the system's queries aren't known to reach it yet), `nrpt-error` (started, but the rule of the Name Resolution Policy Table can't be added: the system's queries don't reach it), `queries-not-received` (started, but the system's queries don't reach it: the rule is overridden, e.g. by the Group Policy's rules, or, without the rule, the adapters' DNS servers aren't set to `127.0.0.1` and `::1`, or the connections to port 53 of the loopback are blocked, e.g. by a VPN), `mixed-servers` (not started: the servers of different protocols are mixed), `invalid-servers` (not started: the servers are invalid), `listen-error: <text>` (not started: port 53 of `127.0.0.1` can't be listened, e.g. another DNS server uses it; `<text>` is the system's error), `zones-error: <text>` (started, but the Hosts Zones' names database can't be opened or written), `block-zones-error` (started, but no name is resolved: the names of an enabled Block Zone aren't loaded; `: <text>` may follow), `block-zones-not-updated` (started, but an enabled Block Zone isn't updated yet: its names are resolved), `unsupported-servers` (not started: this Windows version doesn't support DNS over HTTP/3 of the servers) `no-adapters-servers` (started, but no name is resolved: the **Upstream DNS servers** list is empty and the adapters have only loopback DNS servers, which are dropped), `proxy-dns-no-servers` (started, but the programs' DNS queries go directly, not through their proxies with **Proxy DNS**: the **Upstream DNS servers** aren't plain DNS addresses) or `proxy-dns-no-events` (the same: the DNS Client's query events aren't received).
