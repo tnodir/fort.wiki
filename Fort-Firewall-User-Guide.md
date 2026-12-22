@@ -155,7 +155,7 @@ You can change the service, Explorer integration and auto-run later in the [Inst
 
 ### Setup Wizard
 
-The **Setup Wizard** helps to make the main choices. It opens at the first start with a new configuration, and can be opened again by the tray menu's **Options ▸ Setup Wizard**. An update from an older version doesn't open it.
+The **Setup Wizard** helps to make the main choices. It opens at the first start with a new configuration, and can be opened again from the main window's **Window ▸ Setup Wizard** menu. An update from an older version doesn't open it.
 
 | Page | What you choose |
 |---|---|
@@ -265,7 +265,7 @@ Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 | Item | Description |
 |---|---|
 | **My Fort**, **Programs** | Open these windows. |
-| **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Proxies** and **Services** windows, and the [Setup Wizard](#setup-wizard). |
+| **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Proxies** and **Services** windows. |
 | **Statistics** ▸ | The **Traffic**, **Activity**, **Connections** and **Filter Simulator** windows. |
 | **Graphs** ▸ | **Traffic Graph** and the other graphs: each item shows or hides its graph. **Graphs** opens the [Graphs](#traffic-graphs) window. |
 | **Filter Enabled** | The master switch for *network* filtering. |
@@ -297,7 +297,7 @@ The menu bar:
 |---|---|
 | **File** | **Lock**, **Unlock** (see [Password](#password)), **Backup** ▸ (see below), **Quit**. |
 | **Tools** | **Review Alerts**: opens the alert window. See [Alerts](#alerts). |
-| **Window** | **Installation** (see [below](#installation-window)), **Reset Layout** (see [Docking](#docking)). |
+| **Window** | [**Setup Wizard**](#setup-wizard), **Installation** (see [below](#installation-window)), **Reset Layout** (see [Docking](#docking)). |
 | **Help** | **Help** (F1); the links **Profile**, **Logs**, **Service Logs** (with the service) and **Releases**, which open these folders and the releases' page; **Check for Updates** (see [below](#updates-window)); **About**. |
 
 The tool bar has, from the left:
