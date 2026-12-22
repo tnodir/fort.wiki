@@ -145,13 +145,28 @@ You can change the service, Explorer integration and auto-run later in the [Inst
 ### Quick start
 
 1. Turn off Memory integrity (Windows 10+). Install with **Windows Service** on.
-2. Fort starts in **Auto-Learn** mode: every new program is allowed and added to the list.
+2. The [Setup Wizard](#setup-wizard) opens. Fort starts in **Auto-Learn** mode: every new program is allowed and added to the list.
    - Auto-Learn lasts for **Auto-learn duration:** (1 minute by default) after the service starts.
    - Start your usual Internet programs now.
 3. Then Fort switches to **Ask to Connect**. The connections of the programs not in the list, or marked with an alert, are paused till you allow or block them. See [Ask to Connect](#ask-to-connect).
 4. Open **Programs**. Allow the programs you trust and block the rest.
 5. If something doesn't work, check **Connections**. See [Troubleshooting](#troubleshooting).
 6. Optional: enable update checks. See [Updating](#updating).
+
+### Setup Wizard
+
+The **Setup Wizard** helps to make the main choices. It opens at the first start with a new configuration, and can be opened again by the tray menu's **Options ▸ Setup Wizard**. An update from an older version doesn't open it.
+
+| Page | What you choose |
+|---|---|
+| **Filter Mode** | The [Filter Mode](#filter-modes) and **Auto-learn duration:**. |
+| **Basic Services** | The Windows services to add to the Programs list as allowed: DNS Client (`Dnscache`), Windows Time (`W32Time`) and Cryptographic Services (`CryptSvc`). |
+| **Schedule** | Which of the tasks run on a schedule: **Fort Firewall Update Checker**, **Countries Downloader** and **Zones Downloader**. See [Schedule tab](#schedule-tab). |
+| **DNS** | **Filter DNS** and the **DNS provider:**. See [DNS tab](#dns-tab). Needs the Windows Service. |
+
+- Use **Back**, **Next** or the buttons on the left to move between the pages.
+- Nothing is applied until **Finish**, which is enabled on the last page. **Cancel** or closing the window leaves the settings as they are, and the wizard doesn't open by itself again. Auto-Learn goes on while the wizard is open, so it may end before you finish.
+- **Basic Services:** a service you have blocked in the Programs list is unchecked; an already allowed one can't be unchecked here. Some of these services may share a process with other ones: the checked ones get their own processes after a restart of the computer. That needs administrator rights or the Windows Service.
 
 ### Portable mode
 
@@ -250,7 +265,7 @@ Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 | Item | Description |
 |---|---|
 | **My Fort**, **Programs** | Open these windows. |
-| **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Proxies** and **Services** windows. |
+| **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Proxies** and **Services** windows, and the [Setup Wizard](#setup-wizard). |
 | **Statistics** ▸ | The **Traffic**, **Activity**, **Connections** and **Filter Simulator** windows. |
 | **Graphs** ▸ | **Traffic Graph** and the other graphs: each item shows or hides its graph. **Graphs** opens the [Graphs](#traffic-graphs) window. |
 | **Filter Enabled** | The master switch for *network* filtering. |
