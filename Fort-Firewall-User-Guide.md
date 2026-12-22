@@ -148,7 +148,7 @@ You can change the service, Explorer integration and auto-run later in the [Inst
 2. Fort starts in **Auto-Learn** mode: every new program is allowed and added to the list.
    - Auto-Learn lasts for **Auto-learn duration:** (1 minute by default) after the service starts.
    - Start your usual Internet programs now.
-3. Then Fort switches to **Block, if not allowed**. Programs not in the list are blocked and marked as alerts.
+3. Then Fort switches to **Ask to Connect**. The connections of the programs not in the list, or marked with an alert, are paused till you allow or block them. See [Ask to Connect](#ask-to-connect).
 4. Open **Programs**. Allow the programs you trust and block the rest.
 5. If something doesn't work, check **Connections**. See [Troubleshooting](#troubleshooting).
 6. Optional: enable update checks. See [Updating](#updating).
@@ -439,7 +439,7 @@ You can set the mode in the tray **Filter Mode** menu, in **Options ▸ Options*
 How the mode behaves:
 
 - *Auto-Learn timer:*
-  - **Auto-Learn** ends after **Auto-learn duration:** and switches to **Block, if not allowed**.
+  - **Auto-Learn** ends after **Auto-learn duration:** and switches to **Ask to Connect**.
   - The timer starts when Auto-Learn is turned on, and again at every service start while Auto-Learn is still active.
   - **Disabled** keeps Auto-Learn on indefinitely.
 - *Adding programs:*
