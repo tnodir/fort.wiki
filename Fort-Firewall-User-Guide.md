@@ -1634,7 +1634,7 @@ To force a new password prompt, close the protected windows and click **Lock** i
 
 ## Command line
 
-`FortFirewall.exe -c <command> [<arguments>]` controls the running Fort instance. `-o <file>` writes the command's output to a file instead of the console.
+`FortFirewall.exe -c <command> [<arguments>]` controls the running Fort instance. `-o <file>` writes the command's output to a file instead of the console. `--json` prints the output of the `get` and `list` commands as [JSON](#json-output).
 
 `FortFirewall.exe` is a windowed program: the Command Prompt doesn't wait for it, so its output comes after the next prompt, and `%ERRORLEVEL%` isn't its [exit code](#exit-codes). Wait for it by `start`, pipe its output, or write it to a file:
 
@@ -1642,6 +1642,7 @@ To force a new password prompt, close the protected windows and click **Lock** i
 start /wait "" FortFirewall.exe -c dns report
 FortFirewall.exe -c conf get | more
 FortFirewall.exe -o C:\Temp\conf.txt -c conf get
+FortFirewall.exe --json -o C:\Temp\programs.json -c prog list
 ```
 
 When a password is set, the commands except `home show`, `graph` and `conf update-driver` ask for it. Only Fort's tray process can show the password prompt: with the service alone, they fail with *"Password required"*.
@@ -1773,6 +1774,28 @@ The `get` and `list` commands print an object per line, as `<key>=<value>` pairs
 - `dns report`: `off` (**Filter DNS** is off), `started`, `checking` (started, the system's queries aren't known to reach it yet), `nrpt-error` (started, but the rule of the Name Resolution Policy Table can't be added: the system's queries don't reach it), `queries-not-received` (started, but the system's queries don't reach it: the rule is overridden, e.g. by the Group Policy's rules, or, without the rule, the adapters' DNS servers aren't set to `127.0.0.1` and `::1`, or the connections to port 53 of the loopback are blocked, e.g. by a VPN), `mixed-servers` (not started: the servers of different protocols are mixed), `invalid-servers` (not started: the servers are invalid), `listen-error: <text>` (not started: port 53 of `127.0.0.1` can't be listened, e.g. another DNS server uses it; `<text>` is the system's error), `zones-error: <text>` (started, but the Hosts Zones' names database can't be opened or written), `block-zones-error` (started, but no name is resolved: the names of an enabled Block Zone aren't loaded; `: <text>` may follow), `block-zones-not-updated` (started, but an enabled Block Zone isn't updated yet: its names are resolved), `unsupported-servers` (not started: this Windows version doesn't support DNS over HTTP/3 of the servers) `no-adapters-servers` (started, but no name is resolved: the **Upstream DNS servers** list is empty and the adapters have only loopback DNS servers, which are dropped), `proxy-dns-no-servers` (started, but the programs' DNS queries go directly, not through their proxies with **Proxy DNS**: the **Upstream DNS servers** aren't plain DNS addresses) or `proxy-dns-no-events` (the same: the DNS Client's query events aren't received).
 - `proxy report`: the relay's state on the first line: `stopped`, `running`, `running-with-errors` (some of its listeners aren't listening) or `error` (none is listening). The next lines, each only when it applies: `not listening: <listeners>`, e.g. `not listening: UDP IPv6`, with `running-with-errors`; `unresolved proxies: <proxy-id>, ...`, the proxies whose host isn't resolved; the relay's error message.
 
+### JSON output
+
+With `--json` these commands print JSON instead of the text: `prog get`, `prog list`, `rule get`, `rule list`, `proxy get`, `proxy list`, `zone get`, `zone list`, `group list`, `conf get`, `conn list`, `pending list`, `simulate` and `traffic get`. Any other command fails with *"The command has no JSON output"* and does nothing.
+
+- A `list` command prints an array of objects, `[]` for an empty list; the others print an object. It is one line, without spaces between the values.
+- The fields are the ones of the text [output](#output). A Boolean is `true` or `false`, a number is a number, a list (e.g. `groups`, `acceptZones` or `subRules`) is an array of numbers.
+- The non-ASCII characters are written as `\uXXXX`, so the output doesn't depend on the console's code page.
+- An error's message is still a plain text, and the [exit codes](#exit-codes) are the same: check the code before parsing the output.
+
+Some fields are only in the JSON:
+
+- `prog get`, `prog list`: `filters` (the text of the Network Filters) and `rules` (the numbers of the program's Rules, in their order).
+- `rule get`, `rule list`: `text`.
+- `zone get`, `zone list`: `addressCount`, `lastRun` and `lastSuccess` (the last download and the last successful one, Unix time, 0 if none), and `text`, the inline text, only of a Zone without a URL or a file.
+
+For example, the paths of the blocked programs by PowerShell:
+
+```powershell
+$programs = (.\FortFirewall.exe --json -c prog list | Out-String | ConvertFrom-Json)
+$programs | Where-Object action -eq 'block' | ForEach-Object path
+```
+
 ### Exit codes
 
 | Code | Meaning |
@@ -1792,6 +1815,7 @@ A folder may contain environment variables, e.g. `%ProgramData%\Fort`.
 | `-v`, `--version` | Shows the version. |
 | `-c`, `--control <command>` | Runs a command in the running instance, see above. |
 | `-o <file>` | Writes a command's output to the file. |
+| `--json` | Prints a command's output as [JSON](#json-output). |
 | `--lang <code>` | The default language, used at first start. |
 | `-p`, `--profile <folder>` | The main profile folder. See [Where Fort stores its data](#where-fort-stores-its-data). |
 | `--stat <folder>` | The statistics' folder; the profile folder by default. |
