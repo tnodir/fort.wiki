@@ -762,7 +762,7 @@ Right-click an `.exe` and choose **Fort Firewall ...** to open **Edit Program** 
 
 - On Windows 11 it is under Show more options.
 - The integration is per user.
-- It does not work when **Disable command line management** is on.
+- It works only when **Command Line:** of the [Options tab](#options-tab) is **Full**.
 
 <img width="1217" alt="2026-10-05_153700" src="https://github.com/user-attachments/assets/850cc438-1fd2-480e-9ca8-30b93deaca3d" />
 
@@ -1365,7 +1365,7 @@ The backup is in My Fort's **File ▸ Backup** menu: see [Main window](#main-win
 | **Block traffic when Fort Firewall is not running** | Off | See [Security](#security). |
 | **Stealth mode (Prevent port scanning)** | Off | See [Security](#security). |
 | **Disable Service controls** | Off | See [Security](#security). |
-| **Disable command line management** | Off | See [Security](#security). |
+| **Command Line:** | **Full** | See [Security](#security). |
 | **Check password on Uninstall** | Off | See [Security](#security). |
 | **Password:** | none | See [Security](#security). |
 | **Collect New Programs** | On | Adds unknown programs in Ask to Connect, Block and Allow modes. |
@@ -1614,7 +1614,7 @@ It protects:
 
 - the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Services**, **Traffic**, **Activity**, **Connections**, **Filter Simulator**, **Installation** and **Updates** windows, also docked into My Fort, and its **File ▸ Backup**;
 - the alert window;
-- command-line commands, except `home show`, `graph` and `conf update-driver`.
+- command-line commands, except `home show`, `window show main` and `graph`. With **Command Line:** set to **Read-only**, the [reading commands](#read-only-mode) don't need the password either.
 
 **Unlock till:** has these choices:
 
@@ -1636,11 +1636,14 @@ To force a new password prompt, close the protected windows and click **Lock** i
 | **Block traffic when Fort Firewall is not running** | Adds boot-time and persistent block filters. |
 | **Stealth mode (Prevent port scanning)** | Silently drops inbound packets that Windows would reject. |
 | **Disable Service controls** | The service refuses Stop and Pause. |
-| **Disable command line management** | `-c` commands fail with *"Command line disabled"*, except `home show`, `graph` and `conf update-driver`. This also disables Explorer integration. |
+| **Command Line:** | What the `-c` [commands](#command-line) may do. **Full**: everything, with the password if it is set. **Read-only**: only the [reading commands](#read-only-mode), without the password; the others fail with *"Command line is read-only"*, even with the right password. **Disabled**: the commands fail with *"Command line disabled"*. In any mode `home show`, `window show main` and `graph` work. Explorer integration needs **Full**. |
 | **Check password on Uninstall** | The installer and uninstaller ask for the password. Silent auto-updates skip this. |
 
 > [!WARNING]
 > When **Block traffic when Fort Firewall is not running** is off (the default), Fort filters *nothing* while it is stopped.
+
+> [!IMPORTANT]
+> **Command Line:** limits the `-c` commands only. Without a password another program can still ask the Service to change the settings, not by the command line. For a real protection set the **Password:** too.
 
 ### Good practice
 
@@ -1664,9 +1667,28 @@ FortFirewall.exe -o C:\Temp\conf.txt -c conf get
 FortFirewall.exe --json -o C:\Temp\programs.json -c prog list
 ```
 
-When a password is set, the commands except `home show`, `graph` and `conf update-driver` ask for it. Only Fort's tray process can show the password prompt: with the service alone, they fail with *"Password required"*.
+When a password is set, the commands except `home show`, `window show main` and `graph` ask for it. Only Fort's tray process can show the password prompt: with the service alone, they fail with *"Password required"*.
 
 The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process too: the service alone fails them with *"The service has no windows: run the tray process"*.
+
+### Read-only mode
+
+**Options ▸ Options ▸ Command Line:** limits the commands: **Full** (the default), **Read-only** or **Disabled**, see [Self-protection options](#self-protection-options).
+
+In the **Read-only** mode these commands work, without the password even if it is set:
+
+- `filter report`, `filter-mode report`, `block report`, `conf get`;
+- `prog get`, `get-filters`, `get-rules`, `list`, `report`;
+- `rule get`, `get-text`, `list`, `report`;
+- `group list`, `report`;
+- `zone get`, `get-text`, `list`;
+- `addr get-text`, `get-zones`;
+- `proxy get`, `list`, `report`;
+- `conn list`, `pending list`, `traffic get`, `dns report`, `simulate`.
+
+So any program of the computer's users can read the settings, the connections and the statistics by them. The proxies' passwords are never printed.
+
+The other commands fail with *"Command line is read-only"*, also the ones changing no settings: `window`, `ui`, `conf update-driver`, `dns test`, `backup export` (the backup contains the proxies' passwords) and, with the running Service, `report <file.zip>`. `home show`, `window show main` and `graph` work in any mode.
 
 ### General
 
@@ -1690,7 +1712,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 | `zone list` | Prints the Zones' fields, without their texts, and `id`s. |
 | `dns test` | Tests the saved **Upstream DNS servers** of the [DNS tab](#dns-tab): asks each server for `example.com`, in parallel, and prints a line per server. Works only with the Service. |
 | `dns report` | Prints the DNS Forwarder's state: `off`, `started` or why it doesn't work. Works only with the Service. |
-| `report <file.zip>` | Creates the [report archive](#collecting-data-for-a-bug-report) and saves it to the file: the logs, the driver's events, the Windows Filtering Platform's state and the system's info. With the Service it is made by the Service, and the UI's logs are added to the file by the command itself. Without a running Service the command creates the whole report itself and doesn't use a running instance: so it ignores the password and **Disable command line management**; run it as Administrator to include the driver's and the filters' state. Takes up to a few minutes. |
+| `report <file.zip>` | Creates the [report archive](#collecting-data-for-a-bug-report) and saves it to the file: the logs, the driver's events, the Windows Filtering Platform's state and the system's info. With the Service it is made by the Service, and the UI's logs are added to the file by the command itself. Without a running Service the command creates the whole report itself and doesn't use a running instance: so it ignores the password and the **Command Line:** option; run it as Administrator to include the driver's and the filters' state. Takes up to a few minutes. |
 
 ### Programs, Rules, Groups and addresses
 
