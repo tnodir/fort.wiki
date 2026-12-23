@@ -1902,7 +1902,7 @@ A folder may contain environment variables, e.g. `%ProgramData%\Fort`.
 | `--service` | Runs as the Windows Service: set by the service's command line, not for a manual start. |
 | `--launch` | Started by the installer: when Fort is already running, exits without showing its window. |
 | `-s` | Stops the Windows Service, for the installer. Must be the first argument. |
-| `-i service\|auto-run\|explorer\|portable\|boot-filter` | Install a component. Must be the first argument. In portable mode, `-i service` also installs the driver. |
+| `-i service\|auto-run\|explorer\|portable\|boot-filter` | Install a component. Must be the first argument. In portable mode, `-i service` also installs the driver. If the service can't be created, the exit code of `-i service` is the Windows error code, e.g. 5 (access denied). |
 | `-u` | Remove the service, Explorer integration, auto-run and boot filter, but not the driver. Must be the first argument. |
 | `-u service` | Remove only the service (in portable mode, also the driver). |
 | `-u explorer` | Remove only the Explorer integration. |
