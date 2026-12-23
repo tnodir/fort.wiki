@@ -573,7 +573,7 @@ Editing rules for the path fields:
 
 The quick buttons save at once:
 
-- **Allow and Save** and **Block and Save** switch the action now; each is hidden while its action is chosen.
+- **Allow** and **Block** (the tool tips **Allow and Save** and **Block and Save**) switch the action now; each is hidden while its action is chosen.
 - **Allow Temporarily** or **Block Temporarily** switches the action for N minutes.
 - **Remove Later** removes the entry after N minutes.
 
