@@ -337,6 +337,7 @@ These windows can be docked into My Fort as panels: **Programs**, **Services**, 
 - **Window ▸ Reset Layout** gathers the open panels into one group of tabs.
 - A window opens where it was last: docked or separate. My Fort reopens its panels as they were.
 - A panel's title bar shows the window's own controls, e.g. the search field, and its window menu: **Undock from My Fort**, **Help**, **Close**. A panel hides its Options, Statistics and menu buttons: the tool bar has them.
+- **Ctrl+Tab** and **Ctrl+Shift+Tab** switch to the next and the previous tab of the current panel's group. The same hot key set in **Options ▸ Interface** takes precedence.
 - A panel's shortcuts work while the focus is in it. **Esc** closes only a separate window.
 
 ### Installation window
