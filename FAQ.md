@@ -37,6 +37,15 @@ Or use [System Informer](https://systeminformer.io) program's "Firewall" tab to 
 
 ***
 
+### Why does a blocked browser still have Internet access with a VPN/proxy client (Throne, v2rayN, Clash, etc.)?
+
+In the "System Proxy" mode such a client runs a local proxy (e.g. on `127.0.0.1:2080`) and sets it as the Windows system proxy. The browser and other programs using the system proxy connect only to the LocalHost, and the client connects to the Internet instead of them. The LocalHost connections are allowed and not logged by default, so Fort neither shows nor blocks these programs.
+
+- Turn off the client's "System Proxy" mode and use only its "TUN" mode: the programs connect to the real addresses, so Fort filters them as usual. With both modes on, the browser still uses the local proxy.
+- Or turn on both the Options: IP Addresses: Local Area Network: "Filter Local Addresses" & "Filter Local Network" flags: the blocked programs can't connect to the local proxy then. All the LocalHost and LAN connections are filtered too, so allow the client and the other programs which need them.
+
+***
+
 ### Why is the Programs window empty after restarting the computer?
 
 Check your cleaner and antivirus software and exclude Fort's files from them.
