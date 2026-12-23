@@ -1112,6 +1112,8 @@ The **Traffic** window shows per-program **Download** and **Upload** in **Hourly
 - The **All** row is the sum of all programs.
 - **Search /** filters the programs. A leading `/` searches by regular expression.
 - **Units:** sets the units of the values: **Adaptive**, **Bytes**, KB … PB.
+- The **Graph** button next to it switches the table to a graph of the view's periods: a column per hour, day or month, the latest at the right. Hover a column to see its values; scroll to the older periods by the mouse wheel or the scroll bar. With the graph, the list of the programs is always of the latest period.
+- **Refresh** reloads the traffic: the open window doesn't update it by itself.
 - The **Edit** menu has **Add Program**, **Remove Program**, **Reset Total** and **Clear All**.
 - *Ctrl + double-click* a view's tab to make it the active one when the window opens.
 
