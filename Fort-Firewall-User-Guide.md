@@ -763,7 +763,7 @@ Right-click an `.exe` and choose **Fort Firewall ...** to open **Edit Program** 
 
 - On Windows 11 it is under Show more options.
 - The integration is per user.
-- It works only when **Command Line:** of the [Options tab](#options-tab) is **Full**.
+- It works only when **Command Line:** of the [Options tab](#options-tab) is **Full** or **Confirmed**. In the [Confirmed mode](#confirmed-mode) it asks to confirm the command by the password.
 
 <img width="1217" alt="2026-10-05_153700" src="https://github.com/user-attachments/assets/850cc438-1fd2-480e-9ca8-30b93deaca3d" />
 
@@ -1615,7 +1615,7 @@ It protects:
 
 - the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Services**, **Traffic**, **Activity**, **Connections**, **Filter Simulator**, **Installation** and **Updates** windows, also docked into My Fort, and its **File ▸ Backup**;
 - the alert window;
-- command-line commands, except `home show`, `window show main` and `graph`. With **Command Line:** set to **Read-only**, the [reading commands](#read-only-mode) don't need the password either.
+- command-line commands, except `home show`, `window show main` and `graph`. With **Command Line:** set to **Confirmed** or **Read-only**, the [reading commands](#read-only-mode) don't need the password either. **Confirmed** asks for it on each other command, even while Fort is unlocked.
 
 **Unlock till:** has these choices:
 
@@ -1637,7 +1637,7 @@ To force a new password prompt, close the protected windows and click **Lock** i
 | **Block traffic when Fort Firewall is not running** | Adds boot-time and persistent block filters. |
 | **Stealth mode (Prevent port scanning)** | Silently drops inbound packets that Windows would reject. |
 | **Disable Service controls** | The service refuses Stop and Pause. |
-| **Command Line:** | What the `-c` [commands](#command-line) may do. **Full**: everything, with the password if it is set. **Read-only**: only the [reading commands](#read-only-mode), without the password; the others fail with *"Command line is read-only"*, even with the right password. **Disabled**: the commands fail with *"Command line disabled"*. In any mode `home show`, `window show main` and `graph` work. Explorer integration needs **Full**. |
+| **Command Line:** | What the `-c` [commands](#command-line) may do. **Full**: everything, with the password if it is set. **Confirmed**: the [reading commands](#read-only-mode) without the password, each other one after you [confirm](#confirmed-mode) it by the password. **Read-only**: only the [reading commands](#read-only-mode), without the password; the others fail with *"Command line is read-only"*, even with the right password. **Disabled**: the commands fail with *"Command line disabled"*. In any mode `home show`, `window show main` and `graph` work. Explorer integration needs **Full** or **Confirmed**. |
 | **Check password on Uninstall** | The installer and uninstaller ask for the password. Silent auto-updates skip this. |
 
 > [!WARNING]
@@ -1674,7 +1674,7 @@ The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process to
 
 ### Read-only mode
 
-**Options ▸ Options ▸ Command Line:** limits the commands: **Full** (the default), **Read-only** or **Disabled**, see [Self-protection options](#self-protection-options).
+**Options ▸ Options ▸ Command Line:** limits the commands: **Full** (the default), [**Confirmed**](#confirmed-mode), **Read-only** or **Disabled**, see [Self-protection options](#self-protection-options).
 
 In the **Read-only** mode these commands work, without the password even if it is set:
 
@@ -1690,6 +1690,25 @@ In the **Read-only** mode these commands work, without the password even if it i
 So any program of the computer's users can read the settings, the connections and the statistics by them. The proxies' passwords are never printed.
 
 The other commands fail with *"Command line is read-only"*, also the ones changing no settings: `window`, `ui`, `conf update-driver`, `dns test`, `backup export` (the backup contains the proxies' passwords) and, with the running Service, `report <file.zip>`. `home show`, `window show main` and `graph` work in any mode.
+
+### Confirmed mode
+
+In the **Confirmed** mode of **Options ▸ Options ▸ Command Line:** the commands of the [Read-only mode](#read-only-mode) work likewise, without the password. Each other command opens the **Command confirmation** window with the command's text: check it and enter the password to run the command. `home show`, `window show main` and `graph` don't ask.
+
+- The password confirms this one command only: it is asked for the next one again, even while Fort is unlocked, and Fort isn't unlocked by it.
+- The window waits for the answer for 2 minutes, then the command is rejected.
+- The mode needs the [password](#password) to be set and Fort's tray process to be running: the service alone can't show the window.
+- The invisible characters and the ones changing the text's direction are shown by their codes, e.g. `<U+202E>`.
+
+A rejected command isn't run and fails with:
+
+| Message | Reason |
+|---|---|
+| *"Command not confirmed"* | The password is wrong, or the window was cancelled or not answered in 2 minutes. |
+| *"Another password dialog is open"* | Another command is waiting for its confirmation. Answer it, then repeat the command. |
+| *"Set the password first"* | No password is set in Fort. |
+| *"The service cannot ask for the password: run the tray process"* | Only the service is running. |
+| *"Too large command to confirm"* | The arguments are longer than 1,048,576 characters in total. |
 
 ### General
 
