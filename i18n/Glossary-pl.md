@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_pl.ts`
 | Taskbar | Pasek zadań |  |
 | Self Protection | Samoobrona |  |
 | Password | Hasło |  |
+| Command Line | Wiersz poleceń |  |
+| Full | Pełny | The Command Line's mode. |
+| Confirmed | Z potwierdzeniem | The Command Line's mode. |
+| Read-only | Tylko odczyt | The Command Line's mode. |
 | Schedule | Harmonogram |  |
 | Driver | Sterownik |  |

@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Taskbar | نوار وظیفه |  |
 | Self Protection | محافظت از خود |  |
 | Password | گذرواژه |  |
+| Command Line | خط فرمان |  |
+| Full | کامل | The Command Line's mode. |
+| Confirmed | با تأیید | The Command Line's mode. |
+| Read-only | فقط خواندنی | The Command Line's mode. |
 | Schedule | زمان‌بندی |  |
 | Driver | درایور |  |

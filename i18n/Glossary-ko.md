@@ -158,5 +158,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Taskbar | 작업 표시줄 |  |
 | Self Protection | 자가 보호 |  |
 | Password | 암호 |  |
+| Command Line | 명령줄 |  |
+| Full | 전체 | The Command Line's mode. |
+| Confirmed | 확인 후 허용 | The Command Line's mode. |
+| Read-only | 읽기 전용 | The Command Line's mode. |
 | Schedule | 예약 |  |
 | Driver | 드라이버 |  |

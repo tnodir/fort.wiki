@@ -160,5 +160,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Taskbar | Görev Çubuğu |  |
 | Self Protection | Kendi Kendini Koruma |  |
 | Password | Parola |  |
+| Command Line | Komut Satırı |  |
+| Full | Tam | The Command Line's mode. |
+| Confirmed | Onaylı | The Command Line's mode. |
+| Read-only | Salt Okunur | The Command Line's mode. |
 | Schedule | Zamanlama |  |
 | Driver | Sürücü |  |

@@ -160,5 +160,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_it.ts`
 | Taskbar | Barra delle applicazioni |  |
 | Self Protection | Auto-protezione |  |
 | Password | Password |  |
+| Command Line | Riga di comando |  |
+| Full | Completo | The Command Line's mode. |
+| Confirmed | Con conferma | The Command Line's mode. |
+| Read-only | Sola lettura | The Command Line's mode. |
 | Schedule | Programma |  |
 | Driver | Driver |  |

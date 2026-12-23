@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Taskbar | Bara de activități |  |
 | Self Protection | Autoprotecție |  |
 | Password | Parolă |  |
+| Command Line | Linie de comandă |  |
+| Full | Complet | The Command Line's mode. |
+| Confirmed | Cu confirmare | The Command Line's mode. |
+| Read-only | Doar citire | The Command Line's mode. |
 | Schedule | Planificare |  |
 | Driver | Driver |  |

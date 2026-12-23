@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fr.ts`
 | Taskbar | Barre des tâches |  |
 | Self Protection | Auto-protection |  |
 | Password | Mot de passe | The `.ts` also has: «Mot de Passe:» (capitalized, a label). |
+| Command Line | Ligne de commande |  |
+| Full | Complet | The Command Line's mode. |
+| Confirmed | Avec confirmation | The Command Line's mode. |
+| Read-only | Lecture seule | The Command Line's mode. |
 | Schedule | Horaire |  |
 | Driver | Pilote | *Trace Driver Events* is left untranslated. |

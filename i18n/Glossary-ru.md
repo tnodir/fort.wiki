@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Taskbar | Панель задач |  |
 | Self Protection | Самозащита |  |
 | Password | Пароль |  |
+| Command Line | Командная строка |  |
+| Full | Полный | The Command Line's mode. |
+| Confirmed | С подтверждением | The Command Line's mode. |
+| Read-only | Только чтение | The Command Line's mode. |
 | Schedule | Расписание |  |
 | Driver | Драйвер |  |

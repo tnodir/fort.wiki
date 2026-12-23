@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_de.ts`
 | Taskbar | Taskleiste |  |
 | Self Protection | Selbstschutz |  |
 | Password | Passwort |  |
+| Command Line | Befehlszeile |  |
+| Full | Vollständig | The Command Line's mode. |
+| Confirmed | Mit Bestätigung | The Command Line's mode. |
+| Read-only | Nur Lesen | The Command Line's mode. |
 | Schedule | Zeitplan |  |
 | Driver | Treiber |  |

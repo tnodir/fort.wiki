@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Taskbar | شريط المهام |  |
 | Self Protection | الحماية الذاتية |  |
 | Password | كلمة المرور |  |
+| Command Line | سطر الأوامر |  |
+| Full | كامل | The Command Line's mode. |
+| Confirmed | مع التأكيد | The Command Line's mode. |
+| Read-only | للقراءة فقط | The Command Line's mode. |
 | Schedule | الجدولة |  |
 | Driver | برنامج التشغيل | As in the sentences; not «التعريفات» (definitions). The `.ts` also has: «التعريفات» (HomePage). |

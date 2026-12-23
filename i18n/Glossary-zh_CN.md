@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Taskbar | 任务栏 |  |
 | Self Protection | 自主防护 |  |
 | Password | 密码 |  |
+| Command Line | 命令行 |  |
+| Full | 完全 | The Command Line's mode. |
+| Confirmed | 需确认 | The Command Line's mode. |
+| Read-only | 只读 | The Command Line's mode. |
 | Schedule | 计划 |  |
 | Driver | 驱动 |  |

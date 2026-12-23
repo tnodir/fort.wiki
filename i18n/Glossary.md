@@ -182,5 +182,9 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | Taskbar | Windows' taskbar, where a graph is shown by its **Show in taskbar**. |
 | [Self Protection](Fort-Firewall-User-Guide#self-protection-options) | The options protecting Fort from being stopped. |
 | Password | The password protecting Fort's windows and settings; the Main Window's **Lock** needs it (disabled with the hint **No Password**). |
+| [Command Line](Fort-Firewall-User-Guide#command-line) | The Options' choice of what the control commands (`-c`) may do: one of the modes below or **Disabled**; also a process's command line in the Services window. |
+| Full | The Command Line's mode allowing all the control commands. |
+| [Confirmed](Fort-Firewall-User-Guide#confirmed-mode) | The Command Line's mode asking for the password on each command which changes anything (each command is to be confirmed, not "already confirmed"). |
+| [Read-only](Fort-Firewall-User-Guide#read-only-mode) | The Command Line's mode allowing only the commands which change nothing. |
 | [Schedule](Fort-Firewall-User-Guide#schedule-tab) | The Options' tab of the scheduled tasks (a program's **Schedule** is a verb: run its action later). |
 | [Driver](Fort-Firewall-User-Guide#my-fort-window) | Fort's kernel driver. |

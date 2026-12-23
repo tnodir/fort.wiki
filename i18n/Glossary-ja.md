@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Taskbar | タスクバー |  |
 | Self Protection | セルフ プロテクション |  |
 | Password | パスワード |  |
+| Command Line | コマンドライン |  |
+| Full | フル | The Command Line's mode. |
+| Confirmed | 確認あり | The Command Line's mode. |
+| Read-only | 読み取り専用 | The Command Line's mode. |
 | Schedule | スケジュール |  |
 | Driver | ドライバー |  |

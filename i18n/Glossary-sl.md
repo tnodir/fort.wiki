@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Taskbar | Programska vrstica |  |
 | Self Protection | Samozaščita |  |
 | Password | Geslo |  |
+| Command Line | Ukazna vrstica |  |
+| Full | Polno | The Command Line's mode. |
+| Confirmed | S potrditvijo | The Command Line's mode. |
+| Read-only | Samo branje | The Command Line's mode. |
 | Schedule | Načrtuj |  |
 | Driver | Gonilnik |  |

@@ -159,5 +159,9 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Taskbar | Thanh tác vụ |  |
 | Self Protection | Tự bảo vệ |  |
 | Password | Mật khẩu |  |
+| Command Line | Dòng lệnh |  |
+| Full | Đầy đủ | The Command Line's mode. |
+| Confirmed | Có xác nhận | The Command Line's mode. |
+| Read-only | Chỉ đọc | The Command Line's mode. |
 | Schedule | Lịch trình |  |
 | Driver | Trình điều khiển |  |
