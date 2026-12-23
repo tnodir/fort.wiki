@@ -30,8 +30,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_es.ts`
 
 | Term | Translation | Note |
 |---|---|---|
-| Allow | Permitir |  |
-| Block | Bloquear |  |
+| Allow | Permitir | Short on the quick button: «Perm.» |
+| Block | Bloquear | Short on the quick button: «Bloq.» |
 | Ask | Preguntar |  |
 | Drop | Descartar |  |
 | Kill Process | Finalizar proceso |  |

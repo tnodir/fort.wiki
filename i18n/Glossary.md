@@ -53,7 +53,7 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 
 | Term | Meaning |
 |---|---|
-| [Allow](Fort-Firewall-User-Guide#programs) | Action of a program, a Rule or a filter. A button: a verb. |
+| [Allow](Fort-Firewall-User-Guide#programs) | Action of a program, a Rule or a filter. A button: a verb. The quick button in Edit Program has a text of its own: abbreviate a long translation there. |
 | [Block](Fort-Firewall-User-Guide#programs) | Action, as **Allow**. |
 | [Ask](Fort-Firewall-User-Guide#ask-to-connect) | Action: the connection is paused till the user's decision (Ask to Connect). |
 | [Drop](Fort-Firewall-User-Guide#filter-dialog) | Action: the connection is blocked silently, without a response. |

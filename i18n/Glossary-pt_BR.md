@@ -30,8 +30,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_pt_BR.
 
 | Term | Translation | Note |
 |---|---|---|
-| Allow | Permitir |  |
-| Block | Bloquear |  |
+| Allow | Permitir | Short on the quick button: «Perm.» |
+| Block | Bloquear | Short on the quick button: «Bloq.» |
 | Ask | Perguntar |  |
 | Drop | Descartar |  |
 | Kill Process | Terminar processo |  |
@@ -159,5 +159,5 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_pt_BR.
 | Taskbar | Barra de Tarefas |  |
 | Self Protection | Proteção Pessoal |  |
 | Password | Senha |  |
-| Schedule | Intervalo de Tempo |  |
+| Schedule | Agendamento | A program's **Schedule** is a verb: «Agendar». |
 | Driver | Driver |  |

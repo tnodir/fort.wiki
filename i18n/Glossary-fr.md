@@ -30,8 +30,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fr.ts`
 
 | Term | Translation | Note |
 |---|---|---|
-| Allow | Autoriser |  |
-| Block | Bloquer |  |
+| Allow | Autoriser | Short on the quick button: «Autor.» |
+| Block | Bloquer | Short on the quick button: «Bloq.» |
 | Ask | Demander |  |
 | Drop | Abandonner | As in the Speed Limits' hints; not «Lâcher». The `.ts` also has: «Lâcher» (ActionRange). |
 | Kill Process | Tuer le processus |  |

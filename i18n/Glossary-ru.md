@@ -30,8 +30,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 
 | Term | Translation | Note |
 |---|---|---|
-| Allow | Разрешить |  |
-| Block | Блокировать |  |
+| Allow | Разрешить | Short on the quick button: «Разр.» |
+| Block | Блокировать | Short on the quick button: «Блок.» |
 | Ask | Спрашивать |  |
 | Drop | Отбросить |  |
 | Kill Process | Завершить процесс |  |

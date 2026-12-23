@@ -30,8 +30,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_de.ts`
 
 | Term | Translation | Note |
 |---|---|---|
-| Allow | Zulassen | «zulassen» also in the sentences, not «erlauben». |
-| Block | Blockieren |  |
+| Allow | Zulassen | «zulassen» also in the sentences, not «erlauben». Short on the quick button: «Zul.» |
+| Block | Blockieren | Short on the quick button: «Block.» |
 | Ask | Fragen |  |
 | Drop | Verwerfen |  |
 | Kill Process | Prozess beenden |  |

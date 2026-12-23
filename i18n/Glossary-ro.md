@@ -30,8 +30,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 
 | Term | Translation | Note |
 |---|---|---|
-| Allow | Permite |  |
-| Block | Blochează |  |
+| Allow | Permite | Short on the quick button: «Perm.» |
+| Block | Blochează | Short on the quick button: «Bloc.» |
 | Ask | Întreabă |  |
 | Drop | Abandonează |  |
 | Kill Process | Termină procesul |  |
