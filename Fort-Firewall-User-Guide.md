@@ -1685,11 +1685,11 @@ In the **Read-only** mode these commands work, without the password even if it i
 - `zone get`, `get-text`, `list`;
 - `addr get-text`, `get-zones`;
 - `proxy get`, `list`, `report`;
-- `conn list`, `pending list`, `traffic get`, `dns report`, `simulate`.
+- `conn list`, `pending list`, `traffic get`, `dns report`.
 
 So any program of the computer's users can read the settings, the connections and the statistics by them. The proxies' passwords are never printed.
 
-The other commands fail with *"Command line is read-only"*, also the ones changing no settings: `window`, `ui`, `conf update-driver`, `dns test`, `backup export` (the backup contains the proxies' passwords) and, with the running Service, `report <file.zip>`. `home show`, `window show main` and `graph` work in any mode.
+The other commands fail with *"Command line is read-only"*, also the ones changing no settings: `window`, `ui`, `conf update-driver`, `simulate`, `dns test`, `backup export` (the backup contains the proxies' passwords) and, with the running Service, `report <file.zip>`. `home show`, `window show main` and `graph` work in any mode.
 
 ### Confirmed mode
 
