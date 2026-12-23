@@ -1668,7 +1668,9 @@ FortFirewall.exe -o C:\Temp\conf.txt -c conf get
 FortFirewall.exe --json -o C:\Temp\programs.json -c prog list
 ```
 
-When a password is set, the commands except `home show`, `window show main` and `graph` ask for it. Only Fort's tray process can show the password prompt: with the service alone, they fail with *"Password required"*.
+When a password is set, in the **Full** mode the commands except `home show`, `window show main` and `graph` ask for it, unless Fort is [unlocked](#password). The prompt waits for 2 minutes. Without the right password the command isn't run and fails with *"Password required"*, or with *"Another password dialog is open"* while another prompt is open. In the [**Confirmed**](#confirmed-mode) and [**Read-only**](#read-only-mode) modes the reading commands don't need the password.
+
+Only Fort's tray process can show the password prompt: with the service alone, the commands asking for the password fail with *"The service cannot ask for the password: run the tray process"*.
 
 The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process too: the service alone fails them with *"The service has no windows: run the tray process"*.
 
