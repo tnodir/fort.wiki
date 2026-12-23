@@ -1134,6 +1134,10 @@ The grid lines separate the rows and columns.
 
 A program's and a process's speeds and totals are the sums of their connections'. The values are updated twice a second.
 
+The **DL Speed** and **UL Speed** cells are highlighted, the brighter the faster: from 800 Kb/s, 8 Mb/s and 80 Mb/s (100 KB/s, 1 MB/s and 10 MB/s).
+
+The row at the bottom shows the current row's program: its path, product name with the version, and company. Its buttons are **Copy Path** and **Open Folder**.
+
 | Columns | Notes |
 |---|---|
 | **Program**, **PID**, **Parent** | **PID** is hidden by default. **Parent** is the parent process, its path in the tooltip. |
@@ -1153,6 +1157,12 @@ The check boxes:
 - **All Processes** (off by default): shows the processes without connections or listening sockets too, e.g. to find a process and add its program. Off: only the processes with connections or listening sockets;
 - **Expand All**: expands all the programs and processes, the new ones too, as they appear. Off, they are shown collapsed.
 
+The **Graph** button next to them (off by default) shows a graph of the download and upload speeds below the tree:
+
+- It is of the current row: a program, a process or a connection. Without a current row it is of **All Traffic**. When the current connection is closed, its process becomes the current row.
+- It shows the last 5 to 10 minutes, by the window's width, with the **Peak** speeds above. Hover it to see the speeds of a second.
+- Its history is collected only while the graph is on and the window is shown: it begins anew after the window is hidden or minimized.
+
 The right-click menu has:
 
 - **Add Program**: opens the Edit Program dialog for the current row's program or process, also for a process without connections;
@@ -1161,7 +1171,7 @@ The right-click menu has:
 - **Filter Simulator**: opens the [Filter Simulator](#filter-simulator) for this connection.
 
 > [!NOTE]
-> - Only the live connections are shown, without history: a closed connection is removed at once.
+> - Only the live connections are shown: a closed connection is removed at once. Only the graph has a history.
 > - Blocked connections aren't shown, nor those allowed by the options alone, before the program is checked: e.g. loopback and the LAN while **Filter Local Network** is off (steps 1 and 6 of [How Fort decides](#how-fort-decides)).
 > - With **Filter Enabled** off, the connections are shown while **Collect Traffic, when Filter Disabled** is on, with the **Unknown** reason.
 
