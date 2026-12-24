@@ -1112,6 +1112,10 @@ The **Traffic** window shows per-program **Download** and **Upload** in **Hourly
 - The **All** row is the sum of all programs.
 - **Search /** filters the programs. A leading `/` searches by regular expression.
 - **Units:** sets the units of the values: **Adaptive**, **Bytes**, KB … PB.
+- The **Group by Programs** button (on by default) shows the paths of a [wildcard](#wildcard-paths) program as one row, by the program's name. **Remove Program** removes the statistics of all its paths.
+  - A path joins the row when it is started after the wildcard is added. The old versions, not started since then, stay in their own rows.
+  - A path added as a program of its own, e.g. by **Collect New Programs** before the wildcard, stays apart: the exact path wins over the wildcard, for the filtering too. To group it, delete that program and restart the application.
+  - A child process of another path, filtered by its parent's rules ([Rules inheritance](#rules-inheritance)), stays apart too.
 - The **Graph** button next to it switches the table to a graph of the view's periods: a column per hour, day or month, the latest at the right. Hover a column to see its values; scroll to the older periods by the mouse wheel or the scroll bar. With the graph, the list of the programs is always of the latest period.
 - **Refresh** reloads the traffic: the open window doesn't update it by itself.
 - The **Edit** menu has **Add Program**, **Remove Program**, **Reset Total** and **Clear All**.
