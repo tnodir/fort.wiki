@@ -89,6 +89,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | 接続 |  |
+| Connections History | 接続履歴 |  |
 | Inbound | 受信 |  |
 | Outbound | 送信 |  |
 | Local IP | ローカル IP |  |

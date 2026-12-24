@@ -89,6 +89,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | اتصال‌ها |  |
+| Connections History | تاریخچه اتصال‌ها |  |
 | Inbound | ورودی |  |
 | Outbound | خروجی |  |
 | Local IP | IP محلی |  |

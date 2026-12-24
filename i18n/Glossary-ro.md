@@ -89,6 +89,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | Conexiuni |  |
+| Connections History | Istoricul conexiunilor |  |
 | Inbound | De intrare |  |
 | Outbound | De ieșire |  |
 | Local IP | IP local |  |

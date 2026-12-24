@@ -89,6 +89,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_de.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | Verbindungen |  |
+| Connections History | Verbindungsverlauf |  |
 | Inbound | Eingehend |  |
 | Outbound | Ausgehend |  |
 | Local IP | Lokale IP |  |

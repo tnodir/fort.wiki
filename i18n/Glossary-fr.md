@@ -89,6 +89,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fr.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | Connexions |  |
+| Connections History | Historique des connexions |  |
 | Inbound | Entrant |  |
 | Outbound | Sortant |  |
 | Local IP | IP locale | *Invalid local IP address* says «distante» (remote) by mistake. |

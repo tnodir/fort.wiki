@@ -88,6 +88,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | 연결 |  |
+| Connections History | 연결 기록 |  |
 | Inbound | 인바운드 |  |
 | Outbound | 아웃바운드 |  |
 | Local IP | 로컬 IP | *Invalid local IP address* says «원격» (remote) by mistake. |

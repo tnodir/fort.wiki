@@ -89,6 +89,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | Povezave |  |
+| Connections History | Zgodovina povezav |  |
 | Inbound | Dohodni |  |
 | Outbound | Odhodni |  |
 | Local IP | Lokalni IP |  |

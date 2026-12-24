@@ -89,6 +89,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Term | Translation | Note |
 |---|---|---|
 | Connections | 连接 | Not «连接数» (a count of connections). The `.ts` also has: «连接数» (ProgMainPage, StatisticsPage). |
+| Connections History | 连接历史记录 |  |
 | Inbound | 入站 |  |
 | Outbound | 出站 |  |
 | Local IP | 本地 IP |  |

@@ -112,6 +112,7 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | Term | Meaning |
 |---|---|
 | [Connections](Fort-Firewall-User-Guide#connections) | The logged connections and their window. |
+| [Connections History](Fort-Firewall-User-Guide#connections-history) | The window of the allowed connections with their traffic, kept after they are closed; also its options in the Options' **Statistics** tab. |
 | [Inbound](Fort-Firewall-User-Guide#filter-dialog) | A connection's direction ("In" for short). |
 | [Outbound](Fort-Firewall-User-Guide#filter-dialog) | A connection's direction ("Out" for short). |
 | [Local IP](Fort-Firewall-User-Guide#filter-dialog) | The address of this computer in a connection. |

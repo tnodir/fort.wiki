@@ -89,6 +89,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | الاتصالات |  |
+| Connections History | سجل الاتصالات |  |
 | Inbound | وارد |  |
 | Outbound | صادر |  |
 | Local IP | عنوان IP المحلي |  |

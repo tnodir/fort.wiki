@@ -90,6 +90,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_it.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | Connessioni | The `.ts` also has: «Collegamenti» (ConnectionsWindow, TrayIcon). |
+| Connections History | Cronologia connessioni |  |
 | Inbound | In entrata |  |
 | Outbound | In uscita |  |
 | Local IP | IP locale |  |

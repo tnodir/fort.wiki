@@ -90,6 +90,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | Bağlantılar |  |
+| Connections History | Bağlantı Geçmişi |  |
 | Inbound | Gelen |  |
 | Outbound | Giden |  |
 | Local IP | Yerel IP |  |

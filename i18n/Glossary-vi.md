@@ -89,6 +89,7 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Term | Translation | Note |
 |---|---|---|
 | Connections | Kết nối |  |
+| Connections History | Lịch sử kết nối |  |
 | Inbound | Kết nối đến |  |
 | Outbound | Kết nối đi |  |
 | Local IP | IP cục bộ |  |
