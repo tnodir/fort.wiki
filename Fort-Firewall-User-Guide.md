@@ -44,7 +44,7 @@ Fort uses its own Windows Filtering Platform (WFP) driver; it does not configure
 > [!TIP]
 > Most windows open from the tray menu (right-click the Fort icon) or from the tool bar of the [My Fort](#main-window) window. Most windows also have these buttons in the top-right corner:
 > - a cog button, which opens **Options**;
-> - a chart button, which opens **Traffic**; its arrow opens the **Statistics** menu (**Traffic**, **Activity**, **Connections**, **Filter Simulator**);
+> - a chart button, which opens **Traffic**; its arrow opens the **Statistics** menu (**Traffic**, **Activity**, **Connections**, **Connections History**, **Filter Simulator**);
 > - a menu button, which opens the tray menu;
 > - on the windows that can be docked into My Fort, an arrow button, which opens the window's menu: **Dock to My Fort**, **Help** and **Close**. See [Docking](#docking).
 >
@@ -266,7 +266,7 @@ Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 |---|---|
 | **My Fort**, **Programs** | Open these windows. |
 | **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Proxies** and **Services** windows. |
-| **Statistics** ▸ | The **Traffic**, **Activity**, **Connections** and **Filter Simulator** windows. |
+| **Statistics** ▸ | The **Traffic**, **Activity**, **Connections**, **Connections History** and **Filter Simulator** windows. |
 | **Graphs** ▸ | **Traffic Graph** and the other graphs: each item shows or hides its graph. **Graphs** opens the [Graphs](#traffic-graphs) window. |
 | **Filter Enabled** | The master switch for *network* filtering. |
 | **Snooze Alerts** | Stops the alert window from opening automatically. |
@@ -312,7 +312,7 @@ The tray menu's items keep their hot keys in My Fort, and the windows opened fro
 **File ▸ Backup** ▸ has these choices; they are disabled while the password is required:
 
 > [!WARNING]
-> - **Export** saves the options, Programs, Rules, Zones, Groups, Speed Limits, Time Periods, Proxies and the traffic statistics to a folder, but not the Connections and Activity logs.
+> - **Export** saves the options, Programs, Rules, Zones, Groups, Speed Limits, Time Periods, Proxies and the traffic statistics to a folder, but not the Connections, Connections History and Activity logs.
 >   - Of a Zone from a local file, only the file's path is saved: copy the file yourself. The downloaded Zones are downloaded again if needed.
 >   - On another computer, check the programs' paths, e.g. the ones with the user's name.
 >   - The Proxies' passwords are saved as plain text: keep the folder private.
@@ -330,7 +330,7 @@ Also:
 
 #### Docking
 
-These windows can be docked into My Fort as panels: **Programs**, **Services**, **Rules**, **Traffic**, **Activity**, **Connections**, **Zones**, **Groups**, **Speed Limits** and **Time Periods**. **Activity** is docked by default. Their variants, such as a program's Program Connections window, and the edit dialogs are always separate windows.
+These windows can be docked into My Fort as panels: **Programs**, **Services**, **Rules**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Zones**, **Groups**, **Speed Limits** and **Time Periods**. **Activity** is docked by default. Their variants, such as a program's Program Connections window, and the edit dialogs are always separate windows.
 
 - To dock a window, use **Dock to My Fort** in its window menu (the arrow button in its top-right corner). To undock a panel, use **Undock from My Fort** in its title bar, or drag the panel by its title bar out of My Fort: it becomes a window there.
 - Drag a panel by its title bar to place it beside another panel or onto it, as a tab.
@@ -1101,7 +1101,7 @@ The programs set to **Default (…)** use the Default Proxy, so one switch moves
 
 ## Traffic, connections and Filter Simulator
 
-These windows (**Traffic**, **Activity**, **Connections**, **Filter Simulator**) open from the tray **Statistics** ▸ menu, or from the chart button in the top-right corner of most windows.
+These windows (**Traffic**, **Activity**, **Connections**, **Connections History**, **Filter Simulator**) open from the tray **Statistics** ▸ menu, or from the chart button in the top-right corner of most windows.
 
 ### Traffic
 
@@ -1177,7 +1177,7 @@ The right-click menu has:
 - **Filter Simulator**: opens the [Filter Simulator](#filter-simulator) for this connection.
 
 > [!NOTE]
-> - Only the live connections are shown: a closed connection is removed at once. Only the graph has a history.
+> - Only the live connections are shown: a closed connection is removed at once. Only the graph has a history. For the closed ones, see [Connections History](#connections-history).
 > - Blocked connections aren't shown, nor those allowed by the options alone, before the program is checked: e.g. loopback and the LAN while **Filter Local Network** is off (steps 1 and 6 of [How Fort decides](#how-fort-decides)).
 > - With **Filter Enabled** off, the connections are shown while **Collect Traffic, when Filter Disabled** is on, with the **Unknown** reason.
 
@@ -1242,6 +1242,55 @@ The two buttons with the Allowed and Blocked icons turn on or off the logging of
 <img width="1147" alt="2026-10-05_155111" src="https://github.com/user-attachments/assets/34e1318d-2aab-45e7-86a9-4ff493e0bd1b" />
 
 *TODO: The screenshot may be outdated.*
+
+### Connections History
+
+Open it from the tray: **Statistics ▸ Connections History**.
+
+The **Connections History** window shows the allowed connections with their traffic, also after they are closed. It is off by default: turn it on by the disk button in the window's header or by **Collect history of connections** in **Options ▸ Statistics** (see [Statistics tab](#statistics-tab)). The history begins from then on, and is kept after a restart.
+
+It is written once a minute, so a new connection appears in 1–2 minutes. For the current speeds, use [Activity](#activity).
+
+The window has two tabs with common filters:
+
+- **Search /** finds the space-separated words, *all* of them, in the program's file name, path and name and in the remote host name. An IP address must be whole on the **Connections** tab; the **Traffic** tab finds an address or its part only for the hosts without a name. A leading `/` searches by regular expression;
+- **Filters**: **Only opened connections** (for the **Connections** tab only), the program and the host chosen by **Filter by Program** and **Filter by Host** of the Edit menu, and **Clear Filters**;
+- the direction;
+- the period: **Today** (default), **Last 24 hours**, **Last 7 days**, **Last 30 days**, **Last year** or **All time**.
+
+**Units:** sets the units of the traffic. **Refresh** reloads the current tab. The open window updates itself, except the **Traffic** tab with a period over 30 days.
+
+At most 5000 rows are shown, the first ones by the current sort. The totals are of all the found rows.
+
+The **Connections** tab has a row per connection:
+
+- A connection is shown if it had traffic in the period or was made in it. Its **Download**, **Upload** and **Sum** are of the whole connection, not only of the period.
+- An opened connection has an icon. Its **Duration** is till its last traffic.
+- **File Name**, **File Path**, **Process ID**, **Local IP**, **Local Port** and **Reason** are hidden by default: right-click the header to show them.
+- **Remote Host Name** is the name the program resolved, else the address. The reverse (PTR) names aren't used.
+
+The **Traffic** tab has the period's traffic by hosts, counted by whole hours: from the start of the period's first hour. It is kept longer than the connections.
+
+- **Group by:** sums it by **Programs** (default), **Hosts** or **Details**: by the program, host, port, protocol and direction. The port is the remote one of an outbound connection and the local one of an inbound one.
+- Double-click a program to see its hosts, or a host to see its programs.
+- **Other** is the sum of the hosts over the first 500 ones of a program in an hour, e.g. of a torrent client.
+- The **Graph** button shows a graph below the table: of the current row, or of **All Traffic** without one (Ctrl+click the row to unselect it). Its columns are hours for the periods up to 7 days, days for 30 days, and months for the longer ones.
+
+The **Edit** button's menu, also the right-click menu, has:
+
+- **Add Program** (Ctrl+N): opens the Edit Program dialog for the row's program. On the **Connections** tab a double click does it too;
+- **Filter by Program**, **Filter by Host**: show only the current row's program or host, on both tabs;
+- **Add Filter** (Ctrl+Shift+N), **Copy as Filter** (Ctrl+Shift+C), **Lookup IP** (Ctrl+Shift+L) and **Filter Simulator**, as in [Connections](#connections); on the **Connections** tab only;
+- **Show Connections**: the connections of the current row, on the **Traffic** tab only;
+- **Copy**;
+- **Remove Program's History**, **Clear All**: remove the connections *and* the hourly traffic of the current row's program or of all programs, after a confirmation. The filters don't matter. An opened connection appears again with its further traffic only;
+- **Find** (Ctrl+F), which focuses **Search**.
+
+> [!NOTE]
+> What isn't collected:
+> - Blocked connections: see [Connections](#connections).
+> - The loopback connections, and the connections which [Activity](#activity) doesn't show either.
+> - The Local Network's connections, unless both **Collect Local Network connections** and **Filter Local Network** are on.
 
 ### Filter Simulator
 
@@ -1593,6 +1642,11 @@ ipconfig /flushdns | Out-Null
 | **Alerted only** | Off |
 | **Clear connections on exit (reduce disk writes)** | On |
 | **Keep count for connections:** | 10K |
+| **Connections History**: **Collect history of connections** | Off |
+| **Connections History**: **Collect Local Network connections** | Off |
+| **Connections History**: **Keep connections:** | 1 month |
+| **Connections History**: **Keep count for connections:** | 1M |
+| **Connections History**: **Keep hosts' traffic:** | 1 year |
 
 How these interact:
 
@@ -1601,6 +1655,8 @@ How these interact:
 - Quotas count only downloaded traffic that Fort tracks. When a quota is exceeded, Fort shows a **Quota Alert**.
 - If **Block Internet traffic when quota exceeds** is on, Fort also turns on Internet blocking. You must undo it yourself.
 - Turning off **Collect Traffic Statistics** stops the history but *not* the quota checks. To stop those, set the quota to **Disabled**.
+- The **Connections History** options are of the [Connections History](#connections-history) window; they don't depend on **Collect allowed connections**. **Keep connections:** and **Keep count for connections:** both limit its connections, and **Keep hosts' traffic:** its hourly traffic. The limits work with **Collect history of connections** off too.
+- **Collect Local Network connections** works only while **Filter Local Network** is on.
 
 ### Schedule tab
 
@@ -1629,7 +1685,7 @@ Set it in **Options ▸ Options ▸ Password:**.
 
 It protects:
 
-- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Services**, **Traffic**, **Activity**, **Connections**, **Filter Simulator**, **Installation** and **Updates** windows, also docked into My Fort, and its **File ▸ Backup**;
+- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Services**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Filter Simulator**, **Installation** and **Updates** windows, also docked into My Fort, and its **File ▸ Backup**;
 - the alert window;
 - command-line commands, except `home show`, `window show main` and `graph`. With **Command Line:** set to **Confirmed** or **Read-only**, the [reading commands](#read-only-mode) don't need the password either. **Confirmed** asks for it on each other command, even while Fort is unlocked.
 
@@ -1733,7 +1789,7 @@ A rejected command isn't run and fails with:
 | Command | Description |
 |---|---|
 | `home show` | Shows My Fort. |
-| `window show <name> [<tab>]` | Opens a window: `main` (My Fort; also `home`), `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `time-periods`, `activity`, `connections`, `statistics`, `services`, `filter-sim` or `graph` (the [Traffic Graph](#traffic-graphs)). A dockable window opens where it was last: docked into My Fort or separate. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `dns`, `statistics` or `schedule`, or its index from 0. |
+| `window show <name> [<tab>]` | Opens a window: `main` (My Fort; also `home`), `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `time-periods`, `activity`, `connections`, `conn-history`, `statistics`, `services`, `filter-sim` or `graph` (the [Traffic Graph](#traffic-graphs)). A dockable window opens where it was last: docked into My Fort or separate. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `dns`, `statistics` or `schedule`, or its index from 0. |
 | `graph show\|hide\|switch` | Shows, hides or toggles the Traffic Graph. |
 | `filter on\|off\|report` | Filtering on/off. |
 | `filter-mode learn\|ask\|block\|allow\|ignore\|report` | The Filter Mode. |
@@ -1794,6 +1850,7 @@ A rejected command isn't run and fails with:
 |---|---|
 | `simulate <path> <remote-ip> [<key>=<value>...]` | Asks the [Filter Simulator](#filter-simulator) how Fort would decide on a connection. |
 | `conn list [<path>] [after=<conn-id>] [limit=<count>]` | Prints the [Connections](#connections) log: the last 100 (`limit`), or the ones after the connection's `id`. With `<path>`, the program's ones only, inherited too. The ids start anew after **Clear All**, and the later connections' ids are shifted down after removing the found ones. |
+| `history clear <path>\|all` | Removes the program's [Connections History](#connections-history), or the whole one: the connections and the hourly traffic, without a confirmation. Fails when the program has no history. |
 | `traffic get <path>` | Prints the program's total traffic, in bytes: `in=<download> out=<upload>`. |
 | `pending list [<path>]` | Prints the paused connections of [Ask to Connect](#ask-to-connect), as `conn list`. |
 | `pending allow\|block\|continue <conn-id>` | Decides on a paused connection, as its **Paused Connections** window: **Allow** (once), **Block** or **Continue**. An inbound connection can't be allowed once. |
