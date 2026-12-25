@@ -480,9 +480,26 @@ A program with the **Ask** action is checked like an allowed one: see [How Fort 
 
 When a connection is paused:
 
-- The **Alert Program** window opens for the program with the oldest paused connection, unless **Snooze Alerts** is on. Its **OK** moves on to the next program with paused connections.
+- The **Alert Program** window opens for the program with the oldest paused connection, unless **Snooze Alerts** is on. It shows [the paused connection's card](#the-paused-connections-card).
 - In the program's Edit Program dialog, the **Paused Connections** button (a pause icon with their count) appears next to the **Connections** button. It opens the **Paused Connections** window.
 - If you don't decide within **Ask to Connect timeout:** (**Options ▸ Options**, 30 seconds by default), the connection is blocked.
+
+### The paused connection's card
+
+For a program with paused connections, the **Alert Program** window shows a card instead of the program's tabs. The card holds one paused connection at a time: the program, the address, the protocol with the direction, the process and the time left. The connections of the same process to the same protocol, address and port make one card and are decided at once. With several cards, the arrows move between them.
+
+| Button | Effect |
+|---|---|
+| **Program:** **Allow** or **Block** | Saves the program with this action, and its paused connections are decided by it. |
+| **Program:** **Preset** | Adds the chosen Preset Rule to the program's Rules and allows the program: its other connections are blocked. |
+| **Connection:** **Allow once** or **Block once** | Decides the card's connections only. |
+| **Connection:** **Continue** | Shown for an inbound connection instead of **Allow once** and **Block once**: decides it by the current settings. |
+| **Allow Process**, **Add Filter** | As in the [Paused Connections](#ask-to-connect) window below. |
+
+- The **Program:** buttons are disabled for a connection asked by a Rule: the program's action doesn't decide it.
+- The card changes only by your decision or the arrows. A new connection is only counted, and a timed out one stays on screen as **No longer paused**.
+- After the last decision, the window moves on to the next program with paused connections, or closes. After a **Program:** button, it also moves on to a program with an alert but no paused connections, and shows its tabs.
+- The pencil button shows the program's tabs, and the **Paused Connection** button next to the **Paused Connections** one brings the card back. Fort remembers the chosen view.
 
 The **Paused Connections** window lists the program's paused connections. A decided connection stays in the list, but no longer pending. Its buttons act on the selected connections:
 
