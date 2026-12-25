@@ -495,7 +495,7 @@ For a program with paused connections, the **Alert Program** window shows a card
 | **Allow Process**, **Add Filter** | As in the [Paused Connections](#ask-to-connect) window below. |
 | **Program:** **Allow** or **Block** | Saves the program with this action, and its paused connections are decided by it. |
 | The arrow of **Program:** **Allow** | Allows the program for the chosen time, from **1 minute** to **6 hours**. Then the program's action becomes **Ask**: its connections are asked again. |
-| **Program:** **Preset** | Adds the chosen Preset Rule to the program's Rules and allows the program: its other connections are blocked. |
+| **Program:** **Rule** | Opens the Rules window: the chosen Rule is added to the program's Rules, and the program is allowed. What else is blocked depends on the Rule. |
 
 - The **Program:** buttons are disabled for a connection asked by a Rule: the program's action doesn't decide it.
 - The card changes only by your decision or the arrows. A new connection is only counted, and a timed out one stays on screen as **No longer paused**.
