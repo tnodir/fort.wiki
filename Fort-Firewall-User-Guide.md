@@ -1271,14 +1271,14 @@ The **Connections History** window shows the allowed connections with their traf
 
 It is written once a minute, so a new connection appears in 1–2 minutes. For the current speeds, use [Activity](#activity).
 
-The window has two tabs with common filters:
+The window has the **Connections** tab and three tabs of the traffic: **Programs**, **Hosts** and **Ports**. Their filters are common:
 
-- **Search /** finds the space-separated words, *all* of them, in the program's file name, path and name and in the remote host name. An IP address must be whole on the **Connections** tab; the **Traffic** tab finds an address or its part only for the hosts without a name. A leading `/` searches by regular expression;
+- **Search /** finds the space-separated words, *all* of them, in the program's file name, path and name and in the remote host name. An IP address must be whole on the **Connections** tab; the traffic tabs find an address or its part only for the hosts without a name. A leading `/` searches by regular expression;
 - **Filters**: **Only opened connections** (for the **Connections** tab only), the program and the host chosen by **Filter by Program** and **Filter by Host** of the Edit menu, and **Clear Filters**;
 - the direction;
 - the period: **Today** (default), **Last 24 hours**, **Last 7 days**, **Last 30 days**, **Last year** or **All time**.
 
-**Units:** sets the units of the traffic. **Refresh** reloads the current tab. The open window updates itself, except the **Traffic** tab with a period over 30 days.
+**Units:** sets the units of the traffic. **Refresh** reloads the current tab. The open window updates itself, except the traffic tabs with a period over 30 days.
 
 At most 5000 rows are shown, the first ones by the current sort. The totals are of all the found rows.
 
@@ -1289,19 +1289,19 @@ The **Connections** tab has a row per connection:
 - **File Name**, **File Path**, **Process ID**, **Local IP**, **Local Port** and **Reason** are hidden by default: right-click the header to show them.
 - **Remote Host Name** is the name the program resolved, else the address. The reverse (PTR) names aren't used.
 
-The **Traffic** tab has the period's traffic by hosts, counted by whole hours: from the start of the period's first hour. It is kept longer than the connections.
+The **Programs**, **Hosts** and **Ports** tabs have the period's traffic, counted by whole hours: from the start of the period's first hour. It is kept longer than the connections.
 
-- **Group by:** sums it by **Programs** (default), **Hosts** or **Details**: by the program, host, port, protocol and direction. The port is the remote one of an outbound connection and the local one of an inbound one.
-- Double-click a program to see its hosts, or a host to see its programs.
+- **Programs** sums it by the program, **Hosts** by the host, **Ports** by the program, host, port, protocol and direction. The port is the remote one of an outbound connection and the local one of an inbound one.
+- Double-click a program to see its hosts on the **Hosts** tab, or a host to see its programs on the **Programs** tab. The filter by that program or host stays on all the tabs: **Clear Filters** removes it.
 - **Other** is the sum of the hosts over the first 500 ones of a program in an hour, e.g. of a torrent client.
 - The **Graph** button shows a graph below the table: of the current row, or of **All Traffic** without one (Ctrl+click the row to unselect it). Its columns are hours for the periods up to 7 days, days for 30 days, and months for the longer ones.
 
 The **Edit** button's menu, also the right-click menu, has:
 
 - **Add Program** (Ctrl+N): opens the Edit Program dialog for the row's program. On the **Connections** tab a double click does it too;
-- **Filter by Program**, **Filter by Host**: show only the current row's program or host, on both tabs;
+- **Filter by Program**, **Filter by Host**: show only the current row's program or host, on all the tabs;
 - **Add Filter** (Ctrl+Shift+N), **Copy as Filter** (Ctrl+Shift+C), **Lookup IP** (Ctrl+Shift+L) and **Filter Simulator**, as in [Connections](#connections); on the **Connections** tab only;
-- **Show Connections**: the connections of the current row, on the **Traffic** tab only;
+- **Show Connections**: the connections of the current row, on the traffic tabs only;
 - **Copy**;
 - **Remove Program's History**, **Clear All**: remove the connections *and* the hourly traffic of the current row's program or of all programs, after a confirmation. The filters don't matter. An opened connection appears again with its further traffic only;
 - **Find** (Ctrl+F), which focuses **Search**.
