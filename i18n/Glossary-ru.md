@@ -41,8 +41,8 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ru.ts`
 | Alerted only | Только оповещения |  |
 | Snooze Alerts | Отложить оповещения |  |
 | Paused Connections | Приостановленные соединения |  |
-| Allow once | Разрешить однократно |  |
-| Block once | Блокировать однократно |  |
+| Allow once | Разрешить разово |  |
+| Block once | Блокировать разово |  |
 | Allow Process | Разрешить процесс |  |
 | Allowed | Разрешено |  |
 | Blocked | Заблокировано | Not «Запрещено», used in *Blocked Zones:*. |
