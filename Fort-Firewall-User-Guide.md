@@ -500,7 +500,7 @@ For a program with paused connections, the **Alert Program** window shows a card
 - The **Program:** buttons are disabled for a connection asked by a Rule: the program's action doesn't decide it.
 - The card changes only by your decision or the arrows. A new connection is only counted, and a timed out one stays on screen as **No longer paused**.
 - For a child process that inherits its parent's rules (see [Rules inheritance](#rules-inheritance)), the card shows the parent program: it decides the connection. **Process:** shows the child's file name too, e.g. `child.exe, PID 400`, with its full path in the tooltip.
-- After a **Program:** button, the window stays on the program while it has connections asked by a Rule: decide them by the **Connection:** buttons.
+- After **Program:** **Allow** or **Rule**, the window stays on the program while it has connections asked by a Rule: decide them by the **Connection:** buttons. **Program:** **Block** blocks them too.
 - After the last decision, the window moves on to the next program with paused connections, or closes. After a **Program:** button, it also moves on to a program with an alert but no paused connections, and shows its tabs.
 - The pencil button shows the program's tabs, and the **Paused Connection** button next to the **Paused Connections** one brings the card back. Fort remembers the chosen view.
 
@@ -516,7 +516,7 @@ The **Paused Connections** window lists the program's paused connections. A deci
 
 Notes:
 
-- Saving the program, e.g. by **OK** in the Alert Program window, decides its paused connections by its new settings, unless its action is still **Ask**. Connections asked by a Rule or a filter wait for your decision.
+- Saving the program, e.g. by **OK** in the Alert Program window, decides its paused connections by its new settings, unless its action is still **Ask**. Connections asked by a Rule or a filter wait for your decision, unless the program is blocked: then they are blocked too.
 - An inbound connection can't be allowed or blocked once: use **Continue** or **Allow Process**.
 - A program can have up to 9 outbound and 1 inbound paused connections. Its further connections are dropped silently, so the programs retry them later.
 - Without a running Fort UI to decide them, paused connections are blocked after the timeout.
