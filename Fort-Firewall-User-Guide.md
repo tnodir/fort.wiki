@@ -592,6 +592,7 @@ Editing rules for the path fields:
 - **File Path:** is editable only when adding an entry.
 - **Wildcard Paths:** stay editable.
 - Neither can be edited when several programs are selected.
+- A program on a network drive is found by its network path only: enter `\\server\share\app.exe` instead of `Z:\app.exe`, in the wildcard patterns too. A selected file's path, or one dropped onto the Programs window, is converted by itself; for an entered one the dialog shows a warning with the path to use.
 
 The quick buttons save at once:
 
@@ -731,6 +732,7 @@ Create wildcard entries with **Add Wildcard**, or with **Switch Wildcard** in th
 | `[!C]:\Dl\**` | Any drive except C:. |
 | `^C:\Dl\app[12].exe` | A leading `^` forces wildcard matching when the line has no `*` or `?`. |
 | `C:\Dl\app.exe` | A line without wildcards is an exact path. |
+| `\\server\share\**` | Everything in a network folder, also when it is opened by a network drive's letter. |
 
 Matching rules:
 
@@ -1323,7 +1325,7 @@ The **Filter Simulator** shows what Fort would decide on a connection, without m
 
 | **Connection** | Description |
 |---|---|
-| **Program Path:** | The executable of the connection's process. The button next to it selects a file. |
+| **Program Path:** | The executable of the connection's process. The button next to it selects a file. A network drive's path is taken as its network path, here and in **Inherited From:**. |
 | **Inherited From:** | The path of the program whose settings the process inherits (see [Rules inheritance](#rules-inheritance)), optional: that program's settings decide, while the `path` filters check the **Program Path:**. From **Connections**, it is filled in for an inherited connection. |
 | **Direction:** | **Inbound** or **Outbound**. |
 | **Protocol:** | A number, or a named one from the list: `TCP`, `UDP`, `ICMP`, `ICMPv6`, `IGMP`, `GRE`, `ESP`, `AH`, `SCTP`. |
@@ -1837,7 +1839,7 @@ A rejected command isn't run and fails with:
 
 | Command | Description |
 |---|---|
-| `prog allow\|block\|kill\|ask\|add\|del\|report <path>` | A program. `add` opens Edit Program, without the Programs window. |
+| `prog allow\|block\|kill\|ask\|add\|del\|report <path>` | A program. `add` opens Edit Program, without the Programs window. `allow`, `block`, `kill` and `ask` convert a network drive's path (`Z:\app.exe`) to its network path; the other `prog` commands need the path as it is in the list. |
 | `prog get <path>` | Prints the program's fields, its `id` and path. |
 | `prog set <path> <key>=<value>...` | Changes the program's fields. The program must be in the list: `prog allow`, `block` or `ask` adds it. |
 | `prog get-filters\|set-filters <path> <file>` | Saves the program's Network Filters to a file, or replaces them by the file's text. An empty file clears them. |
@@ -1873,7 +1875,7 @@ A rejected command isn't run and fails with:
 
 | Command | Description |
 |---|---|
-| `simulate <path> <remote-ip> [<key>=<value>...]` | Asks the [Filter Simulator](#filter-simulator) how Fort would decide on a connection. |
+| `simulate <path> <remote-ip> [<key>=<value>...]` | Asks the [Filter Simulator](#filter-simulator) how Fort would decide on a connection. A network drive's path is converted to its network path, in `inherit=` too. |
 | `conn list [<path>] [after=<conn-id>] [limit=<count>]` | Prints the [Connections](#connections) log: the last 100 (`limit`), or the ones after the connection's `id`. With `<path>`, the program's ones only, inherited too. The ids start anew after **Clear All**, and the later connections' ids are shifted down after removing the found ones. |
 | `history clear <path>\|all` | Removes the program's [Connections History](#connections-history), or the whole one: the connections and the hourly traffic, without a confirmation. Fails when the program has no history. |
 | `traffic get <path>` | Prints the program's total traffic, in bytes: `in=<download> out=<upload>`. |
