@@ -559,7 +559,7 @@ A program entry holds:
 The columns are:
 
 - **Name**: struck through if the file is missing.
-- **Zones**, **Filters**, **Rule**, **Groups**, **Speed Limits**, **Scheduled**: icons showing what is set. **Filters** shows the program's Network Filters. Hover the **Rule** icon for the names of the program's Rules.
+- **Zones**, **Filters**, **Rule**, **Groups**, **Speed Limits**, **Scheduled**: icons showing what is set. **Filters** shows that the program has **Block:** options (**In**, **Out**, **Internet**) or filters in its [Network Filters](#network-filters-tab): hover the icon for their list. Hover the **Rule** icon for the names of the program's Rules.
 - **Action**: a yellow triangle marks alerted programs.
 - **File Path**, **Creation Time**.
 - **Group**, **Notes**: hidden by default.
