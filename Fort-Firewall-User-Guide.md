@@ -161,8 +161,8 @@ The **Setup Wizard** helps to make the main choices. It opens at the first start
 |---|---|
 | **Filter Mode** | The [Filter Mode](#filter-modes) and **Auto-learn duration:**. |
 | **Basic Services** | The Windows services to add to the Programs list as allowed: DNS Client (`Dnscache`), Windows Time (`W32Time`) and Cryptographic Services (`CryptSvc`). |
+| **DNS** | **Filter DNS**, the **DNS provider:** and the blocklists of **Block the names of the lists:**: **OISD Big**, **StevenBlack Hosts**, **HaGeZi Microsoft Tracker**, **OISD NSFW Small** and **Sinfonietta Gambling**. A checked list is added as a [Zone](#hosts-zones) to the **Block Zones** and downloaded on **Finish**, and checks **Zones Downloader** on the next page; unchecking one removes its Zone from the **Block Zones**, the Zone itself stays. See [DNS tab](#dns-tab). Needs the Windows Service. |
 | **Schedule** | Which of the tasks run on a schedule: **Fort Firewall Update Checker**, **Countries Downloader** and **Zones Downloader**. See [Schedule tab](#schedule-tab). |
-| **DNS** | **Filter DNS** and the **DNS provider:**. See [DNS tab](#dns-tab). Needs the Windows Service. |
 
 - Use **Back**, **Next** or the buttons on the left to move between the pages.
 - Nothing is applied until **Finish**, which is enabled on the last page. **Cancel** or closing the window leaves the settings as they are, and the wizard doesn't open by itself again. Auto-Learn goes on while the wizard is open, so it may end before you finish.
@@ -871,6 +871,9 @@ A Zone is a named address list, or a list of host names. Open it from the tray: 
 | **Hosts with Subdomains from Hosts File** | The names of a `hosts` file (`0.0.0.0 example.com`), each with its subdomains: put the file path in **URL:**. |
 | **OISD Big** | Downloaded list of ad and tracker host names, with their subdomains. |
 | **StevenBlack Hosts** | Downloaded `hosts` file of ad and malware host names, with their subdomains. |
+| **HaGeZi Microsoft Tracker** | Downloaded list of the telemetry and ad host names of Windows and Office, with their subdomains. |
+| **OISD NSFW Small** | Downloaded list of popular adult sites' host names, with their subdomains. |
+| **Sinfonietta Gambling** | Downloaded `hosts` file of gambling sites' host names, with their subdomains. |
 
 **Custom URL** overrides a source's **URL:**, **Form Data:** and **JSON Filter:**.
 
@@ -1913,7 +1916,7 @@ A relative `<file>` or `<folder>` is resolved against the command's current fold
 | `rule` | `name`, `notes`, `type=app\|global-before\|global-after\|preset`, `enabled`, `trayMenu`, `action=allow\|block\|ask`, `exclusive`, `inlineZones`, `terminate`, `terminateAction=allow\|block\|ask\|drop`, `terminateAlert`, `logAllowedConn`, `logBlockedConn`, `period=<id>`, `periodEnabled`, `acceptZones`, `rejectZones` |
 | `group` | `name`, `notes`, `enabled`, `exclusive`, `period=<id>`, `periodEnabled`, `rule=<rule-name>` (empty removes it) |
 | `proxy` | `type=socks5\|http` (socks5), `userName`, `password`, `proxyLocals` (0; proxy the local addresses too), `filterLocalhost` (0), `proxyIPv6` (1), `proxyUdp` (1; SOCKS5 only), `proxyDns` (0), `acceptZones`, `rejectZones`, `notes`; see the [Edit Proxy dialog](#edit-proxy-dialog) |
-| `zone` | `source=text\|file\|json_file\|host_text\|host_file\|domain_file\|domain_hosts_file\|winspyblock\|firehol_level1\|tasix\|netapi_attackers\|github_meta\|aws_ip_ranges\|oisd_big\|stevenblack_hosts` (text), `enabled` (1), `customUrl` (0), `url`, `formData`, `jsonFilter` |
+| `zone` | `source=text\|file\|json_file\|host_text\|host_file\|domain_file\|domain_hosts_file\|winspyblock\|firehol_level1\|tasix\|netapi_attackers\|github_meta\|aws_ip_ranges\|oisd_big\|stevenblack_hosts\|hagezi_microsoft\|oisd_nsfw_small\|sinfonietta_gambling` (text), `enabled` (1), `customUrl` (0), `url`, `formData`, `jsonFilter` |
 | `simulate` | `port` (443), `host` (the Host Name), `proto=tcp\|udp\|icmp\|<number>` (tcp), `dir=out\|in` (out), `localIp`, `localPort` (0), `loopback` (0), `dnsForwarder` (0), `inherit=<path>` (the program whose settings are inherited), `profile=public\|private\|domain` (public) |
 
 ### Output

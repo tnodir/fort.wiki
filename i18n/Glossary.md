@@ -9,7 +9,7 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 - A term quoted in a string, e.g. *Blocked by "Ask to Connect"*, is quoted by the same translation as its label, so the user finds the label.
 - Fort's entities (Group, Zone, Rule, Speed Limit, Time Period…) are capitalized in the middle of a sentence where the source capitalizes them, unless the language's rules forbid it.
 - Keep the placeholders (`%1`, `%2`), the HTML tags, a label's trailing colon and the end punctuation of the source.
-- Not translated: the product's name Fort Firewall, the protocols (TCP, UDP, ICMP, DNS over TLS, DNS over HTTPS, DNS over HTTP/3), the downloaded Zones' names (WindowsSpyBlocker, FireHOL Level-1, TAS-IX, GitHub Meta, AWS IP Ranges, OISD Big), the rule text's filters (`host()`, `zones`), the command line's options.
+- Not translated: the product's name Fort Firewall, the protocols (TCP, UDP, ICMP, DNS over TLS, DNS over HTTPS, DNS over HTTP/3), the downloaded Zones' names (WindowsSpyBlocker, FireHOL Level-1, TAS-IX, GitHub Meta, AWS IP Ranges, OISD Big, StevenBlack Hosts, HaGeZi Microsoft Tracker, OISD NSFW Small, Sinfonietta Gambling), the rule text's filters (`host()`, `zones`), the command line's options.
 
 ## Languages
 
