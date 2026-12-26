@@ -331,7 +331,7 @@ Also:
 
 #### Docking
 
-These windows can be docked into My Fort as panels: **Programs**, **Services**, **Rules**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Zones**, **Groups**, **Speed Limits** and **Time Periods**. **Activity** is docked by default. Their variants, such as a program's Program Connections window, and the edit dialogs are always separate windows.
+These windows can be docked into My Fort as panels: **Programs**, **Services**, **Rules**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Zones**, **Groups**, **Speed Limits**, **Proxies** and **Time Periods**. **Activity** is docked by default. Their variants, such as a program's Program Connections window, and the edit dialogs are always separate windows.
 
 - The tool bar's **Panels** menu lists these windows and ticks the docked ones: tick a window to open it as a panel, untick it to close the panel.
 - To dock a window, you can also use **Dock to My Fort** in its window menu (the arrow button in its top-right corner). To undock a panel, use **Undock from My Fort** in its title bar, or drag the panel by its title bar out of My Fort: it becomes a window there.
@@ -1712,7 +1712,7 @@ Set it in **Options ▸ Options ▸ Password:**.
 
 It protects:
 
-- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Services**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Filter Simulator**, **Installation** and **Updates** windows, also docked into My Fort, and its **File ▸ Backup**;
+- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Proxies**, **Time Periods**, **Services**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Filter Simulator**, **Graphs**, **Setup Wizard**, **Installation** and **Updates** windows, also docked into My Fort, and its **File ▸ Backup**;
 - the alert window;
 - command-line commands, except `home show`, `window show main` and `graph`. With **Command Line:** set to **Confirmed** or **Read-only**, the [reading commands](#read-only-mode) don't need the password either. **Confirmed** asks for it on each other command, even while Fort is unlocked.
 
@@ -1816,7 +1816,7 @@ A rejected command isn't run and fails with:
 | Command | Description |
 |---|---|
 | `home show` | Shows My Fort. |
-| `window show <name> [<tab>]` | Opens a window: `main` (My Fort; also `home`), `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `time-periods`, `activity`, `connections`, `conn-history`, `statistics`, `services`, `filter-sim` or `graph` (the [Traffic Graph](#traffic-graphs)). A dockable window opens where it was last: docked into My Fort or separate. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `dns`, `statistics` or `schedule`, or its index from 0. |
+| `window show <name> [<tab>]` | Opens a window: `main` (My Fort; also `home`), `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `proxies`, `time-periods`, `activity`, `connections`, `conn-history`, `statistics`, `services`, `filter-sim` or `graph` (the [Traffic Graph](#traffic-graphs)). A dockable window opens where it was last: docked into My Fort or separate. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `dns`, `statistics` or `schedule`, or its index from 0. |
 | `graph show\|hide\|switch` | Shows, hides or toggles the Traffic Graph. |
 | `filter on\|off\|report` | Filtering on/off. |
 | `filter-mode learn\|ask\|block\|allow\|ignore\|report` | The Filter Mode. |
