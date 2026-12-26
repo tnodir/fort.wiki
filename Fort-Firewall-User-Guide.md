@@ -305,7 +305,8 @@ The tool bar has, from the left:
 - the tray menu's switches: **Filter Enabled**, **Snooze Alerts**, **Block Traffic** and **Filter Mode**, whose buttons show the selected mode's icon;
 - **Lock** and **Unlock**; **Lock** is disabled with the hint **No Password** while no password is set;
 - the **Installation** button, which opens the [Installation](#installation-window) window; its icon is gray while the driver isn't installed;
-- the Options, Statistics and menu buttons, as in the other windows.
+- the Options, Statistics and menu buttons, as in the other windows;
+- the **Panels** menu (the plus button), which docks the windows as panels (see [Docking](#docking)); it is disabled while the password is required.
 
 The tray menu's items keep their hot keys in My Fort, and the windows opened from its menus follow the tray's **Switch Window visibility** option.
 
@@ -332,7 +333,8 @@ Also:
 
 These windows can be docked into My Fort as panels: **Programs**, **Services**, **Rules**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Zones**, **Groups**, **Speed Limits** and **Time Periods**. **Activity** is docked by default. Their variants, such as a program's Program Connections window, and the edit dialogs are always separate windows.
 
-- To dock a window, use **Dock to My Fort** in its window menu (the arrow button in its top-right corner). To undock a panel, use **Undock from My Fort** in its title bar, or drag the panel by its title bar out of My Fort: it becomes a window there.
+- The tool bar's **Panels** menu lists these windows and ticks the docked ones: tick a window to open it as a panel, untick it to close the panel.
+- To dock a window, you can also use **Dock to My Fort** in its window menu (the arrow button in its top-right corner). To undock a panel, use **Undock from My Fort** in its title bar, or drag the panel by its title bar out of My Fort: it becomes a window there.
 - Drag a panel by its title bar to place it beside another panel or onto it, as a tab.
 - **Window ▸ Reset Layout** gathers the open panels into one group of tabs.
 - A window opens where it was last: docked or separate. My Fort reopens its panels as they were.
