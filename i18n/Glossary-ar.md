@@ -127,6 +127,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ar.ts`
 | Proxy Enabled | تفعيل الوكيل |  |
 | Relay | المُرحِّل |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | الواجهات |  |
+| Network Interface | واجهة الشبكة |  |
+| Any Interface | أي واجهة |  |
+| Bind UDP | ربط UDP |  |
+
 ## Traffic
 
 | Term | Translation | Note |

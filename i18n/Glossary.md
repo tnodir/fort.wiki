@@ -150,6 +150,15 @@ The English terms of Fort Firewall's user interface and their meaning, for the t
 | Proxy Enabled | The Options' switch of the redirection to the proxies. |
 | Relay | Fort's local server passing the redirected connections to their proxies ("proxy relay"); its state is shown in the Proxies window. |
 
+## Interfaces
+
+| Term | Meaning |
+|---|---|
+| [Interfaces](Fort-Firewall-User-Guide#interfaces) | The window listing the network interfaces the Programs can be bound to. In the tray menu too: tell it from the Options' **Interface** tab (the user interface). |
+| [Network Interface](Fort-Firewall-User-Guide#interfaces) | The Windows' network interface (a network adapter or a VPN's one) of an Interface. |
+| [Any Interface](Fort-Firewall-User-Guide#interfaces) | The Program's choice of no interface: its connections go by the usual routes. |
+| [Bind UDP](Fort-Firewall-User-Guide#interfaces) | The Interface's option binding the UDP traffic too. To bind: to make the connections go by the interface only. |
+
 ## Traffic
 
 | Term | Meaning |

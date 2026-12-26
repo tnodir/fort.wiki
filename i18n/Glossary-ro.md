@@ -127,6 +127,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ro.ts`
 | Proxy Enabled | Proxy activat |  |
 | Relay | Releu |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | Interfețe |  |
+| Network Interface | Interfață de rețea |  |
+| Any Interface | Orice interfață |  |
+| Bind UDP | Leagă UDP |  |
+
 ## Traffic
 
 | Term | Translation | Note |

@@ -28,6 +28,7 @@ Fort uses its own Windows Filtering Platform (WFP) driver; it does not configure
 - [Zones](#zones)
 - [Rules](#rules)
 - [Proxies](#proxies)
+- [Interfaces](#interfaces)
 - [Traffic, connections and Filter Simulator](#traffic-connections-and-filter-simulator)
 
 *Reference*
@@ -267,7 +268,7 @@ Default clicks (change them in **Options ▸ Interface ▸ Tray**):
 | Item | Description |
 |---|---|
 | **My Fort**, **Programs** | Open these windows. |
-| **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Proxies** and **Services** windows. |
+| **Options** ▸ | The **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Time Periods**, **Proxies**, **Interfaces** and **Services** windows. |
 | **Statistics** ▸ | The **Traffic**, **Activity**, **Connections**, **Connections History** and **Filter Simulator** windows. |
 | **Graphs** ▸ | **Traffic Graph** and the other graphs: each item shows or hides its graph. **Graphs** opens the [Graphs](#traffic-graphs) window. |
 | **Filter Enabled** | The master switch for *network* filtering. |
@@ -333,7 +334,7 @@ Also:
 
 #### Docking
 
-These windows can be docked into My Fort as panels: **Programs**, **Services**, **Rules**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Zones**, **Groups**, **Speed Limits**, **Proxies** and **Time Periods**. **Activity** is docked by default. Their variants, such as a program's Program Connections window, and the edit dialogs are always separate windows.
+These windows can be docked into My Fort as panels: **Programs**, **Services**, **Rules**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Zones**, **Groups**, **Speed Limits**, **Proxies**, **Interfaces** and **Time Periods**. **Activity** is docked by default. Their variants, such as a program's Program Connections window, and the edit dialogs are always separate windows.
 
 - The tool bar's **Panels** menu lists these windows and ticks the docked ones: tick a window to open it as a panel, untick it to close the panel.
 - To dock a window, you can also use **Dock to My Fort** in its window menu (the arrow button in its top-right corner). To undock a panel, use **Undock from My Fort** in its title bar, or drag the panel by its title bar out of My Fort: it becomes a window there.
@@ -398,6 +399,7 @@ The packets the System sends on its own stay the System's.
 | 18 | **Global Rules, applied after App Rules** | **Rules** | **Global Rule after App Rules** |
 | 19 | Nothing decided: the program is allowed, or asked if its action is **Ask** (see note 9) | — | **Program** |
 | 20 | *Proxied programs:* an allowed or asked connection that can't go through the program's proxy is blocked; the relay's connection to the proxy is allowed when the program's connection is (see note 12) | [Proxies](#proxies) | **Not proxied**, **Proxy**, **Proxy relay of unknown program** |
+| 21 | *Programs with an interface:* an allowed or asked connection to the Internet that doesn't go by the program's network interface is blocked (see note 13) | [Interfaces](#interfaces) | **Not bound to its interface** |
 
 *Notes*
 
@@ -434,6 +436,7 @@ The packets the System sends on its own stay the System's.
     - The relay's connection to the proxy is decided as the program's, by its steps; when allowed or asked, it is allowed with **Proxy**, and a VPN's block can't cut it (the program's own connection to the relay is the one asked). Once allowed, it stays allowed till it closes, even after **Block All Traffic**.
     - **Proxy relay of unknown program**: the relay's connection to the proxy whose program has exited is blocked before step 8, not decided by the rules of Fort's service.
     - *Allow Addresses* (step 7) skip the program's steps, not this one: a proxied program's connection to an allowed address is still blocked with **Not proxied** when it can't go through the proxy, the relay's connection to a proxy at an allowed address is allowed with **Proxy**, and the relay's connection of an exited program is blocked with **Proxy relay of unknown program**.
+13. *Interfaces:* only the outbound connections to the Internet are checked, not the loopback and LAN ones, and only when the program has no active proxy. Such a connection is blocked at once, without asking. *Allow Addresses* (step 7) skip the program's steps, not this one.
 
 > [!IMPORTANT]
 > - *LAN traffic is not filtered by default.* Step 6 allows it before programs, Groups and Rules are checked, and it is not speed-limited. `127.0.0.0/8` and `255.255.255.255` are in the default LAN list too.
@@ -613,6 +616,7 @@ Available only when the action is **Allow** or **Ask**.
 | **Block:** **Internet** | Allow the LAN only. |
 | **Zones** | See [Zones](#zones). |
 | Proxy | **No Proxy**, **Default (…)** or a proxy: see [Proxies](#proxies). The button next to it opens the **Proxies** window. |
+| Interface | **Any Interface** or a network interface: see [Interfaces](#interfaces). The button next to it opens the **Interfaces** window. |
 | Filters list | The program's own filters, checked one by one *before* its [Rules](#rules-tab). **Add Filter** / **Edit** open the [filter dialog](#filter-dialog); **Move Up** / **Move Down** set the order. The first matching filter decides. **Add Filter** in the [Program Connections](#program-connections-window) window fills the dialog from a connection. |
 
 > [!NOTE]
@@ -1125,6 +1129,48 @@ The programs set to **Default (…)** use the Default Proxy, so one switch moves
 - A SOCKS5 proxy's UDP needs a control connection of the relay, made as Fort's service's own: in the Block [filter mode](#filter-modes), allow Fort's service to reach a remote proxy.
 - The relay passes the address only, not the host name: the names are resolved locally. To keep the DNS queries private, turn on **Proxy DNS**: the DNS Forwarder then sends the program's queries through its proxy, by TCP, to its upstream DNS servers. Without it, use the DNS Forwarder with DNS over HTTPS (see the [DNS tab](#dns-tab)).
 - The proxies are managed from the command line too: `proxy add`, `proxy del`, `proxy default`, `proxy report`, and the `prog` command's `proxy` key. See [Command line](#command-line).
+
+---
+
+## Interfaces
+
+An Interface binds a program to a network interface, e.g. a VPN's: its outbound connections to the Internet go by this interface only, and are blocked while the interface isn't connected. Open the **Interfaces** window from the tray: **Options ▸ Interfaces**, or by the button next to the program's interface in **Edit Program ▸ Network Filters**. Up to 32 interfaces. It works on Windows 7 too.
+
+To bind a program:
+
+1. Connect the VPN: its network interface may be listed only while it is connected.
+2. Add the interface in the **Interfaces** window.
+3. Choose it in **Edit Program ▸ Network Filters** instead of **Any Interface** (the default).
+4. Restart the program if it is running: its UDP sockets opened before are blocked.
+
+### Interfaces window
+
+| Column | Meaning |
+|---|---|
+| **Name** | The name shown in the lists. |
+| **Network Interface** | The name of the Windows' network interface. **Not found**: it doesn't exist now, e.g. the VPN is disconnected or the adapter is disabled. |
+| **Address** | The IPv4 and IPv6 addresses the programs connect from. **No address**, with an error icon: the connections of the interface's programs are blocked. |
+| **Change Time** | When the interface was last saved. |
+
+The **Edit** menu (also on right-click) has **Add**, **Edit** and **Remove**. The programs of a removed interface connect by any interface.
+
+### Edit Interface dialog
+
+| Field | Meaning |
+|---|---|
+| **Name:** | The name shown in the lists. |
+| **Network Interface:** | The Windows' network interface. It is remembered by its identifier, so renaming it in Windows changes nothing. A VPN client that creates a new interface on each connection can't be used. |
+| **Bind UDP** | On (default): the UDP goes by the interface too, to the local network as well, and the program can't send UDP to the localhost (`127.0.0.1`) from the same socket. Off: the program's UDP connections to the Internet are blocked. |
+
+### How bound connections work
+
+- Fort's driver sets the interface's address as the connection's local one, so Windows sends it by this interface, whatever the other routes are. The interface needs a route to the address, as a VPN's one usually has.
+- A bound program never connects by another interface by mistake: such a connection is blocked with the **Not bound to its interface** reason, whose tool tip tells why (step 21 of [How Fort decides](#how-fort-decides)). Such are: any connection while the interface isn't connected; IPv6 when the interface has only an IPv4 address; UDP with **Bind UDP** off; the other protocols, e.g. ICMP.
+- When the interface's address or the program's interface is changed, the open connections of the old address are closed or blocked, and the new ones use the new address without restarting the program.
+- The connections to the localhost and to the LAN, the **Local Network Addresses** of the [IP Addresses tab](#ip-addresses-tab), aren't bound (but UDP with **Bind UDP**) and aren't blocked. To bind the connections to a VPN's own private network, e.g. `10.0.0.0/8`, exclude its addresses from this list.
+- A program's active [Proxy](#proxies) goes first: with it the interface isn't used.
+- The names are resolved by the Windows' DNS Client, not by the program, so its DNS queries aren't bound.
+- With **Filter Enabled** off, the programs are still bound, but nothing is blocked.
 
 ---
 
@@ -1714,7 +1760,7 @@ Set it in **Options ▸ Options ▸ Password:**.
 
 It protects:
 
-- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Proxies**, **Time Periods**, **Services**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Filter Simulator**, **Graphs**, **Setup Wizard**, **Installation** and **Updates** windows, also docked into My Fort, and its **File ▸ Backup**;
+- the **Programs**, **Options**, **Rules**, **Zones**, **Groups**, **Speed Limits**, **Proxies**, **Interfaces**, **Time Periods**, **Services**, **Traffic**, **Activity**, **Connections**, **Connections History**, **Filter Simulator**, **Graphs**, **Setup Wizard**, **Installation** and **Updates** windows, also docked into My Fort, and its **File ▸ Backup**;
 - the alert window;
 - command-line commands, except `home show`, `window show main` and `graph`. With **Command Line:** set to **Confirmed** or **Read-only**, the [reading commands](#read-only-mode) don't need the password either. **Confirmed** asks for it on each other command, even while Fort is unlocked.
 
@@ -1840,7 +1886,7 @@ A rejected command isn't run and fails with:
 | Command | Description |
 |---|---|
 | `home show` | Shows My Fort. |
-| `window show <name> [<tab>]` | Opens a window: `main` (My Fort; also `home`), `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `proxies`, `time-periods`, `activity`, `connections`, `conn-history`, `statistics`, `services`, `filter-sim` or `graph` (the [Traffic Graph](#traffic-graphs)). A dockable window opens where it was last: docked into My Fort or separate. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `dns`, `statistics` or `schedule`, or its index from 0. |
+| `window show <name> [<tab>]` | Opens a window: `main` (My Fort; also `home`), `programs`, `options`, `rules`, `zones`, `groups`, `speed-limits`, `proxies`, `interfaces`, `time-periods`, `activity`, `connections`, `conn-history`, `statistics`, `services`, `filter-sim` or `graph` (the [Traffic Graph](#traffic-graphs)). A dockable window opens where it was last: docked into My Fort or separate. `<tab>` selects a tab of `options`: `options`, `interface`, `addresses`, `dns`, `statistics` or `schedule`, or its index from 0. |
 | `graph show\|hide\|switch` | Shows, hides or toggles the Traffic Graph. |
 | `filter on\|off\|report` | Filtering on/off. |
 | `filter-mode learn\|ask\|block\|allow\|ignore\|report` | The Filter Mode. |
@@ -2304,6 +2350,8 @@ The zip contains:
 | Groups | 32 |
 | Speed Limits | 32 |
 | Zones | 32 |
+| Proxies | 32 |
+| Interfaces | 32 |
 | Time Periods | 64 |
 | Rules (total) | 1024 |
 | Rules per Global category | 64 |

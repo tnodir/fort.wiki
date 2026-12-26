@@ -127,6 +127,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_fa.ts`
 | Proxy Enabled | پروکسی فعال |  |
 | Relay | رله |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | رابط‌ها |  |
+| Network Interface | رابط شبکه |  |
+| Any Interface | هر رابط |  |
+| Bind UDP | اتصال UDP به رابط |  |
+
 ## Traffic
 
 | Term | Translation | Note |

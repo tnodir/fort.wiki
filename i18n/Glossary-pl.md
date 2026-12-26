@@ -127,6 +127,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_pl.ts`
 | Proxy Enabled | Proxy włączone |  |
 | Relay | Przekaźnik |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | Interfejsy |  |
+| Network Interface | Interfejs sieciowy |  |
+| Any Interface | Dowolny interfejs |  |
+| Bind UDP | Powiąż UDP |  |
+
 ## Traffic
 
 | Term | Translation | Note |

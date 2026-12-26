@@ -127,6 +127,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_vi.ts`
 | Proxy Enabled | Đã bật proxy |  |
 | Relay | Bộ trung chuyển |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | Giao diện mạng |  |
+| Network Interface | Giao diện mạng |  |
+| Any Interface | Mọi giao diện |  |
+| Bind UDP | Gắn UDP |  |
+
 ## Traffic
 
 | Term | Translation | Note |

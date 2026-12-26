@@ -128,6 +128,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_tr.ts`
 | Proxy Enabled | Proxy Etkin |  |
 | Relay | Aktarıcı |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | Arayüzler |  |
+| Network Interface | Ağ Arayüzü |  |
+| Any Interface | Herhangi Bir Arayüz |  |
+| Bind UDP | UDP'yi Bağla |  |
+
 ## Traffic
 
 | Term | Translation | Note |

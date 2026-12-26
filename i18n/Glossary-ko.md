@@ -126,6 +126,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ko.ts`
 | Proxy Enabled | 프록시 사용 |  |
 | Relay | 릴레이 |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | 인터페이스 |  |
+| Network Interface | 네트워크 인터페이스 |  |
+| Any Interface | 모든 인터페이스 |  |
+| Bind UDP | UDP 바인딩 |  |
+
 ## Traffic
 
 | Term | Translation | Note |

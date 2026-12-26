@@ -127,6 +127,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_sl.ts`
 | Proxy Enabled | Proxy omogočen |  |
 | Relay | Rele |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | Vmesniki |  |
+| Network Interface | Omrežni vmesnik |  |
+| Any Interface | Kateri koli vmesnik |  |
+| Bind UDP | Veži UDP |  |
+
 ## Traffic
 
 | Term | Translation | Note |

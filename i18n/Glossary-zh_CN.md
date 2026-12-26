@@ -127,6 +127,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_zh_CN.
 | Proxy Enabled | 代理已启用 |  |
 | Relay | 中继 |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | 接口 |  |
+| Network Interface | 网络接口 |  |
+| Any Interface | 任意接口 |  |
+| Bind UDP | 绑定 UDP |  |
+
 ## Traffic
 
 | Term | Translation | Note |

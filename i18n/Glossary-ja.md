@@ -127,6 +127,15 @@ The translations of the [Glossary](Glossary)'s terms in `src/ui/i18n/i18n_ja.ts`
 | Proxy Enabled | プロキシを有効にする |  |
 | Relay | リレー |  |
 
+## Interfaces
+
+| Term | Translation | Note |
+|---|---|---|
+| Interfaces | インターフェイス |  |
+| Network Interface | ネットワーク インターフェイス |  |
+| Any Interface | 任意のインターフェイス |  |
+| Bind UDP | UDP をバインド |  |
+
 ## Traffic
 
 | Term | Translation | Note |
