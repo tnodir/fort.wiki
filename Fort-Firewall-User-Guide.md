@@ -186,6 +186,8 @@ There is no uninstaller. To remove portable Fort:
 2. When a release is found, a *"New version vX.Y.Z available!"* notification opens the [Updates](#updates-window) window. My Fort's **Help ▸ Check for Updates** opens it too.
 3. There, use **Download**, then **Install**, which runs the installer's wizard, or **Install Silently**, which installs the new version without questions and restarts Fort. **Check for Updates** checks right away.
 
+Fort starts a downloaded installer only if its SHA-256 checksum matches the one of the release on GitHub. The **Updates** window shows why a download or an installation failed; the reason of a failed check is in the tool tip of the task's last run in **Options ▸ Schedule**.
+
 **Options ▸ Options ▸ Auto Update** has three switches, all off by default:
 
 | Option | Effect |
