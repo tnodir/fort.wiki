@@ -1841,7 +1841,7 @@ The command isn't run and fails with:
 | *"Wrong password"* | The password doesn't match. |
 | *"No password in the standard input"* | The input isn't redirected or its first line is empty, or longer than 4 KB. |
 | *"Cannot check the password: the service is not available"* | The tray process checks the password by the Windows Service, but the service is stopped. |
-| *"Cannot verify the running instance"* | The instance that answered couldn't be recognized as the Windows Service or your own process. The password isn't sent to it. It happens in a scheduled task or an SSH session of a user who isn't an administrator, when only the service is running: such a user can't query the service. |
+| *"Cannot verify the running instance"* | The instance that answered couldn't be recognized as your own tray process or the Windows Service. Neither the password nor the command is sent to it. Without `--password-stdin` only the tray process is checked, so the message means that another user's process answered and the service isn't available. With it the service is checked too: the command fails so in a scheduled task or an SSH session of a user who isn't an administrator, when only the service is running, as such a user can't query the service. |
 
 ### Read-only mode
 
