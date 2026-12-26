@@ -1775,6 +1775,28 @@ Only Fort's tray process can show the password prompt: with the service alone, t
 
 The windows' commands (`home`, `window`, `graph`, `ui`) need the tray process too: the service alone fails them with *"The service has no windows: run the tray process"*.
 
+### Password from the standard input
+
+For scripts, `--password-stdin` reads the password from the first line of the redirected standard input, in UTF-8:
+
+```bat
+type C:\Secure\fort.txt | FortFirewall.exe --password-stdin -c backup export C:\Backup
+```
+
+- In the **Full** mode the password replaces the prompt for this command only: Fort isn't unlocked by it. It works with the service alone too.
+- In the [**Confirmed**](#confirmed-mode) mode it doesn't confirm the command: the **Command confirmation** window is still shown. In the [**Read-only**](#read-only-mode) mode the changing commands are still refused.
+- The password can't be typed in the console: the input must be a pipe or a file.
+- Keep the password's file readable by you only. A password written into the command itself, e.g. by `echo`, stays in the script or the command history. With `echo`, put no space before `|`: it would become a part of the password.
+
+The command isn't run and fails with:
+
+| Message | Reason |
+|---|---|
+| *"Wrong password"* | The password doesn't match. |
+| *"No password in the standard input"* | The input isn't redirected or its first line is empty, or longer than 4 KB. |
+| *"Cannot check the password: the service is not available"* | The tray process checks the password by the Windows Service, but the service is stopped. |
+| *"Cannot verify the running instance"* | The instance that answered couldn't be recognized as the Windows Service or your own process. The password isn't sent to it. It happens in a scheduled task or an SSH session of a user who isn't an administrator, when only the service is running: such a user can't query the service. |
+
 ### Read-only mode
 
 **Options ▸ Options ▸ Command Line:** limits the commands: **Full** (the default), [**Confirmed**](#confirmed-mode), **Read-only** or **Disabled**, see [Self-protection options](#self-protection-options).
@@ -1981,6 +2003,7 @@ A folder may contain environment variables, e.g. `%ProgramData%\Fort`.
 | `-c`, `--control <command>` | Runs a command in the running instance, see above. |
 | `-o <file>` | Writes a command's output to the file. |
 | `--json` | Prints a command's output as [JSON](#json-output). |
+| `--password-stdin` | Reads a command's [password](#password-from-the-standard-input) from the standard input. |
 | `--lang <code>` | The default language, used at first start. |
 | `-p`, `--profile <folder>` | The main profile folder. See [Where Fort stores its data](#where-fort-stores-its-data). |
 | `--stat <folder>` | The statistics' folder; the profile folder by default. |
