@@ -1267,7 +1267,7 @@ The two buttons with the Allowed and Blocked icons turn on or off the logging of
 
 Open it from the tray: **Statistics ▸ Connections History**.
 
-The **Connections History** window shows the allowed connections with their traffic, also after they are closed. It is off by default: turn it on by the disk button in the window's header or by **Collect history of connections** in **Options ▸ Statistics** (see [Statistics tab](#statistics-tab)). The history begins from then on, and is kept after a restart.
+The **Connections History** window shows the allowed connections with their traffic, also after they are closed. It is off by default: turn it on by **Collect history of connections** in **Options ▸ Statistics** (see [Statistics tab](#statistics-tab)). The history begins from then on, and is kept after a restart.
 
 It is written once a minute, so a new connection appears in 1–2 minutes. For the current speeds, use [Activity](#activity).
 
